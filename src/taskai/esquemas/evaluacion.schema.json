@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "taskai/evaluacion@2",
+  "title": "Evaluación de una entrega (evaluaciones/<usuario>.json)",
+  "description": "Evidencias y valoraciones cualitativas de una entrega. No contiene notas: se calculan después con Python a partir de este archivo y de las rúbricas. Las revisiones del profesor se añaden como capa en 'revisiones_profesor' sin modificar la evaluación original; las reevaluaciones de una cuestión guardan la versión previa en 'historial'.",
+  "type": "object",
+  "required": ["formato", "version_esquema", "tarea", "alumno", "entrega", "rubrica", "evaluador",
+               "fecha_evaluacion", "cuestiones"],
+  "additionalProperties": false,
+  "$defs": {
+    "qid": {"type": "string", "pattern": "^Q[0-9]{2,}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "estado_criterio": {
+      "enum": ["cumplido", "parcialmente_cumplido", "no_cumplido", "no_aplicable", "no_verificable"]
+    },
+    "evidencia": {
+      "type": "object",
+      "required": ["tipo", "descripcion"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {"enum": ["codigo", "salida", "markdown", "analisis_estatico", "ausencia", "revision_profesor"]},
+        "celda": {"type": ["integer", "null"], "minimum": 0},
+        "fragmento": {"type": ["string", "null"], "maxLength": 2000},
+        "descripcion": {"type": "string", "minLength": 1}
+      }
+    },
+    "incidencia": {
+      "type": "object",
+      "required": ["codigo", "descripcion", "evidencias", "origen"],
+      "additionalProperties": false,
+      "properties": {
+        "codigo": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "descripcion": {"type": "string", "minLength": 1},
+        "gravedad": {"enum": ["leve", "moderada", "grave", null]},
+        "criterios_afectados": {"type": "array", "items": {"type": "string"}},
+        "heredada_de": {"anyOf": [{"$ref": "#/$defs/qid"}, {"type": "null"}]},
+        "origen": {"enum": ["automatico", "evaluador", "profesor"]},
+        "evidencias": {"type": "array", "items": {"$ref": "#/$defs/evidencia"}}
+      }
+    },
+    "cuestion": {
+      "type": "object",
+      "required": ["id", "estado", "criterios", "incidencias", "explicacion_errores", "solucion_propuesta",
+                   "observaciones", "calidad_codigo", "dependencias", "verificacion", "confianza",
+                   "revision_manual"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/qid"},
+        "estado": {"enum": ["correcta", "parcialmente_correcta", "incorrecta", "sin_respuesta", "no_verificable"]},
+        "criterios": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["estado", "justificacion"],
+            "additionalProperties": false,
+            "properties": {
+              "estado": {"$ref": "#/$defs/estado_criterio"},
+              "grado": {"type": ["number", "null"], "minimum": 0, "maximum": 1,
+                        "description": "Grado de cumplimiento orientativo (solo para parcialmente_cumplido)."},
+              "justificacion": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "incidencias": {"type": "array", "items": {"$ref": "#/$defs/incidencia"}},
+        "explicacion_errores": {"type": ["string", "null"]},
+        "solucion_propuesta": {
+          "type": ["object", "null"],
+          "required": ["descripcion"],
+          "additionalProperties": false,
+          "properties": {
+            "descripcion": {"type": "string", "minLength": 1},
+            "codigo": {"type": ["string", "null"]}
+          }
+        },
+        "observaciones": {"type": "array", "items": {"type": "string", "minLength": 1},
+                          "description": "Aspectos claramente mejorables, aunque la respuesta sea correcta."},
+        "calidad_codigo": {
+          "type": "object",
+          "required": ["valoracion"],
+          "additionalProperties": false,
+          "properties": {
+            "valoracion": {"enum": ["buena", "aceptable", "mejorable", "deficiente", "no_evaluable"]},
+            "comentarios": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "dependencias": {
+          "type": "object",
+          "required": ["depende_de", "errores_heredados"],
+          "additionalProperties": false,
+          "properties": {
+            "depende_de": {"type": "array", "items": {"$ref": "#/$defs/qid"}},
+            "errores_heredados": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["cuestion", "descripcion"],
+                "additionalProperties": false,
+                "properties": {
+                  "cuestion": {"$ref": "#/$defs/qid"},
+                  "descripcion": {"type": "string", "minLength": 1}
+                }
+              }
+            }
+          }
+        },
+        "verificacion": {
+          "type": "object",
+          "required": ["metodos", "ejecutado"],
+          "additionalProperties": false,
+          "properties": {
+            "metodos": {
+              "type": "array", "minItems": 1, "uniqueItems": true,
+              "items": {"enum": ["analisis_estatico", "salidas_guardadas", "comparacion_referencia",
+                                 "revision_imagenes", "revision_manual", "ejecucion_aislada"]}
+            },
+            "ejecutado": {"type": "boolean"},
+            "limitaciones": {"type": ["string", "null"]}
+          }
+        },
+        "confianza": {"enum": ["alta", "media", "baja"]},
+        "revision_manual": {
+          "type": "object",
+          "required": ["requerida", "motivos"],
+          "additionalProperties": false,
+          "properties": {
+            "requerida": {"type": "boolean"},
+            "motivos": {"type": "array", "items": {"type": "string"}},
+            "resuelta_por": {"type": ["string", "null"]}
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "formato": {"const": "taskai/evaluacion"},
+    "version_esquema": {"const": 2},
+    "tarea": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {"id": {"type": "string"}, "titulo": {"type": ["string", "null"]}}
+    },
+    "alumno": {
+      "type": "object",
+      "required": ["usuario"],
+      "additionalProperties": false,
+      "properties": {
+        "usuario": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$"},
+        "nombre": {"type": ["string", "null"]}
+      }
+    },
+    "entrega": {
+      "type": "object",
+      "required": ["archivo", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "archivo": {"type": "string"},
+        "sha256": {"$ref": "#/$defs/sha256", "description": "Huella del archivo completo (bytes)."},
+        "huella_contenido": {"$ref": "#/$defs/sha256",
+                             "description": "Huella de tipo, fuente y salidas de las celdas, sin metadatos: permite distinguir un archivo reescrito por un editor de una entrega nueva."}
+      }
+    },
+    "rubrica": {
+      "type": "object",
+      "required": ["version", "especifica_sha256", "general_sha256", "cuestiones_sha256", "catalogo_version"],
+      "additionalProperties": false,
+      "description": "Versión y huellas (del contenido, no del texto) de lo usado para evaluar.",
+      "properties": {
+        "version": {"type": ["integer", "string"]},
+        "especifica_sha256": {"$ref": "#/$defs/sha256"},
+        "general_sha256": {"$ref": "#/$defs/sha256"},
+        "cuestiones_sha256": {"$ref": "#/$defs/sha256"},
+        "catalogo_version": {"type": "integer"}
+      }
+    },
+    "evaluador": {
+      "type": "object",
+      "required": ["tipo"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {"enum": ["llm", "profesor", "automatico"]},
+        "modelo": {"type": ["string", "null"]},
+        "skill": {"type": ["string", "null"]}
+      }
+    },
+    "fecha_evaluacion": {"type": "string", "format": "date-time"},
+    "cuestiones": {"type": "array", "items": {"$ref": "#/$defs/cuestion"}},
+    "incidencias_generales": {"type": "array", "items": {"$ref": "#/$defs/incidencia"}},
+    "observaciones_generales": {"type": ["string", "null"]},
+    "avisos": {"type": "array", "items": {"type": "string"}},
+    "historial": {
+      "type": "array",
+      "description": "Versiones anteriores de cuestiones reevaluadas.",
+      "items": {
+        "type": "object",
+        "required": ["fecha", "motivo", "cuestion_anterior"],
+        "additionalProperties": false,
+        "properties": {
+          "fecha": {"type": "string"},
+          "motivo": {"type": "string"},
+          "evaluador": {"type": ["object", "null"]},
+          "cuestion_anterior": {"$ref": "#/$defs/cuestion"}
+        }
+      }
+    },
+    "revisiones_profesor": {
+      "type": "array",
+      "description": "Modificaciones manuales; se aplican en orden sobre la evaluación original.",
+      "items": {
+        "type": "object",
+        "required": ["id", "fecha", "autor", "cuestion", "motivo", "cambios"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^R[0-9]+$"},
+          "fecha": {"type": "string"},
+          "autor": {"type": "string", "minLength": 1},
+          "cuestion": {"$ref": "#/$defs/qid"},
+          "motivo": {"type": "string", "minLength": 1},
+          "cambios": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "estado": {"enum": ["correcta", "parcialmente_correcta", "incorrecta", "sin_respuesta", "no_verificable"]},
+              "criterios": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "required": ["estado"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "estado": {"$ref": "#/$defs/estado_criterio"},
+                    "grado": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+                  }
+                }
+              },
+              "incidencias_anuladas": {"type": "array", "items": {"type": "string"}},
+              "incidencias_anadidas": {"type": "array", "items": {"$ref": "#/$defs/incidencia"}},
+              "observaciones_anadidas": {"type": "array", "items": {"type": "string"}},
+              "explicacion_errores": {"type": ["string", "null"]},
+              "solucion_propuesta": {
+                "type": ["object", "null"],
+                "required": ["descripcion"],
+                "additionalProperties": false,
+                "properties": {
+                  "descripcion": {"type": "string", "minLength": 1},
+                  "codigo": {"type": ["string", "null"]}
+                }
+              },
+              "revision_resuelta": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

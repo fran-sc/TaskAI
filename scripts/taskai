@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Lanzador de la CLI de TaskAI sin necesidad de instalar el paquete.
+# Uso: scripts/taskai preparar tareas/<tarea>
+set -euo pipefail
+RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PY="${RAIZ}/.venv/bin/python"
+[ -x "$PY" ] || PY="python3"
+PYTHONPATH="${RAIZ}/src${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m taskai "$@"

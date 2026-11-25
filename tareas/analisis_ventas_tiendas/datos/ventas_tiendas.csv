@@ -1,0 +1,13 @@
+ID_TIENDA,CIUDAD,MES,VENTAS,COSTE,CLIENTES,CATEGORIA_PRODUCTO
+101,Madrid,Enero,25000,15000,320,Audio
+102,Barcelona,Enero,27000,16000,340,TV
+103,Valencia,Enero,21000,13000,280,Móviles
+101,Madrid,Febrero,26000,15500,330,Audio
+102,Barcelona,Febrero,27500,16200,350,TV
+103,Valencia,Febrero,22000,13500,290,Móviles
+101,Madrid,Marzo,28000,16500,360,Audio
+102,Barcelona,Marzo,30000,17000,380,TV
+103,Valencia,Marzo,24000,14000,310,Móviles
+101,Madrid,Abril,29000,17000,370,Audio
+102,Barcelona,Abril,31000,17500,400,TV
+103,Valencia,Abril,25000,14500,320,Móviles

@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(scripts/taskai *)",
+      "Bash(.venv/bin/python -m pytest *)",
+      "Bash(.venv/bin/python -m pytest)"
+    ],
+    "deny": [
+      "Bash(jupyter nbconvert *--execute*)",
+      "Bash(jupyter execute *)",
+      "Bash(jupyter run *)",
+      "Bash(papermill *)",
+      "Bash(ipython *.ipynb*)",
+      "Read(./tareas/*/entregas/**)"
+    ]
+  }
+}

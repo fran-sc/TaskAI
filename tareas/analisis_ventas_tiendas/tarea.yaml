@@ -1,0 +1,16 @@
+# Configuración de la tarea analisis_ventas_tiendas.
+# Generado por `taskai preparar`; puede editarse a mano.
+# deteccion: sobrescribe los patrones de taskai.cuestiones.CONFIG_DETECCION.
+
+id: analisis_ventas_tiendas
+titulo: Análisis de ventas de una cadena de tiendas
+cuadernos:
+  enunciado: Ventas_Tiendas_BLANK.ipynb
+  solucion: Ventas_Tiendas_RESUELTO.ipynb
+entregas:
+  directorio: entregas
+  glob: Ventas_Tiendas_*.ipynb
+  regex_usuario: ^Ventas_Tiendas_(?P<usuario>.+?)\.ipynb$
+datos:
+  - ventas_tiendas.csv
+deteccion: {}

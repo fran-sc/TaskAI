@@ -1,0 +1,655 @@
+{
+  "formato": "taskai/cuestiones@1",
+  "tarea": {
+    "titulo": "Análisis de consumo y emisiones de vehículos",
+    "objetivo": "Analizar un conjunto de datos de vehículos a partir del archivo `vehiculos_emisiones.csv` utilizando **NumPy**, **Pandas** y **Matplotlib**.",
+    "version": null,
+    "nombre_entrega": "Vehiculos_Emisiones_USUARIO.ipynb",
+    "patron_entrega": {
+      "glob": "Vehiculos_Emisiones_*.ipynb",
+      "regex_usuario": "^Vehiculos_Emisiones_(?P<usuario>.+?)\\.ipynb$"
+    },
+    "archivos_datos": [
+      "vehiculos_emisiones.csv"
+    ]
+  },
+  "origen": {
+    "enunciado": {
+      "archivo": "Analisis_vehiculos_emisiones_BLANK.ipynb",
+      "sha256": "12c74653c68276c983e28e6065b6e250fa6a5162833a5d177cc134aac4f852c8"
+    },
+    "solucion": {
+      "archivo": "Analisis_vehiculos_emisiones_RESUELTO.ipynb",
+      "sha256": "53be027f4e46c10113af6d35d11b7ca11edcb38dab28be95496c39abc8b67af5"
+    }
+  },
+  "preambulo": {
+    "celda_identificacion": {
+      "indice": 0,
+      "id": "n4eWrowFkO98"
+    }
+  },
+  "cuestiones": [
+    {
+      "id": "Q01",
+      "numero": 1,
+      "titulo": "Importación de librerías y carga de datos",
+      "enunciado": "- Importa las librerías necesarias\n- Carga el archivo `vehiculos_emmisiones.csv` con los datos",
+      "apartados": [
+        "Importa las librerías necesarias",
+        "Carga el archivo `vehiculos_emmisiones.csv` con los datos"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 2,
+          "id": "95802685"
+        },
+        "codigo": [
+          {
+            "indice": 3,
+            "id": "c23f83f4"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\n# Cargar el archivo CSV\ndf = pd.read_csv('vehiculos_emisiones.csv')",
+        "codigo_alumno_esperado": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n# Cargar el archivo CSV\ndf = pd.read_csv('vehiculos_emisiones.csv')",
+        "salidas": [],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": true,
+        "simbolos": {
+          "define": [
+            "df",
+            "np",
+            "pd",
+            "plt"
+          ],
+          "usa": [],
+          "columnas_definidas": [],
+          "importa": [
+            "matplotlib.pyplot",
+            "numpy",
+            "pandas"
+          ]
+        }
+      },
+      "depende_de": [],
+      "avisos": [
+        "sin celda de resultado esperado",
+        "el enunciado cita «vehiculos_emmisiones.csv», pero la solución carga ['vehiculos_emisiones.csv']"
+      ]
+    },
+    {
+      "id": "Q02",
+      "numero": 2,
+      "titulo": "Exploración general del conjunto de datos",
+      "enunciado": "- Muestra las primeras filas\n- Muestra la información general de las columnas y sus tipos\n- Muestra los valores estadísticos de las columnas",
+      "apartados": [
+        "Muestra las primeras filas",
+        "Muestra la información general de las columnas y sus tipos",
+        "Muestra los valores estadísticos de las columnas"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "Primeras filas del DataFrame:\n    MARCA   MODELO   AÑO  CONSUMO_L100KM  EMISIONES_CO2  POTENCIA_CV  \\\n0  Toyota  Corolla  2015             6.2            120          110   \n1  Toyota    Yaris  2018             5.5            105           90   \n2  Toyota    Prius  2020             4.2             85          122   \n3    Ford    Focus  2016             6.8            130          125   \n4    Ford   Fiesta  2019             5.9            115           95   \n\n  TIPO_COMBUSTIBLE  \n0         Gasolina  \n1         Gasolina  \n2          Híbrido  \n3         Gasolina  \n4         Gasolina   \n\nInformación general:\n<class 'pandas.core.frame.DataFrame'>\nRangeIndex: 16 entries, 0 to 15\nData columns (total 7 columns):\n #   Column            Non-Null Count  Dtype  \n---  ------            --------------  -----  \n 0   MARCA             16 non-null     object\n 1   MODELO            16 non-null     object\n 2   AÑO               16 non-null     int64  \n 3   CONSUMO_L100KM    16 non-null     float64\n 4   EMISIONES_CO2     16 non-null     int64  \n 5   POTENCIA_CV       16 non-null     int64  \n 6   TIPO_COMBUSTIBLE  16 non-null     object\ndtypes: float64(1), int64(3), object(3)\nmemory usage: 1.0+ KB\nNone\n\nEstadísticas descriptivas:\n               AÑO  CONSUMO_L100KM  EMISIONES_CO2  POTENCIA_CV\ncount    16.000000       16.000000      16.000000     16.00000\nmean   2018.562500        6.056250     122.625000    120.12500\nstd       2.502499        0.815654      19.615895     20.03289\nmin    2015.000000        4.200000      85.000000     90.00000\n25%    2016.750000        5.750000     111.500000    107.50000\n50%    2018.500000        6.200000     122.500000    121.00000\n75%    2020.000000        6.575000     140.250000    136.00000\nmax    2024.000000        7.100000     150.000000    150.00000"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 4,
+          "id": "69c400e8"
+        },
+        "codigo": [
+          {
+            "indice": 6,
+            "id": "4754b675"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nprint(\"Primeras filas del DataFrame:\")\nprint(df.head(), \"\\n\")\n\nprint(\"Información general:\")\nprint(df.info(), \"\\n\")\n\nprint(\"Estadísticas descriptivas:\")\nprint(df.describe())",
+        "codigo_alumno_esperado": "print(\"Primeras filas del DataFrame:\")\nprint(df.head(), \"\\n\")\nprint(\"Información general:\")\nprint(df.info(), \"\\n\")\nprint(\"Estadísticas descriptivas:\")\nprint(df.describe())",
+        "salidas": [
+          "Primeras filas del DataFrame:\n    MARCA   MODELO   AÑO  CONSUMO_L100KM  EMISIONES_CO2  POTENCIA_CV  \\\n0  Toyota  Corolla  2015             6.2            120          110   \n1  Toyota    Yaris  2018             5.5            105           90   \n2  Toyota    Prius  2020             4.2             85          122   \n3    Ford    Focus  2016             6.8            130          125   \n4    Ford   Fiesta  2019             5.9            115           95   \n\n  TIPO_COMBUSTIBLE  \n0         Gasolina  \n1         Gasolina  \n2          Híbrido  \n3         Gasolina  \n4         Gasolina   \n\nInformación general:\n<class 'pandas.core.frame.DataFrame'>\nRangeIndex: 16 entries, 0 to 15\nData columns (total 7 columns):\n #   Column            Non-Null Count  Dtype  \n---  ------            --------------  -----  \n 0   MARCA             16 non-null     object \n 1   MODELO            16 non-null     object \n 2   AÑO               16 non-null     int64  \n 3   CONSUMO_L100KM    16 non-null     float64\n 4   EMISIONES_CO2     16 non-null     int64  \n 5   POTENCIA_CV       16 non-null     int64  \n 6   TIPO_COMBUSTIBLE  16 non-null     object \ndtypes: float64(1), int64(3), object(3)\nmemory usage: 1.0+ KB\nNone \n\nEstadísticas descriptivas:\n               AÑO  CONSUMO_L100KM  EMISIONES_CO2  POTENCIA_CV\ncount    16.000000       16.000000      16.000000     16.00000\nmean   2018.562500        6.056250     122.625000    120.12500\nstd       2.502499        0.815654      19.615895     20.03289\nmin    2015.000000        4.200000      85.000000     90.00000\n25%    2016.750000        5.750000     111.500000    107.50000\n50%    2018.500000        6.200000     122.500000    121.00000\n75%    2020.000000        6.575000     140.250000    136.00000\nmax    2024.000000        7.100000     150.000000    150.00000\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [],
+          "usa": [
+            "df"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q03",
+      "numero": 3,
+      "titulo": "Consumo promedio por tipo de combustible",
+      "enunciado": "- Calcula el consumo promedio a los 100 Km agrupando por el tipo de combustible\n- Muestra los resultado ordenados de menor a mayor",
+      "apartados": [
+        "Calcula el consumo promedio a los 100 Km agrupando por el tipo de combustible",
+        "Muestra los resultado ordenados de menor a mayor"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "Consumo medio (L/100 km) por tipo de combustible:\nTIPO_COMBUSTIBLE\nHíbrido     4.966667\nGasolina    6.230000\nDiésel      6.566667\nName: CONSUMO_L100KM, dtype: float64"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 7,
+          "id": "b7cf0db3"
+        },
+        "codigo": [
+          {
+            "indice": 9,
+            "id": "46c87d68"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nconsumo_combustible = df.groupby('TIPO_COMBUSTIBLE')['CONSUMO_L100KM'].mean().sort_values()\nprint('Consumo medio (L/100 km) por tipo de combustible:')\nprint(consumo_combustible)",
+        "codigo_alumno_esperado": "consumo_combustible = df.groupby('TIPO_COMBUSTIBLE')['CONSUMO_L100KM'].mean().sort_values()\nprint('Consumo medio (L/100 km) por tipo de combustible:')\nprint(consumo_combustible)",
+        "salidas": [
+          "Consumo medio (L/100 km) por tipo de combustible:\nTIPO_COMBUSTIBLE\nHíbrido     4.966667\nGasolina    6.230000\nDiésel      6.566667\nName: CONSUMO_L100KM, dtype: float64\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "consumo_combustible"
+          ],
+          "usa": [
+            "df"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q04",
+      "numero": 4,
+      "titulo": "Emisiones medias de CO₂ por marca",
+      "enunciado": "- Muestra las emisiones promedio de cada marca\n- Muestra las emisiones promedio pero sólo de las 3 marcas más contaminantes\n- Muestra los resultado ordenados de mayor a menor",
+      "apartados": [
+        "Muestra las emisiones promedio de cada marca",
+        "Muestra las emisiones promedio pero sólo de las 3 marcas más contaminantes",
+        "Muestra los resultado ordenados de mayor a menor"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "Emisiones medias de CO₂ por marca (g/km):\nMARCA\nBMW           146.000000\nVolkswagen    134.500000\nFord          130.000000\nRenault       117.666667\nToyota        103.333333\nHyundai       101.000000\nName: EMISIONES_CO2, dtype: float64\n\nTop 3 marcas más contaminantes:\nMARCA\nBMW           146.000000\nVolkswagen    134.500000\nFord          130.000000\nName: EMISIONES_CO2, dtype: float64"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 10,
+          "id": "6c5b2eb1"
+        },
+        "codigo": [
+          {
+            "indice": 12,
+            "id": "af88f99e"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nemisiones_marca = df.groupby('MARCA')['EMISIONES_CO2'].mean().sort_values(ascending=False)\nprint('Emisiones medias de CO₂ por marca (g/km):')\nprint(emisiones_marca)\n\nprint('\\nTop 3 marcas más contaminantes:')\nprint(emisiones_marca.head(3))",
+        "codigo_alumno_esperado": "emisiones_marca = df.groupby('MARCA')['EMISIONES_CO2'].mean().sort_values(ascending=False)\nprint('Emisiones medias de CO₂ por marca (g/km):')\nprint(emisiones_marca)\nprint('\\nTop 3 marcas más contaminantes:')\nprint(emisiones_marca.head(3))",
+        "salidas": [
+          "Emisiones medias de CO₂ por marca (g/km):\nMARCA\nBMW           146.000000\nVolkswagen    134.500000\nFord          130.000000\nRenault       117.666667\nToyota        103.333333\nHyundai       101.000000\nName: EMISIONES_CO2, dtype: float64\n\nTop 3 marcas más contaminantes:\nMARCA\nBMW           146.0\nVolkswagen    134.5\nFord          130.0\nName: EMISIONES_CO2, dtype: float64\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "emisiones_marca"
+          ],
+          "usa": [
+            "df"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q05",
+      "numero": 5,
+      "titulo": "Gráfico de dispersión: Potencia vs Consumo por tipo de combustible",
+      "enunciado": "- Crea un gráfico de dispersión de Potencia vs Consumo para cada tipo de combustible\n- Establece los títulos y activa las líneas del grid\n- Añade la leyenda",
+      "apartados": [
+        "Crea un gráfico de dispersión de Potencia vs Consumo para cada tipo de combustible",
+        "Establece los títulos y activa las líneas del grid",
+        "Añade la leyenda"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [],
+        "imagenes": [
+          {
+            "sha256": "5be324e85fdd7642b5b6b7d96fdf086a48de03ac8ff0596a8733a6d165c34bf1",
+            "mime": "image/png",
+            "celda": 14,
+            "ruta": "recursos/Q05_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 13,
+          "id": "053d7dbd"
+        },
+        "codigo": [
+          {
+            "indice": 15,
+            "id": "83081f2b"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nplt.figure(figsize=(7,6))\ntipos = df['TIPO_COMBUSTIBLE'].unique()\nfor tipo in tipos:\n    subset = df[df['TIPO_COMBUSTIBLE'] == tipo]\n    plt.scatter(subset['POTENCIA_CV'], subset['CONSUMO_L100KM'], label=tipo)\n\nplt.title('Potencia (CV) vs Consumo (L/100 km) por tipo de combustible')\nplt.xlabel('Potencia (CV)')\nplt.ylabel('Consumo (L/100 km)')\nplt.legend()\nplt.grid(True)\nplt.show()",
+        "codigo_alumno_esperado": "plt.figure(figsize=(7,6))\ntipos = df['TIPO_COMBUSTIBLE'].unique()\nfor tipo in tipos:\n    subset = df[df['TIPO_COMBUSTIBLE'] == tipo]\n    plt.scatter(subset['POTENCIA_CV'], subset['CONSUMO_L100KM'], label=tipo)\nplt.title('Potencia (CV) vs Consumo (L/100 km) por tipo de combustible')\nplt.xlabel('Potencia (CV)')\nplt.ylabel('Consumo (L/100 km)')\nplt.legend()\nplt.grid(True)\nplt.show()",
+        "salidas": [],
+        "imagenes": [
+          {
+            "sha256": "401c031166adab5cc269af669a7230af6969d03e0080879bc10438e1a0bd2f7b",
+            "mime": "image/png",
+            "celda": 15,
+            "ruta": "recursos/Q05_solucion_1.png"
+          }
+        ],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "subset",
+            "tipo",
+            "tipos"
+          ],
+          "usa": [
+            "df",
+            "plt"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q06",
+      "numero": 6,
+      "titulo": "Evolución de las emisiones medias de CO₂ por año",
+      "enunciado": "- Crea una gráfica que muestre la media de las emisiones de CO₂ por año de los modelos\n- Añade marcadores a la gráfica\n- Añade los títulos correspondientes",
+      "apartados": [
+        "Crea una gráfica que muestre la media de las emisiones de CO₂ por año de los modelos",
+        "Añade marcadores a la gráfica",
+        "Añade los títulos correspondientes"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          " Emisiones medias por año:\nAÑO\n2015    122.50\n2016    129.00\n2017    131.00\n2018    107.50\n2019    115.00\n2020    108.25\n2021    146.50\n2024    141.00\nName: EMISIONES_CO2, dtype: float64"
+        ],
+        "imagenes": [
+          {
+            "sha256": "f99fe941a36bf6a30ffd6611dab6d8f2316831a2b75b2bd8d5aebab6631415a2",
+            "mime": "image/png",
+            "celda": 17,
+            "ruta": "recursos/Q06_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 16,
+          "id": "0db32acf"
+        },
+        "codigo": [
+          {
+            "indice": 18,
+            "id": "8d160d3b"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nemisiones_anio = df.groupby('AÑO')['EMISIONES_CO2'].mean().sort_index()\n\nprint(f'Emisiones medias por año:\\n{emisiones_anio}\\n')\n\nplt.figure(figsize=(6,4))\nplt.plot(emisiones_anio.index, emisiones_anio.values, marker='o')\nplt.title('Evolución de las emisiones medias de CO₂ por año')\nplt.xlabel('Año')\nplt.ylabel('Emisiones medias (g/km)')\nplt.grid(True)\nplt.show()",
+        "codigo_alumno_esperado": "emisiones_anio = df.groupby('AÑO')['EMISIONES_CO2'].mean().sort_index()\nprint(f'Emisiones medias por año:\\n{emisiones_anio}\\n')\nplt.figure(figsize=(6,4))\nplt.plot(emisiones_anio.index, emisiones_anio.values, marker='o')\nplt.title('Evolución de las emisiones medias de CO₂ por año')\nplt.xlabel('Año')\nplt.ylabel('Emisiones medias (g/km)')\nplt.grid(True)\nplt.show()",
+        "salidas": [
+          "Emisiones medias por año:\nAÑO\n2015    122.50\n2016    129.00\n2017    131.00\n2018    107.50\n2019    115.00\n2020    108.25\n2021    146.50\n2024    141.00\nName: EMISIONES_CO2, dtype: float64\n\n"
+        ],
+        "imagenes": [
+          {
+            "sha256": "391fd433dc758dc215fcce405e3520f46bf10dc79a6266338c9da72d8e416f23",
+            "mime": "image/png",
+            "celda": 18,
+            "ruta": "recursos/Q06_solucion_1.png"
+          }
+        ],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "emisiones_anio"
+          ],
+          "usa": [
+            "df",
+            "plt"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q07",
+      "numero": 7,
+      "titulo": "Gráfico de dispersión: Potencia vs Emisiones por tipo de combustible",
+      "enunciado": "- Crea una figura con un gráfico de dispersión de Potencia vs Emisiones para cada tipo de combustible\n- Ajusta los títulos y escalas de los ejes\n- Establece marcadores y colores diferenciados",
+      "apartados": [
+        "Crea una figura con un gráfico de dispersión de Potencia vs Emisiones para cada tipo de combustible",
+        "Ajusta los títulos y escalas de los ejes",
+        "Establece marcadores y colores diferenciados"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [],
+        "imagenes": [
+          {
+            "sha256": "042acfc7651b4b721e26fbb549b63ba17e7362b5a6d5bfdf4b55db0b1cfd4e17",
+            "mime": "image/png",
+            "celda": 20,
+            "ruta": "recursos/Q07_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 19,
+          "id": "4c105b7e"
+        },
+        "codigo": [
+          {
+            "indice": 21,
+            "id": "NP8yup-XF7Rw"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nfig,ax = plt.subplots(ncols=3,nrows=1,figsize=(8.5,3.25))\nfig.suptitle('Potencia (CV) vs Emisiones de CO₂ (g/km)')\n\ntipos = df['TIPO_COMBUSTIBLE'].unique()\ncolors = ['blue', 'cyan', 'red', 'green']\nmarkers = ['x', 's', 'd', 'o']\ndata = zip(tipos, colors, markers)\n\nfor i,tipo in enumerate(data):\n    subset = df[df['TIPO_COMBUSTIBLE'] == tipo[0]]\n    ax[i].scatter(subset['POTENCIA_CV'], subset['EMISIONES_CO2'],\n                        marker=tipo[2],\n                        color=tipo[1])\n    ax[i].set_title(tipo[0])\n    ax[i].set_xlim(0,250)\n    ax[i].set_xlabel('Potencia (CV)')\n    ax[i].set_ylim(0,200)\n    ax[i].set_ylabel('Emisiones CO₂ (g/km)')\n    ax[i].grid(True)\n\nplt.tight_layout()\nplt.show()",
+        "codigo_alumno_esperado": "fig,ax = plt.subplots(ncols=3,nrows=1,figsize=(8.5,3.25))\nfig.suptitle('Potencia (CV) vs Emisiones de CO₂ (g/km)')\ntipos = df['TIPO_COMBUSTIBLE'].unique()\ncolors = ['blue', 'cyan', 'red', 'green']\nmarkers = ['x', 's', 'd', 'o']\ndata = zip(tipos, colors, markers)\nfor i,tipo in enumerate(data):\n    subset = df[df['TIPO_COMBUSTIBLE'] == tipo[0]]\n    ax[i].scatter(subset['POTENCIA_CV'], subset['EMISIONES_CO2'],\n                        marker=tipo[2],\n                        color=tipo[1])\n    ax[i].set_title(tipo[0])\n    ax[i].set_xlim(0,250)\n    ax[i].set_xlabel('Potencia (CV)')\n    ax[i].set_ylim(0,200)\n    ax[i].set_ylabel('Emisiones CO₂ (g/km)')\n    ax[i].grid(True)\nplt.tight_layout()\nplt.show()",
+        "salidas": [],
+        "imagenes": [
+          {
+            "sha256": "f572e28d5e0bd5e6efd05121e17d901df81d49e732767ff9c1f502c03e73f7cd",
+            "mime": "image/png",
+            "celda": 21,
+            "ruta": "recursos/Q07_solucion_1.png"
+          }
+        ],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "ax",
+            "colors",
+            "data",
+            "fig",
+            "i",
+            "markers",
+            "subset",
+            "tipo",
+            "tipos"
+          ],
+          "usa": [
+            "df",
+            "plt"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q08",
+      "numero": 8,
+      "titulo": "Identificación de vehículos eficientes",
+      "enunciado": "- Saca un listado de los vehículos más eficientes\n- Criterios de eficiencia:\n  - Consumo < 5 L/100km\n  - Emisiones < 100 g/km",
+      "apartados": [
+        "Saca un listado de los vehículos más eficientes",
+        "Criterios de eficiencia: Consumo < 5 L/100km; Emisiones < 100 g/km"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "      MARCA MODELO   AÑO  CONSUMO_L100KM  EMISIONES_CO2  POTENCIA_CV  \\\n2    Toyota  Prius  2020             4.2             85          122   \n13  Hyundai  Ioniq  2020             4.5             90          136   \n\n   TIPO_COMBUSTIBLE  \n2           Híbrido  \n13          Híbrido"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# Criterio de eficiencia:\n# - Consumo < 5 L/100 km\n# - Emisiones < 100 g/km\n\n# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 22,
+          "id": "e1891939"
+        },
+        "codigo": [
+          {
+            "indice": 24,
+            "id": "16a1c2ce"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# Criterio de eficiencia:\n# - Consumo < 5 L/100 km\n# - Emisiones < 100 g/km\n\n# SOLUCIÓN\neficientes = df[(df['CONSUMO_L100KM'] < 5) & (df['EMISIONES_CO2'] < 100)]\nprint(eficientes)",
+        "codigo_alumno_esperado": "eficientes = df[(df['CONSUMO_L100KM'] < 5) & (df['EMISIONES_CO2'] < 100)]\nprint(eficientes)",
+        "salidas": [
+          "      MARCA MODELO   AÑO  CONSUMO_L100KM  EMISIONES_CO2  POTENCIA_CV  \\\n2    Toyota  Prius  2020             4.2             85          122   \n13  Hyundai  Ioniq  2020             4.5             90          136   \n\n   TIPO_COMBUSTIBLE  \n2           Híbrido  \n13          Híbrido  \n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "eficientes"
+          ],
+          "usa": [
+            "df"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q09",
+      "numero": 9,
+      "titulo": "Estadísticas del consumo (NumPy)",
+      "enunciado": "- Calcula la media y la mediana.\n- Calcula la desviación estándar poblacional.\n- Calcula el máximo y el mínimo.",
+      "apartados": [
+        "Calcula la media y la mediana.",
+        "Calcula la desviación estándar poblacional.",
+        "Calcula el máximo y el mínimo."
+      ],
+      "librerias_exigidas": [
+        "NumPy"
+      ],
+      "resultado_esperado": {
+        "texto": [
+          "Media del consumo: 6.06 L/100 km\nMediana del consumo: 6.20 L/100 km\nDesviación estándar del consumo: 0.79 L/100 km\nConsumo máximo: 7.10 L/100 km\nConsumo mínimo: 4.20 L/100 km"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 25,
+          "id": "44459b03"
+        },
+        "codigo": [
+          {
+            "indice": 27,
+            "id": "11819ac7"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nconsumo_vals = df['CONSUMO_L100KM'].values\n\nmedia_consumo = np.mean(consumo_vals)\nmediana_consumo = np.median(consumo_vals)\nstd_consumo = np.std(consumo_vals)\nmax_consumo = np.max(consumo_vals)\nmin_consumo = np.min(consumo_vals)\n\nprint(f'Media del consumo: {media_consumo:.2f} L/100 km')\nprint(f'Mediana del consumo: {mediana_consumo:.2f} L/100 km')\nprint(f'Desviación estándar del consumo: {std_consumo:.2f} L/100 km')\nprint(f'Consumo máximo: {max_consumo:.2f} L/100 km')\nprint(f'Consumo mínimo: {min_consumo:.2f} L/100 km')",
+        "codigo_alumno_esperado": "consumo_vals = df['CONSUMO_L100KM'].values\nmedia_consumo = np.mean(consumo_vals)\nmediana_consumo = np.median(consumo_vals)\nstd_consumo = np.std(consumo_vals)\nmax_consumo = np.max(consumo_vals)\nmin_consumo = np.min(consumo_vals)\nprint(f'Media del consumo: {media_consumo:.2f} L/100 km')\nprint(f'Mediana del consumo: {mediana_consumo:.2f} L/100 km')\nprint(f'Desviación estándar del consumo: {std_consumo:.2f} L/100 km')\nprint(f'Consumo máximo: {max_consumo:.2f} L/100 km')\nprint(f'Consumo mínimo: {min_consumo:.2f} L/100 km')",
+        "salidas": [
+          "Media del consumo: 6.06 L/100 km\nMediana del consumo: 6.20 L/100 km\nDesviación estándar del consumo: 0.79 L/100 km\nConsumo máximo: 7.10 L/100 km\nConsumo mínimo: 4.20 L/100 km\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "consumo_vals",
+            "max_consumo",
+            "media_consumo",
+            "mediana_consumo",
+            "min_consumo",
+            "std_consumo"
+          ],
+          "usa": [
+            "df",
+            "np"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q10",
+      "numero": 10,
+      "titulo": "Potencia y emisiones medias por tipo de combustible",
+      "enunciado": "- Calcula la potencia y emisiones medias por tipo de combustible.\n- Represéntalo en una figura de dos gráficos de diagrama de barras agrupadas.\n- Ajusta títulos y escala de ejes.\n- Muestra la leyenda.",
+      "apartados": [
+        "Calcula la potencia y emisiones medias por tipo de combustible.",
+        "Represéntalo en una figura de dos gráficos de diagrama de barras agrupadas.",
+        "Ajusta títulos y escala de ejes.",
+        "Muestra la leyenda."
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [],
+        "imagenes": [
+          {
+            "sha256": "e358ea5ae2343360b03d8ead8393c3f38f7cbe7fc1152007cf0eced7541d59e5",
+            "mime": "image/png",
+            "celda": 29,
+            "ruta": "recursos/Q10_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 28,
+          "id": "6090ae87"
+        },
+        "codigo": [
+          {
+            "indice": 30,
+            "id": "zMaehgbAN01L"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nresumen_combustible = df.groupby('TIPO_COMBUSTIBLE')[['POTENCIA_CV', 'EMISIONES_CO2']].mean()\n\nindices = np.arange(len(resumen_combustible))\n\nancho = 0.15\n\nplt.figure(figsize=(7,4))\nplt.bar(indices - ancho/2, resumen_combustible['POTENCIA_CV'], width=ancho, label='Potencia media (CV)')\nplt.bar(indices + ancho/2, resumen_combustible['EMISIONES_CO2'], width=ancho, label='Emisiones medias (g/km)')\n\nplt.xticks(indices, resumen_combustible.index)\nplt.title('Potencia y emisiones medias por tipo de combustible')\nplt.ylabel('Valor medio')\nplt.ylim(0,175)\nplt.xlabel('Tipo de combustible')\nplt.legend()\nplt.grid(axis='y', linestyle='--', alpha=0.7)\nplt.show()",
+        "codigo_alumno_esperado": "resumen_combustible = df.groupby('TIPO_COMBUSTIBLE')[['POTENCIA_CV', 'EMISIONES_CO2']].mean()\nindices = np.arange(len(resumen_combustible))\nancho = 0.15\nplt.figure(figsize=(7,4))\nplt.bar(indices - ancho/2, resumen_combustible['POTENCIA_CV'], width=ancho, label='Potencia media (CV)')\nplt.bar(indices + ancho/2, resumen_combustible['EMISIONES_CO2'], width=ancho, label='Emisiones medias (g/km)')\nplt.xticks(indices, resumen_combustible.index)\nplt.title('Potencia y emisiones medias por tipo de combustible')\nplt.ylabel('Valor medio')\nplt.ylim(0,175)\nplt.xlabel('Tipo de combustible')\nplt.legend()\nplt.grid(axis='y', linestyle='--', alpha=0.7)\nplt.show()",
+        "salidas": [],
+        "imagenes": [
+          {
+            "sha256": "064950a89b1a41814313adaef5e87d2b45ec7dbf691aed25f57c5e8bf9dcc03d",
+            "mime": "image/png",
+            "celda": 30,
+            "ruta": "recursos/Q10_solucion_1.png"
+          }
+        ],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "ancho",
+            "indices",
+            "resumen_combustible"
+          ],
+          "usa": [
+            "df",
+            "np",
+            "plt"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    }
+  ],
+  "avisos": [
+    "Q01: sin celda de resultado esperado",
+    "Q01: el enunciado cita «vehiculos_emmisiones.csv», pero la solución carga ['vehiculos_emisiones.csv']"
+  ]
+}

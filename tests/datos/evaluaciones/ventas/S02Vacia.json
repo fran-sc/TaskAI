@@ -1,0 +1,649 @@
+{
+  "formato": "taskai/evaluacion",
+  "version_esquema": 2,
+  "tarea": {
+    "id": "analisis_ventas_tiendas",
+    "titulo": "Análisis de ventas de una cadena de tiendas"
+  },
+  "alumno": {
+    "usuario": "S02Vacia",
+    "nombre": null
+  },
+  "entrega": {
+    "archivo": "Ventas_Tiendas_S02Vacia.ipynb",
+    "sha256": "852daf6d188f09f5829f111e32e46195a1e03c366b058f84d154e46f4c53f49f"
+  },
+  "rubrica": {
+    "version": 1,
+    "especifica_sha256": "868afb49cc0230ee5c6a5cf59339b829fd2aa0dd72674ddb59f65b04d5b46f3e",
+    "general_sha256": "1b0941011f5a9f70ef4b23f9f43bae92f1d481f6faa60e4859a6bee103b1c1ad",
+    "cuestiones_sha256": "1a03f8029a5091c4c14706484b713bf231361bd5043d9414dc9f19f888cfad2b",
+    "catalogo_version": 1
+  },
+  "evaluador": {
+    "tipo": "llm",
+    "modelo": null,
+    "skill": "corregir-tarea"
+  },
+  "fecha_evaluacion": "2026-11-25T10:36:20+00:00",
+  "cuestiones": [
+    {
+      "id": "Q01",
+      "dependencias": {
+        "depende_de": [],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "sin_respuesta",
+      "criterios": {
+        "importa_librerias_necesarias": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        },
+        "carga_archivo_ventas_tiendas": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "sin_respuesta",
+          "descripcion": "No hay código del alumno: solo el proporcionado por el profesor.",
+          "gravedad": null,
+          "criterios_afectados": [],
+          "heredada_de": null,
+          "origen": "automatico",
+          "evidencias": [
+            {
+              "tipo": "ausencia",
+              "celda": 4,
+              "fragmento": "# SOLUCIÓN",
+              "descripcion": "Celda de respuesta sin código propio"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "La cuestión no tiene respuesta del alumno.",
+      "solucion_propuesta": {
+        "descripcion": "Solución de referencia del profesor.",
+        "codigo": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.read_csv('ventas_tiendas.csv')"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "no_evaluable",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q02",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "sin_respuesta",
+      "criterios": {
+        "muestra_primeras_filas": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        },
+        "muestra_informacion_general_columnas": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        },
+        "muestra_valores_estadisticos_columnas": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "sin_respuesta",
+          "descripcion": "No hay código del alumno: solo el proporcionado por el profesor.",
+          "gravedad": null,
+          "criterios_afectados": [],
+          "heredada_de": null,
+          "origen": "automatico",
+          "evidencias": [
+            {
+              "tipo": "ausencia",
+              "celda": 6,
+              "fragmento": "# SOLUCIÓN",
+              "descripcion": "Celda de respuesta sin código propio"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "La cuestión no tiene respuesta del alumno.",
+      "solucion_propuesta": {
+        "descripcion": "Solución de referencia del profesor.",
+        "codigo": "print(\"Primeras filas del DataFrame:\")\nprint(df.head(), \"\\n\")\nprint(\"Información general:\")\nprint(df.info(), \"\\n\")\nprint(\"Estadísticas descriptivas:\")\nprint(df.describe())"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "no_evaluable",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q03",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "sin_respuesta",
+      "criterios": {
+        "anade_columna_beneficio_bruto": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "sin_respuesta",
+          "descripcion": "No hay código del alumno: solo el proporcionado por el profesor.",
+          "gravedad": null,
+          "criterios_afectados": [],
+          "heredada_de": null,
+          "origen": "automatico",
+          "evidencias": [
+            {
+              "tipo": "ausencia",
+              "celda": 9,
+              "fragmento": "# SOLUCIÓN",
+              "descripcion": "Celda de respuesta sin código propio"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "La cuestión no tiene respuesta del alumno.",
+      "solucion_propuesta": {
+        "descripcion": "Solución de referencia del profesor.",
+        "codigo": "df['BENEFICIO'] = df['VENTAS'] - df['COSTE']\ndf.head()"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "no_evaluable",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q04",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "sin_respuesta",
+      "criterios": {
+        "identifica_tienda_mayores_ventas": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "sin_respuesta",
+          "descripcion": "No hay código del alumno: solo el proporcionado por el profesor.",
+          "gravedad": null,
+          "criterios_afectados": [],
+          "heredada_de": null,
+          "origen": "automatico",
+          "evidencias": [
+            {
+              "tipo": "ausencia",
+              "celda": 12,
+              "fragmento": "# SOLUCIÓN",
+              "descripcion": "Celda de respuesta sin código propio"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "La cuestión no tiene respuesta del alumno.",
+      "solucion_propuesta": {
+        "descripcion": "Solución de referencia del profesor.",
+        "codigo": "promedios = df.groupby('ID_TIENDA')['VENTAS'].mean()\nprint(\"Ventas medias por tienda:\")\nprint(promedios)\ntienda_top = promedios.idxmax()\nprint(f\"\\nLa tienda con mayores ventas promedio es la tienda {tienda_top}.\")"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "no_evaluable",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q05",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "sin_respuesta",
+      "criterios": {
+        "calcula_ventas_totales_ciudad": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "sin_respuesta",
+          "descripcion": "No hay código del alumno: solo el proporcionado por el profesor.",
+          "gravedad": null,
+          "criterios_afectados": [],
+          "heredada_de": null,
+          "origen": "automatico",
+          "evidencias": [
+            {
+              "tipo": "ausencia",
+              "celda": 15,
+              "fragmento": "# SOLUCIÓN",
+              "descripcion": "Celda de respuesta sin código propio"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "La cuestión no tiene respuesta del alumno.",
+      "solucion_propuesta": {
+        "descripcion": "Solución de referencia del profesor.",
+        "codigo": "ventas_ciudad = df.groupby('CIUDAD')['VENTAS'].sum().sort_values(ascending=False)\nprint(\"Ventas totales por ciudad:\")\nprint(ventas_ciudad)"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "no_evaluable",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q06",
+      "dependencias": {
+        "depende_de": [
+          "Q01",
+          "Q05"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "sin_respuesta",
+      "criterios": {
+        "muestra_grafico_barras_ventas": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "sin_respuesta",
+          "descripcion": "No hay código del alumno: solo el proporcionado por el profesor.",
+          "gravedad": null,
+          "criterios_afectados": [],
+          "heredada_de": null,
+          "origen": "automatico",
+          "evidencias": [
+            {
+              "tipo": "ausencia",
+              "celda": 18,
+              "fragmento": "# SOLUCIÓN",
+              "descripcion": "Celda de respuesta sin código propio"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "La cuestión no tiene respuesta del alumno.",
+      "solucion_propuesta": {
+        "descripcion": "Solución de referencia del profesor.",
+        "codigo": "plt.figure(figsize=(7,5))\nventas_ciudad.plot(kind='bar', color='skyblue', edgecolor='black')\nplt.title(\"Ventas totales por ciudad\")\nplt.ylabel(\"Euros (€)\")\nplt.xlabel(\"Ciudad\")\nplt.grid(axis='y', linestyle='--', alpha=0.7)\nplt.show()"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "no_evaluable",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q07",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "sin_respuesta",
+      "criterios": {
+        "analiza_evolucion_mensual_ventas": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        },
+        "muestra_grafico_evolucion": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "sin_respuesta",
+          "descripcion": "No hay código del alumno: solo el proporcionado por el profesor.",
+          "gravedad": null,
+          "criterios_afectados": [],
+          "heredada_de": null,
+          "origen": "automatico",
+          "evidencias": [
+            {
+              "tipo": "ausencia",
+              "celda": 21,
+              "fragmento": "# SOLUCIÓN",
+              "descripcion": "Celda de respuesta sin código propio"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "La cuestión no tiene respuesta del alumno.",
+      "solucion_propuesta": {
+        "descripcion": "Solución de referencia del profesor.",
+        "codigo": "# agrupamos por mes\nventas_mes = df.groupby('MES')['VENTAS'].sum()\n# ordenamos por los meses\nmeses_orden = ['Enero', 'Febrero', 'Marzo', 'Abril']\nventas_mes_ordenado = ventas_mes.reindex(meses_orden)\n# mostramos las ventas\nprint(\"Ventas totales por mes:\")\nfor mes, ventas in ventas_mes_ordenado.items():\n    print(f'{mes:9s}{ventas}')\nprint()\n# generamos la gráfica\nplt.figure(figsize=(8,5))\nventas_mes_ordenado.plot(kind='line', marker='o', color='green')\nplt.title(\"Evolución mensual de las ventas totales\")\nplt.ylabel(\"Ventas (€)\")\nplt.xlabel(\"Mes\")\nplt.grid(True)\nplt.show()"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "no_evaluable",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q08",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "sin_respuesta",
+      "criterios": {
+        "encuentra_categoria_mas_clientes": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "sin_respuesta",
+          "descripcion": "No hay código del alumno: solo el proporcionado por el profesor.",
+          "gravedad": null,
+          "criterios_afectados": [],
+          "heredada_de": null,
+          "origen": "automatico",
+          "evidencias": [
+            {
+              "tipo": "ausencia",
+              "celda": 24,
+              "fragmento": "# SOLUCIÓN",
+              "descripcion": "Celda de respuesta sin código propio"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "La cuestión no tiene respuesta del alumno.",
+      "solucion_propuesta": {
+        "descripcion": "Solución de referencia del profesor.",
+        "codigo": "clientes_categoria = df.groupby('CATEGORIA_PRODUCTO')['CLIENTES'].mean()\ncategoria_top = clientes_categoria.idxmax()\nprint(\"Clientes promedio por categoría:\")\nprint(clientes_categoria)\nprint(f\"\\nLa categoría con más clientes promedio es: {categoria_top}\")"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "no_evaluable",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q09",
+      "dependencias": {
+        "depende_de": [
+          "Q01",
+          "Q03"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "sin_respuesta",
+      "criterios": {
+        "calcula_media": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        },
+        "calcula_desviacion_estandar_ddof": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        },
+        "calcula_maximo_minimo": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "sin_respuesta",
+          "descripcion": "No hay código del alumno: solo el proporcionado por el profesor.",
+          "gravedad": null,
+          "criterios_afectados": [],
+          "heredada_de": null,
+          "origen": "automatico",
+          "evidencias": [
+            {
+              "tipo": "ausencia",
+              "celda": 27,
+              "fragmento": "# SOLUCIÓN",
+              "descripcion": "Celda de respuesta sin código propio"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "La cuestión no tiene respuesta del alumno.",
+      "solucion_propuesta": {
+        "descripcion": "Solución de referencia del profesor.",
+        "codigo": "beneficios = df['BENEFICIO'].values\nprint(\"Media del beneficio:\", np.mean(beneficios))\nprint(\"Desviación estándar del beneficio:\", np.std(beneficios))\nprint(\"Beneficio máximo:\", np.max(beneficios))\nprint(\"Beneficio mínimo:\", np.min(beneficios))"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "no_evaluable",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q10",
+      "dependencias": {
+        "depende_de": [
+          "Q01",
+          "Q03"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "sin_respuesta",
+      "criterios": {
+        "muestra_grafico_combinado_ventas": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Sin respuesta."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "sin_respuesta",
+          "descripcion": "No hay código del alumno: solo el proporcionado por el profesor.",
+          "gravedad": null,
+          "criterios_afectados": [],
+          "heredada_de": null,
+          "origen": "automatico",
+          "evidencias": [
+            {
+              "tipo": "ausencia",
+              "celda": 30,
+              "fragmento": "# SOLUCIÓN",
+              "descripcion": "Celda de respuesta sin código propio"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "La cuestión no tiene respuesta del alumno.",
+      "solucion_propuesta": {
+        "descripcion": "Solución de referencia del profesor.",
+        "codigo": "resumen = df.groupby('CIUDAD')[['VENTAS','BENEFICIO']].sum()\nplt.figure(figsize=(8,6))\nplt.bar(resumen.index, resumen['VENTAS'], label='Ventas', alpha=0.7)\nplt.bar(resumen.index, resumen['BENEFICIO'], label='Beneficio', alpha=0.7)\nplt.title(\"Ventas y beneficios totales por ciudad\")\nplt.ylabel(\"Euros (€)\")\nplt.xlabel(\"Ciudad\")\nplt.legend()\nplt.grid(axis='y', linestyle='--', alpha=0.6)\nplt.show()"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "no_evaluable",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    }
+  ],
+  "incidencias_generales": [],
+  "observaciones_generales": null,
+  "avisos": [
+    "el alumno no ha escrito su nombre en la celda ALUMNO"
+  ],
+  "historial": [],
+  "revisiones_profesor": []
+}

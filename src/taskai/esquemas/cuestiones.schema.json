@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "taskai/cuestiones@1",
+  "title": "Cuestiones extraídas de una tarea (cuestiones.json, generado)",
+  "type": "object",
+  "required": ["formato", "tarea", "origen", "cuestiones", "avisos"],
+  "$defs": {
+    "imagen": {
+      "type": "object",
+      "required": ["sha256", "mime", "celda"],
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "mime": {"type": "string"},
+        "celda": {"type": "integer"},
+        "ruta": {"type": "string"}
+      }
+    },
+    "ref_celda": {
+      "type": "object",
+      "required": ["indice"],
+      "properties": {"indice": {"type": "integer"}, "id": {"type": ["string", "null"]}}
+    }
+  },
+  "properties": {
+    "formato": {"const": "taskai/cuestiones@1"},
+    "tarea": {
+      "type": "object",
+      "properties": {
+        "titulo": {"type": ["string", "null"]},
+        "objetivo": {"type": ["string", "null"]},
+        "version": {"type": ["string", "null"]},
+        "nombre_entrega": {"type": ["string", "null"]},
+        "archivos_datos": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "origen": {"type": "object"},
+    "preambulo": {"type": "object"},
+    "cuestiones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "numero", "titulo", "enunciado", "apartados", "resultado_esperado",
+                     "codigo_profesor", "celdas_enunciado", "depende_de", "avisos"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^Q[0-9]{2,}$"},
+          "numero": {"type": "integer", "minimum": 0},
+          "titulo": {"type": "string"},
+          "enunciado": {"type": "string"},
+          "apartados": {"type": "array", "items": {"type": "string"}},
+          "librerias_exigidas": {"type": "array", "items": {"type": "string"}},
+          "resultado_esperado": {
+            "type": "object",
+            "required": ["texto", "imagenes"],
+            "properties": {
+              "texto": {"type": "array", "items": {"type": "string"}},
+              "imagenes": {"type": "array", "items": {"$ref": "#/$defs/imagen"}}
+            }
+          },
+          "codigo_profesor": {"type": "string"},
+          "celdas_enunciado": {
+            "type": "object",
+            "properties": {
+              "encabezado": {"$ref": "#/$defs/ref_celda"},
+              "codigo": {"type": "array", "items": {"$ref": "#/$defs/ref_celda"}}
+            }
+          },
+          "solucion": {
+            "type": ["object", "null"],
+            "required": ["codigo", "salidas", "imagenes"],
+            "properties": {
+              "codigo": {"type": "string"},
+              "codigo_alumno_esperado": {"type": "string"},
+              "salidas": {"type": "array", "items": {"type": "string"}},
+              "imagenes": {"type": "array", "items": {"$ref": "#/$defs/imagen"}},
+              "con_errores": {"type": "boolean"},
+              "sin_salidas": {"type": "boolean"},
+              "simbolos": {"type": "object"}
+            }
+          },
+          "depende_de": {"type": "array", "items": {"type": "string"}},
+          "avisos": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "avisos": {"type": "array", "items": {"type": "string"}}
+  }
+}

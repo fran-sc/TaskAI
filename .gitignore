@@ -1,0 +1,34 @@
+# --- Entorno Python ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Datos personales del alumnado: NUNCA a Git ---
+# Entregas, evaluaciones, informes y calificaciones contienen nombres,
+# usuarios y notas. Solo se versiona el marcador .gitkeep de cada carpeta.
+tareas/*/entregas/*
+!tareas/*/entregas/.gitkeep
+tareas/*/evaluaciones/*
+!tareas/*/evaluaciones/.gitkeep
+tareas/*/informes/**/*
+!tareas/*/informes/*/
+!tareas/*/informes/*/.gitkeep
+tareas/*/calificaciones*.csv
+tareas/*/notas*.csv
+*.zip
+
+# --- Copias de seguridad generadas por taskai ---
+*.bak
+
+# --- Editores / sistema ---
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
+
+# --- Claude Code: ajustes personales (los del proyecto, .claude/settings.json, sí se versionan) ---
+.claude/settings.local.json

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "taskai/tarea@1",
+  "title": "Configuración de una tarea (tarea.yaml)",
+  "type": "object",
+  "required": ["id", "cuadernos"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$"},
+    "titulo": {"type": ["string", "null"]},
+    "cuadernos": {
+      "type": "object",
+      "required": ["enunciado"],
+      "properties": {
+        "enunciado": {"type": "string"},
+        "solucion": {"type": ["string", "null"]}
+      }
+    },
+    "entregas": {
+      "type": "object",
+      "properties": {
+        "directorio": {"type": "string"},
+        "glob": {"type": "string"},
+        "regex_usuario": {"type": ["string", "null"]}
+      }
+    },
+    "datos": {"type": "array", "items": {"type": "string"}},
+    "deteccion": {"type": ["object", "null"]}
+  }
+}

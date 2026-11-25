@@ -1,0 +1,181 @@
+# Rúbrica ESPECÍFICA de la tarea analisis_ventas_tiendas.
+# Generada por `taskai preparar` y pensada para editarse a mano.
+# - peso: peso relativo de la cuestión (por defecto, todas iguales).
+# - criterios: nombre -> {peso, descripcion} o nombre -> peso. Los pesos de
+#   cada cuestión deberían sumar 1 (si no, se normalizan al calificar).
+# - requisitos: condiciones obligatorias (p. ej. «Utilizar NumPy»).
+# - depende_de: cuestiones de las que hereda resultados; un error heredado
+#   solo se penaliza en la cuestión de origen.
+# - alternativas_aceptables / errores_frecuentes / notas: indicaciones para el corrector.
+# - huella_enunciado: NO editar. Identifica el enunciado con el que se revisó la
+#   cuestión; si el enunciado cambia, `taskai validar` avisa. Tras revisar los
+#   criterios, `taskai confirmar <tarea> <Qnn>` la actualiza.
+# Al volver a ejecutar `taskai preparar --fusionar` se conservan los cambios
+# (pero no los comentarios) y se guarda una copia .bak.
+
+formato: taskai/rubrica@1
+tarea:
+  id: analisis_ventas_tiendas
+  titulo: Análisis de ventas de una cadena de tiendas
+  version: 1
+cuestiones:
+  - id: Q01
+    titulo: Importación de datos
+    peso: 1
+    criterios:
+      importa_librerias_necesarias:
+        peso: 0.5
+        descripcion: Importa las librerías necesarias
+      carga_archivo_ventas_tiendas:
+        peso: 0.5
+        descripcion: Carga el archivo `ventas_tiendas.csv` con los datos de ventas
+    requisitos: []
+    depende_de: []
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: f7014be8c6d8
+  - id: Q02
+    titulo: Datos generales
+    peso: 1
+    criterios:
+      muestra_primeras_filas:
+        peso: 0.33
+        descripcion: Muestra las primeras filas
+      muestra_informacion_general_columnas:
+        peso: 0.33
+        descripcion: Muestra la información general de las columnas y sus tipos
+      muestra_valores_estadisticos_columnas:
+        peso: 0.34
+        descripcion: Muestra los valores estadísticos de las columnas
+    requisitos: []
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: f81a125ffe64
+  - id: Q03
+    titulo: Cálculo del Beneficio
+    peso: 1
+    criterios:
+      anade_columna_beneficio_bruto:
+        peso: 1.0
+        descripcion: Añade una columna `BENEFICIO` con el beneficio bruto para cada fila (VENTAS - COSTE)
+    requisitos: []
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: 0eaa82fd3faf
+  - id: Q04
+    titulo: Ventas promedio por tienda
+    peso: 1
+    criterios:
+      identifica_tienda_mayores_ventas:
+        peso: 1.0
+        descripcion: Identifica la tienda con mayores ventas promedio
+    requisitos: []
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: e763f79611dc
+  - id: Q05
+    titulo: Ventas totales por ciudad (valor)
+    peso: 1
+    criterios:
+      calcula_ventas_totales_ciudad:
+        peso: 1.0
+        descripcion: Calcula las ventas totales por ciudad
+    requisitos: []
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: f4949393ab5b
+  - id: Q06
+    titulo: Ventas totales por ciudad (gráfico)
+    peso: 1
+    criterios:
+      muestra_grafico_barras_ventas:
+        peso: 1.0
+        descripcion: Muestra un gráfico de barras de las ventas por ciudad
+    requisitos: []
+    depende_de:
+      - Q01
+      - Q05
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: 9b98544790a0
+  - id: Q07
+    titulo: Evolución ventas/mes
+    peso: 1
+    criterios:
+      analiza_evolucion_mensual_ventas:
+        peso: 0.5
+        descripcion: Analiza la evolución mensual de las ventas totales ordenado por mes
+      muestra_grafico_evolucion:
+        peso: 0.5
+        descripcion: Muestra un gráfico con la evolución
+    requisitos: []
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: 3404f9cba77d
+  - id: Q08
+    titulo: Análisis de categorías de producto
+    peso: 1
+    criterios:
+      encuentra_categoria_mas_clientes:
+        peso: 1.0
+        descripcion: Encuentra la categoría con más clientes promedio
+    requisitos: []
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: c75ca3fc70e2
+  - id: Q09
+    titulo: Estadísticas del beneficio
+    peso: 1
+    criterios:
+      calcula_media:
+        peso: 0.33
+        descripcion: Calcula la media.
+      calcula_desviacion_estandar_ddof:
+        peso: 0.33
+        descripcion: Calcula la desviación estándar (ddof=0).
+      calcula_maximo_minimo:
+        peso: 0.34
+        descripcion: Calcula el máximo y el mínimo.
+    requisitos: []
+    depende_de:
+      - Q01
+      - Q03
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: dcd8eaa078c0
+  - id: Q10
+    titulo: Ventas/Beneficios por ciudad
+    peso: 1
+    criterios:
+      muestra_grafico_combinado_ventas:
+        peso: 1.0
+        descripcion: 'Muestra un gráfico combinado: Ventas vs Beneficios por ciudad'
+    requisitos: []
+    depende_de:
+      - Q01
+      - Q03
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: 3786bae9e3e9

@@ -1,0 +1,565 @@
+{
+  "formato": "taskai/evaluacion",
+  "version_esquema": 2,
+  "tarea": {
+    "id": "analisis_ventas_tiendas",
+    "titulo": "Análisis de ventas de una cadena de tiendas"
+  },
+  "alumno": {
+    "usuario": "S04Parcial",
+    "nombre": "Alumna Sintética Cuatro"
+  },
+  "entrega": {
+    "archivo": "Ventas_Tiendas_S04Parcial.ipynb",
+    "sha256": "a7430c1654cbb34b496718212098036f1cb2756f4431a95409816aa77fc83407"
+  },
+  "rubrica": {
+    "version": 1,
+    "especifica_sha256": "868afb49cc0230ee5c6a5cf59339b829fd2aa0dd72674ddb59f65b04d5b46f3e",
+    "general_sha256": "1b0941011f5a9f70ef4b23f9f43bae92f1d481f6faa60e4859a6bee103b1c1ad",
+    "cuestiones_sha256": "1a03f8029a5091c4c14706484b713bf231361bd5043d9414dc9f19f888cfad2b",
+    "catalogo_version": 1
+  },
+  "evaluador": {
+    "tipo": "llm",
+    "modelo": "claude-opus-5-5",
+    "skill": "corregir-tarea"
+  },
+  "fecha_evaluacion": "2026-11-25T10:36:20+00:00",
+  "cuestiones": [
+    {
+      "id": "Q01",
+      "dependencias": {
+        "depende_de": [],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "correcta",
+      "criterios": {
+        "importa_librerias_necesarias": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "carga_archivo_ventas_tiendas": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        }
+      },
+      "incidencias": [],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q02",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia",
+          "salidas_guardadas"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "correcta",
+      "criterios": {
+        "muestra_primeras_filas": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "muestra_informacion_general_columnas": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "muestra_valores_estadisticos_columnas": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        }
+      },
+      "incidencias": [],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q03",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia",
+          "salidas_guardadas"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "correcta",
+      "criterios": {
+        "anade_columna_beneficio_bruto": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        }
+      },
+      "incidencias": [],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q04",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "salidas_guardadas",
+          "comparacion_referencia"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "parcialmente_correcta",
+      "criterios": {
+        "identifica_tienda_mayores_ventas": {
+          "estado": "parcialmente_cumplido",
+          "grado": 0.5,
+          "justificacion": "Calcula correctamente las medias por tienda pero no identifica cuál es la mayor."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "solucion_incompleta",
+          "descripcion": "No identifica la tienda con mayores ventas promedio.",
+          "gravedad": "moderada",
+          "criterios_afectados": [
+            "identifica_tienda_mayores_ventas"
+          ],
+          "heredada_de": null,
+          "origen": "evaluador",
+          "evidencias": [
+            {
+              "tipo": "codigo",
+              "celda": 13,
+              "fragmento": "print(promedios)",
+              "descripcion": "El código termina tras imprimir las medias; no hay idxmax ni equivalente"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "Falta determinar qué tienda tiene la mayor media.",
+      "solucion_propuesta": {
+        "descripcion": "Añadir la identificación de la tienda con mayor media.",
+        "codigo": "tienda_top = promedios.idxmax()\nprint(f'La tienda con mayores ventas promedio es la tienda {tienda_top}.')"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q05",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia",
+          "salidas_guardadas"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "correcta",
+      "criterios": {
+        "calcula_ventas_totales_ciudad": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        }
+      },
+      "incidencias": [],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q06",
+      "dependencias": {
+        "depende_de": [
+          "Q01",
+          "Q05"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia",
+          "salidas_guardadas"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "correcta",
+      "criterios": {
+        "muestra_grafico_barras_ventas": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        }
+      },
+      "incidencias": [],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q07",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "salidas_guardadas",
+          "comparacion_referencia"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "incorrecta",
+      "criterios": {
+        "analiza_evolucion_mensual_ventas": {
+          "estado": "parcialmente_cumplido",
+          "grado": 0.5,
+          "justificacion": "Calcula los totales mensuales, pero en orden alfabético (Abril, Enero, Febrero, Marzo), no cronológico."
+        },
+        "muestra_grafico_evolucion": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "No genera ningún gráfico."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "orden_incorrecto",
+          "descripcion": "Los meses salen en orden alfabético y no cronológico.",
+          "gravedad": "moderada",
+          "criterios_afectados": [
+            "analiza_evolucion_mensual_ventas"
+          ],
+          "heredada_de": null,
+          "origen": "evaluador",
+          "evidencias": [
+            {
+              "tipo": "salida",
+              "celda": 22,
+              "fragmento": "MES\nAbril    85000",
+              "descripcion": "Primer mes mostrado: Abril"
+            }
+          ]
+        },
+        {
+          "codigo": "solucion_incompleta",
+          "descripcion": "Falta el gráfico de evolución.",
+          "gravedad": "grave",
+          "criterios_afectados": [
+            "muestra_grafico_evolucion"
+          ],
+          "heredada_de": null,
+          "origen": "evaluador",
+          "evidencias": [
+            {
+              "tipo": "codigo",
+              "celda": 22,
+              "fragmento": "ventas_mes = df.groupby('MES')['VENTAS'].sum()\nprint(ventas_mes)",
+              "descripcion": "No hay llamadas a plot/plt"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "No ordena por mes y no representa la evolución.",
+      "solucion_propuesta": {
+        "descripcion": "Reordenar con reindex y representar con un gráfico de línea.",
+        "codigo": "ventas_mes = ventas_mes.reindex(['Enero', 'Febrero', 'Marzo', 'Abril'])\nventas_mes.plot(marker='o', title='Evolución mensual de las ventas')\nplt.show()"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q08",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia",
+          "salidas_guardadas"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "correcta",
+      "criterios": {
+        "encuentra_categoria_mas_clientes": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        }
+      },
+      "incidencias": [],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q09",
+      "dependencias": {
+        "depende_de": [
+          "Q01",
+          "Q03"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia",
+          "salidas_guardadas"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "correcta",
+      "criterios": {
+        "calcula_media": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "calcula_desviacion_estandar_ddof": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "calcula_maximo_minimo": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        }
+      },
+      "incidencias": [],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q10",
+      "dependencias": {
+        "depende_de": [
+          "Q01",
+          "Q03"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia"
+        ],
+        "ejecutado": false,
+        "limitaciones": "Sin salidas guardadas; valorado por el código."
+      },
+      "estado": "incorrecta",
+      "criterios": {
+        "muestra_grafico_combinado_ventas": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Solo representa las ventas por ciudad; falta el beneficio, por lo que no es un gráfico combinado."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "sin_ejecutar",
+          "descripcion": "No hay salidas guardadas aunque la cuestión pide mostrar resultados.",
+          "gravedad": null,
+          "criterios_afectados": [],
+          "heredada_de": null,
+          "origen": "automatico",
+          "evidencias": [
+            {
+              "tipo": "ausencia",
+              "celda": 30,
+              "fragmento": null,
+              "descripcion": "Celda sin salidas"
+            }
+          ]
+        },
+        {
+          "codigo": "solucion_incompleta",
+          "descripcion": "El gráfico no incluye los beneficios.",
+          "gravedad": "grave",
+          "criterios_afectados": [
+            "muestra_grafico_combinado_ventas"
+          ],
+          "heredada_de": null,
+          "origen": "evaluador",
+          "evidencias": [
+            {
+              "tipo": "codigo",
+              "celda": 31,
+              "fragmento": "resumen = df.groupby('CIUDAD')['VENTAS'].sum()",
+              "descripcion": "Solo agrega la columna VENTAS"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "Falta la serie de beneficios para comparar ventas y beneficios.",
+      "solucion_propuesta": {
+        "descripcion": "Agregar VENTAS y BENEFICIO y representarlos juntos con leyenda.",
+        "codigo": "resumen = df.groupby('CIUDAD')[['VENTAS', 'BENEFICIO']].sum()\nresumen.plot(kind='bar')\nplt.legend()\nplt.show()"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "aceptable",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    }
+  ],
+  "incidencias_generales": [],
+  "observaciones_generales": "Varias cuestiones incompletas (Q04, Q07, Q10).",
+  "avisos": [],
+  "historial": [],
+  "revisiones_profesor": []
+}

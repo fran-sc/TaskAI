@@ -1,0 +1,39 @@
+# Plantilla de RÚBRICA GENERAL de TaskAI.
+#
+# `taskai preparar` la copia como tareas/<tarea>/rubrica_general.yaml la
+# primera vez; a partir de ahí, cada tarea puede ajustar su copia.
+# Los cambios aquí solo afectan a las tareas que se preparen después.
+
+calificacion:
+  minimo: 0            # escala final: siempre de minimo a maximo (0-10)
+  maximo: 10
+  decimales: 2         # redondeo de la nota final
+  peso_por_defecto: 1  # peso de cada cuestión si la rúbrica específica no indica otro
+
+# Valor (fracción de la puntuación máxima de la cuestión o del criterio)
+# asociado a cada nivel de logro que asigna el evaluador.
+niveles:
+  correcta: 1.00
+  error_menor: 0.75
+  parcialmente_correcta: 0.50
+  aproximacion_insuficiente: 0.25
+  incorrecta: 0.00
+  sin_responder: 0.00
+
+# Ajustes positivos o negativos (interpretación confirmada). Se aplican POR CUESTIÓN y se expresan como
+# fracción de la puntuación máxima de esa cuestión (p. ej. -0.50 resta la
+# mitad). Si `limitar_nota_por_cuestion` es true, el resultado de cada
+# cuestión se recorta al intervalo [0, 1] tras aplicar los ajustes.
+ajustes:
+  calidad_excepcional: 0.05
+  complejidad_innecesaria: -0.05
+  legibilidad_deficiente: -0.05
+  valores_codificados: -0.50   # resultados escritos a mano en vez de calculados
+
+criterios:
+  aceptar_soluciones_alternativas: true    # no exigir coincidencia literal con el solucionario
+  evitar_penalizaciones_en_cascada: true   # un error heredado de otra cuestión solo se penaliza en su origen
+  penalizar_diferencias_esteticas: false   # colores, tamaños, textos de print equivalentes...
+  penalizar_falta_de_comentarios: false
+  revisar_resultados_guardados: true       # comparar las salidas guardadas en el cuaderno
+  limitar_nota_por_cuestion: true

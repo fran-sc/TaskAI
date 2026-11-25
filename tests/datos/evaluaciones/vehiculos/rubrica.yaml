@@ -1,0 +1,203 @@
+# Rúbrica ESPECÍFICA de la tarea vehiculos_emisiones.
+# Generada por `taskai preparar` y pensada para editarse a mano.
+# - peso: peso relativo de la cuestión (por defecto, todas iguales).
+# - criterios: nombre -> {peso, descripcion} o nombre -> peso. Los pesos de
+#   cada cuestión deberían sumar 1 (si no, se normalizan al calificar).
+# - requisitos: condiciones obligatorias (p. ej. «Utilizar NumPy»).
+# - depende_de: cuestiones de las que hereda resultados; un error heredado
+#   solo se penaliza en la cuestión de origen.
+# - alternativas_aceptables / errores_frecuentes / notas: indicaciones para el corrector.
+# - huella_enunciado: NO editar. Identifica el enunciado con el que se revisó la
+#   cuestión; si el enunciado cambia, `taskai validar` avisa. Tras revisar los
+#   criterios, `taskai confirmar <tarea> <Qnn>` la actualiza.
+# Al volver a ejecutar `taskai preparar --fusionar` se conservan los cambios
+# (pero no los comentarios) y se guarda una copia .bak.
+
+formato: taskai/rubrica@1
+tarea:
+  id: vehiculos_emisiones
+  titulo: Análisis de consumo y emisiones de vehículos
+  version: 1
+cuestiones:
+  - id: Q01
+    titulo: Importación de librerías y carga de datos
+    peso: 1
+    criterios:
+      importa_librerias_necesarias:
+        peso: 0.5
+        descripcion: Importa las librerías necesarias
+      carga_archivo_vehiculos_emmisiones:
+        peso: 0.5
+        descripcion: Carga el archivo `vehiculos_emmisiones.csv` con los datos
+    requisitos: []
+    depende_de: []
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: 54ee921c9dd2
+  - id: Q02
+    titulo: Exploración general del conjunto de datos
+    peso: 1
+    criterios:
+      primeras_filas: 0.3
+      informacion_general: 0.35
+      estadisticas: 0.35
+    requisitos: []
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: 347f84769832
+  - id: Q03
+    titulo: Consumo promedio por tipo de combustible
+    peso: 1
+    criterios:
+      agrupacion_correcta: 0.3
+      calculo_media: 0.5
+      orden_ascendente: 0.2
+    requisitos: []
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: fc942a7ad6f4
+  - id: Q04
+    titulo: Emisiones medias de CO₂ por marca
+    peso: 1
+    criterios:
+      muestra_emisiones_promedio_marca:
+        peso: 0.33
+        descripcion: Muestra las emisiones promedio de cada marca
+      muestra_emisiones_promedio_pero:
+        peso: 0.33
+        descripcion: Muestra las emisiones promedio pero sólo de las 3 marcas más contaminantes
+      muestra_resultado_ordenados_mayor:
+        peso: 0.34
+        descripcion: Muestra los resultado ordenados de mayor a menor
+    requisitos: []
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: 0d854ae58dea
+  - id: Q05
+    titulo: 'Gráfico de dispersión: Potencia vs Consumo por tipo de combustible'
+    peso: 1
+    criterios:
+      crea_grafico_dispersion_potencia:
+        peso: 0.33
+        descripcion: Crea un gráfico de dispersión de Potencia vs Consumo para cada tipo de combustible
+      establece_titulos_activa_lineas:
+        peso: 0.33
+        descripcion: Establece los títulos y activa las líneas del grid
+      anade_leyenda:
+        peso: 0.34
+        descripcion: Añade la leyenda
+    requisitos: []
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: 01528b0fb1e5
+  - id: Q06
+    titulo: Evolución de las emisiones medias de CO₂ por año
+    peso: 1
+    criterios:
+      crea_grafica_muestre_media:
+        peso: 0.33
+        descripcion: Crea una gráfica que muestre la media de las emisiones de CO₂ por año de los modelos
+      anade_marcadores_grafica:
+        peso: 0.33
+        descripcion: Añade marcadores a la gráfica
+      anade_titulos_correspondientes:
+        peso: 0.34
+        descripcion: Añade los títulos correspondientes
+    requisitos: []
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: 82679a93e36a
+  - id: Q07
+    titulo: 'Gráfico de dispersión: Potencia vs Emisiones por tipo de combustible'
+    peso: 1
+    criterios:
+      crea_figura_grafico_dispersion:
+        peso: 0.33
+        descripcion: Crea una figura con un gráfico de dispersión de Potencia vs Emisiones para cada tipo
+          de combustible
+      ajusta_titulos_escalas_ejes:
+        peso: 0.33
+        descripcion: Ajusta los títulos y escalas de los ejes
+      establece_marcadores_colores_diferenciados:
+        peso: 0.34
+        descripcion: Establece marcadores y colores diferenciados
+    requisitos: []
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: 96075924d32c
+  - id: Q08
+    titulo: Identificación de vehículos eficientes
+    peso: 1
+    criterios:
+      saca_listado_vehiculos_mas:
+        peso: 0.5
+        descripcion: Saca un listado de los vehículos más eficientes
+      criterios_eficiencia_consumo_5:
+        peso: 0.5
+        descripcion: 'Criterios de eficiencia: Consumo < 5 L/100km; Emisiones < 100 g/km'
+    requisitos: []
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: 6d3eeebbd16c
+  - id: Q09
+    titulo: Estadísticas del consumo
+    peso: 1
+    criterios:
+      media: 0.2
+      mediana: 0.2
+      desviacion_poblacional: 0.2
+      maximo: 0.2
+      minimo: 0.2
+    requisitos:
+      - Utilizar NumPy
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: f156b681bb69
+  - id: Q10
+    titulo: Potencia y emisiones medias por tipo de combustible
+    peso: 1
+    criterios:
+      calcula_potencia_emisiones_medias:
+        peso: 0.25
+        descripcion: Calcula la potencia y emisiones medias por tipo de combustible.
+      representalo_figura_dos_graficos:
+        peso: 0.25
+        descripcion: Represéntalo en una figura de dos gráficos de diagrama de barras agrupadas.
+      ajusta_titulos_escala_ejes:
+        peso: 0.25
+        descripcion: Ajusta títulos y escala de ejes.
+      muestra_leyenda:
+        peso: 0.25
+        descripcion: Muestra la leyenda.
+    requisitos: []
+    depende_de:
+      - Q01
+    alternativas_aceptables: []
+    errores_frecuentes: []
+    notas: ''
+    huella_enunciado: e7572d5f1efd

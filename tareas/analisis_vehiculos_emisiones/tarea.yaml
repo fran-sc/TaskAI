@@ -1,0 +1,16 @@
+# Configuración de la tarea vehiculos_emisiones.
+# Generado por `taskai preparar`; puede editarse a mano.
+# deteccion: sobrescribe los patrones de taskai.cuestiones.CONFIG_DETECCION.
+
+id: vehiculos_emisiones
+titulo: Análisis de consumo y emisiones de vehículos
+cuadernos:
+  enunciado: Analisis_vehiculos_emisiones_BLANK.ipynb
+  solucion: Analisis_vehiculos_emisiones_RESUELTO.ipynb
+entregas:
+  directorio: entregas
+  glob: Vehiculos_Emisiones_*.ipynb
+  regex_usuario: ^Vehiculos_Emisiones_(?P<usuario>.+?)\.ipynb$
+datos:
+  - vehiculos_emisiones.csv
+deteccion: {}

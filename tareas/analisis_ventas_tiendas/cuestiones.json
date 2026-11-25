@@ -1,0 +1,620 @@
+{
+  "formato": "taskai/cuestiones@1",
+  "tarea": {
+    "titulo": "Análisis de ventas de una cadena de tiendas",
+    "objetivo": "Analizar los datos de ventas mensuales de una cadena de tiendas de electrónica a partir de un archivo `ventas_tiendas.csv` utilizando **NumPy**, **Pandas** y **Matplotlib**.",
+    "version": "2",
+    "nombre_entrega": "Ventas_Tiendas_USUARIO.ipynb",
+    "patron_entrega": {
+      "glob": "Ventas_Tiendas_*.ipynb",
+      "regex_usuario": "^Ventas_Tiendas_(?P<usuario>.+?)\\.ipynb$"
+    },
+    "archivos_datos": [
+      "ventas_tiendas.csv"
+    ]
+  },
+  "origen": {
+    "enunciado": {
+      "archivo": "Ventas_Tiendas_BLANK.ipynb",
+      "sha256": "3d93c94e84ab495c0978b4b8be8e223e88b2230e3960e5e503970085527af22f"
+    },
+    "solucion": {
+      "archivo": "Ventas_Tiendas_RESUELTO.ipynb",
+      "sha256": "b73be6a6b6f5c42380708c966ee37e4afebcaf113c0ef7e7b54b1787808ceefc"
+    }
+  },
+  "preambulo": {
+    "celda_identificacion": {
+      "indice": 1,
+      "id": "-iN3GpjbVj5J"
+    }
+  },
+  "cuestiones": [
+    {
+      "id": "Q01",
+      "numero": 1,
+      "titulo": "Importación de datos",
+      "enunciado": "- Importa las librerías necesarias\n- Carga el archivo `ventas_tiendas.csv` con los datos de ventas",
+      "apartados": [
+        "Importa las librerías necesarias",
+        "Carga el archivo `ventas_tiendas.csv` con los datos de ventas"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 3,
+          "id": "ap5cH7MuO3Tj"
+        },
+        "codigo": [
+          {
+            "indice": 4,
+            "id": "80975c4a"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv('ventas_tiendas.csv')",
+        "codigo_alumno_esperado": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.read_csv('ventas_tiendas.csv')",
+        "salidas": [],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": true,
+        "simbolos": {
+          "define": [
+            "df",
+            "np",
+            "pd",
+            "plt"
+          ],
+          "usa": [],
+          "columnas_definidas": [],
+          "importa": [
+            "matplotlib.pyplot",
+            "numpy",
+            "pandas"
+          ]
+        }
+      },
+      "depende_de": [],
+      "avisos": [
+        "sin celda de resultado esperado"
+      ]
+    },
+    {
+      "id": "Q02",
+      "numero": 2,
+      "titulo": "Datos generales",
+      "enunciado": "- Muestra las primeras filas\n- Muestra la información general de las columnas y sus tipos\n- Muestra los valores estadísticos de las columnas",
+      "apartados": [
+        "Muestra las primeras filas",
+        "Muestra la información general de las columnas y sus tipos",
+        "Muestra los valores estadísticos de las columnas"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "Primeras filas del DataFrame:\n   ID_TIENDA     CIUDAD      MES  VENTAS  COSTE  CLIENTES CATEGORIA_PRODUCTO\n0        101     Madrid    Enero   25000  15000       320              Audio\n1        102  Barcelona    Enero   27000  16000       340                 TV\n2        103   Valencia    Enero   21000  13000       280            Móviles\n3        101     Madrid  Febrero   26000  15500       330              Audio\n4        102  Barcelona  Febrero   27500  16200       350                 TV\n\nInformación general:\n<class 'pandas.core.frame.DataFrame'>\nRangeIndex: 12 entries, 0 to 11\nData columns (total 7 columns):\n #   Column              Non-Null Count  Dtype\n---  ------              --------------  -----\n 0   ID_TIENDA           12 non-null     int64\n 1   CIUDAD              12 non-null     object\n 2   MES                 12 non-null     object\n 3   VENTAS              12 non-null     int64\n 4   COSTE               12 non-null     int64\n 5   CLIENTES            12 non-null     int64\n 6   CATEGORIA_PRODUCTO  12 non-null     object\ndtypes: int64(4), object(3)\nmemory usage: 804.0+ bytes\nNone\n\nEstadísticas descriptivas:\n        ID_TIENDA        VENTAS         COSTE    CLIENTES\ncount   12.000000     12.000000     12.000000   12.000000\nmean   102.000000  26291.666667  15475.000000  337.500000\nstd      0.852803   3063.408183   1476.559268   36.212755\nmin    101.000000  21000.000000  13000.000000  280.000000\n25%    101.000000  24750.000000  14375.000000  317.500000\n50%    102.000000  26500.000000  15750.000000  335.000000\n75%    103.000000  28250.000000  16625.000000  362.500000\nmax    103.000000  31000.000000  17500.000000  400.000000"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 5,
+          "id": "bcff6db0"
+        },
+        "codigo": [
+          {
+            "indice": 7,
+            "id": "0706e550"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nprint(\"Primeras filas del DataFrame:\")\nprint(df.head(), \"\\n\")\n\nprint(\"Información general:\")\nprint(df.info(), \"\\n\")\n\nprint(\"Estadísticas descriptivas:\")\nprint(df.describe())",
+        "codigo_alumno_esperado": "print(\"Primeras filas del DataFrame:\")\nprint(df.head(), \"\\n\")\nprint(\"Información general:\")\nprint(df.info(), \"\\n\")\nprint(\"Estadísticas descriptivas:\")\nprint(df.describe())",
+        "salidas": [
+          "Primeras filas del DataFrame:\n   ID_TIENDA     CIUDAD      MES  VENTAS  COSTE  CLIENTES CATEGORIA_PRODUCTO\n0        101     Madrid    Enero   25000  15000       320              Audio\n1        102  Barcelona    Enero   27000  16000       340                 TV\n2        103   Valencia    Enero   21000  13000       280            Móviles\n3        101     Madrid  Febrero   26000  15500       330              Audio\n4        102  Barcelona  Febrero   27500  16200       350                 TV \n\nInformación general:\n<class 'pandas.core.frame.DataFrame'>\nRangeIndex: 12 entries, 0 to 11\nData columns (total 7 columns):\n #   Column              Non-Null Count  Dtype \n---  ------              --------------  ----- \n 0   ID_TIENDA           12 non-null     int64 \n 1   CIUDAD              12 non-null     object\n 2   MES                 12 non-null     object\n 3   VENTAS              12 non-null     int64 \n 4   COSTE               12 non-null     int64 \n 5   CLIENTES            12 non-null     int64 \n 6   CATEGORIA_PRODUCTO  12 non-null     object\ndtypes: int64(4), object(3)\nmemory usage: 804.0+ bytes\nNone \n\nEstadísticas descriptivas:\n        ID_TIENDA        VENTAS         COSTE    CLIENTES\ncount   12.000000     12.000000     12.000000   12.000000\nmean   102.000000  26291.666667  15475.000000  337.500000\nstd      0.852803   3063.408183   1476.559268   36.212755\nmin    101.000000  21000.000000  13000.000000  280.000000\n25%    101.000000  24750.000000  14375.000000  317.500000\n50%    102.000000  26500.000000  15750.000000  335.000000\n75%    103.000000  28250.000000  16625.000000  362.500000\nmax    103.000000  31000.000000  17500.000000  400.000000\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [],
+          "usa": [
+            "df"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q03",
+      "numero": 3,
+      "titulo": "Cálculo del Beneficio",
+      "enunciado": "- Añade una columna `BENEFICIO` con el beneficio bruto para cada fila (VENTAS - COSTE)",
+      "apartados": [
+        "Añade una columna `BENEFICIO` con el beneficio bruto para cada fila (VENTAS - COSTE)"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [],
+        "imagenes": [
+          {
+            "sha256": "ac278a8b679cc0dc15c6d6cf0bddb702f0b26b19cdfba68b3f261a623bcd0dda",
+            "mime": "image/png",
+            "celda": 9,
+            "ruta": "recursos/Q03_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 8,
+          "id": "a50fe5e8"
+        },
+        "codigo": [
+          {
+            "indice": 10,
+            "id": "a07fab38"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\ndf['BENEFICIO'] = df['VENTAS'] - df['COSTE']\ndf.head()",
+        "codigo_alumno_esperado": "df['BENEFICIO'] = df['VENTAS'] - df['COSTE']\ndf.head()",
+        "salidas": [
+          "   ID_TIENDA     CIUDAD      MES  VENTAS  COSTE  CLIENTES CATEGORIA_PRODUCTO  \\\n0        101     Madrid    Enero   25000  15000       320              Audio   \n1        102  Barcelona    Enero   27000  16000       340                 TV   \n2        103   Valencia    Enero   21000  13000       280            Móviles   \n3        101     Madrid  Febrero   26000  15500       330              Audio   \n4        102  Barcelona  Febrero   27500  16200       350                 TV   \n\n   BENEFICIO  \n0      10000  \n1      11000  \n2       8000  \n3      10500  \n4      11300  "
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [],
+          "usa": [
+            "df"
+          ],
+          "columnas_definidas": [
+            "BENEFICIO"
+          ],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q04",
+      "numero": 4,
+      "titulo": "Ventas promedio por tienda",
+      "enunciado": "- Identifica la tienda con mayores ventas promedio",
+      "apartados": [
+        "Identifica la tienda con mayores ventas promedio"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "Ventas medias por tienda:\nID_TIENDA\n101    27000.0\n102    28875.0\n103    23000.0\nName: VENTAS, dtype: float64\n\nLa tienda con mayores ventas promedio es la tienda 102."
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 11,
+          "id": "60123f85"
+        },
+        "codigo": [
+          {
+            "indice": 13,
+            "id": "6e8c6963"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\npromedios = df.groupby('ID_TIENDA')['VENTAS'].mean()\nprint(\"Ventas medias por tienda:\")\nprint(promedios)\n\ntienda_top = promedios.idxmax()\nprint(f\"\\nLa tienda con mayores ventas promedio es la tienda {tienda_top}.\")",
+        "codigo_alumno_esperado": "promedios = df.groupby('ID_TIENDA')['VENTAS'].mean()\nprint(\"Ventas medias por tienda:\")\nprint(promedios)\ntienda_top = promedios.idxmax()\nprint(f\"\\nLa tienda con mayores ventas promedio es la tienda {tienda_top}.\")",
+        "salidas": [
+          "Ventas medias por tienda:\nID_TIENDA\n101    27000.0\n102    28875.0\n103    23000.0\nName: VENTAS, dtype: float64\n\nLa tienda con mayores ventas promedio es la tienda 102.\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "promedios",
+            "tienda_top"
+          ],
+          "usa": [
+            "df"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q05",
+      "numero": 5,
+      "titulo": "Ventas totales por ciudad (valor)",
+      "enunciado": "- Calcula las ventas totales por ciudad",
+      "apartados": [
+        "Calcula las ventas totales por ciudad"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "Ventas totales por ciudad:\nCIUDAD\nBarcelona    115500\nMadrid       108000\nValencia      92000\nName: VENTAS, dtype: int64"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 14,
+          "id": "ecd73c5e"
+        },
+        "codigo": [
+          {
+            "indice": 16,
+            "id": "58a407a7"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nventas_ciudad = df.groupby('CIUDAD')['VENTAS'].sum().sort_values(ascending=False)\nprint(\"Ventas totales por ciudad:\")\nprint(ventas_ciudad)",
+        "codigo_alumno_esperado": "ventas_ciudad = df.groupby('CIUDAD')['VENTAS'].sum().sort_values(ascending=False)\nprint(\"Ventas totales por ciudad:\")\nprint(ventas_ciudad)",
+        "salidas": [
+          "Ventas totales por ciudad:\nCIUDAD\nBarcelona    115500\nMadrid       108000\nValencia      92000\nName: VENTAS, dtype: int64\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "ventas_ciudad"
+          ],
+          "usa": [
+            "df"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q06",
+      "numero": 6,
+      "titulo": "Ventas totales por ciudad (gráfico)",
+      "enunciado": "- Muestra un gráfico de barras de las ventas por ciudad",
+      "apartados": [
+        "Muestra un gráfico de barras de las ventas por ciudad"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [],
+        "imagenes": [
+          {
+            "sha256": "8e9a09ef6ca921afc448064d74b545fb1d783d16ca824c8168e7f0c6529f1630",
+            "mime": "image/png",
+            "celda": 18,
+            "ruta": "recursos/Q06_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 17,
+          "id": "7fd55a98"
+        },
+        "codigo": [
+          {
+            "indice": 19,
+            "id": "8b64662c"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nplt.figure(figsize=(7,5))\nventas_ciudad.plot(kind='bar', color='skyblue', edgecolor='black')\nplt.title(\"Ventas totales por ciudad\")\nplt.ylabel(\"Euros (€)\")\nplt.xlabel(\"Ciudad\")\nplt.grid(axis='y', linestyle='--', alpha=0.7)\nplt.show()",
+        "codigo_alumno_esperado": "plt.figure(figsize=(7,5))\nventas_ciudad.plot(kind='bar', color='skyblue', edgecolor='black')\nplt.title(\"Ventas totales por ciudad\")\nplt.ylabel(\"Euros (€)\")\nplt.xlabel(\"Ciudad\")\nplt.grid(axis='y', linestyle='--', alpha=0.7)\nplt.show()",
+        "salidas": [],
+        "imagenes": [
+          {
+            "sha256": "598349fad19327101755becb95580f40e7624d2f66ef708a664aef71ae9c451e",
+            "mime": "image/png",
+            "celda": 19,
+            "ruta": "recursos/Q06_solucion_1.png"
+          }
+        ],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [],
+          "usa": [
+            "plt",
+            "ventas_ciudad"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01",
+        "Q05"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q07",
+      "numero": 7,
+      "titulo": "Evolución ventas/mes",
+      "enunciado": "- Analiza la evolución mensual de las ventas totales ordenado por mes\n- Muestra un gráfico con la evolución",
+      "apartados": [
+        "Analiza la evolución mensual de las ventas totales ordenado por mes",
+        "Muestra un gráfico con la evolución"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [],
+        "imagenes": [
+          {
+            "sha256": "c6b32bb631be4cfd362e453d16d405f0e5d409e635b8919561ab77515daca6ef",
+            "mime": "image/png",
+            "celda": 21,
+            "ruta": "recursos/Q07_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 20,
+          "id": "dbbee64b"
+        },
+        "codigo": [
+          {
+            "indice": 22,
+            "id": "b4ffb16c"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n# agrupamos por mes\nventas_mes = df.groupby('MES')['VENTAS'].sum()\n\n# ordenamos por los meses\nmeses_orden = ['Enero', 'Febrero', 'Marzo', 'Abril']\nventas_mes_ordenado = ventas_mes.reindex(meses_orden)\n\n# mostramos las ventas\nprint(\"Ventas totales por mes:\")\nfor mes, ventas in ventas_mes_ordenado.items():\n    print(f'{mes:9s}{ventas}')\nprint()\n\n# generamos la gráfica\nplt.figure(figsize=(8,5))\nventas_mes_ordenado.plot(kind='line', marker='o', color='green')\nplt.title(\"Evolución mensual de las ventas totales\")\nplt.ylabel(\"Ventas (€)\")\nplt.xlabel(\"Mes\")\nplt.grid(True)\nplt.show()",
+        "codigo_alumno_esperado": "# agrupamos por mes\nventas_mes = df.groupby('MES')['VENTAS'].sum()\n# ordenamos por los meses\nmeses_orden = ['Enero', 'Febrero', 'Marzo', 'Abril']\nventas_mes_ordenado = ventas_mes.reindex(meses_orden)\n# mostramos las ventas\nprint(\"Ventas totales por mes:\")\nfor mes, ventas in ventas_mes_ordenado.items():\n    print(f'{mes:9s}{ventas}')\nprint()\n# generamos la gráfica\nplt.figure(figsize=(8,5))\nventas_mes_ordenado.plot(kind='line', marker='o', color='green')\nplt.title(\"Evolución mensual de las ventas totales\")\nplt.ylabel(\"Ventas (€)\")\nplt.xlabel(\"Mes\")\nplt.grid(True)\nplt.show()",
+        "salidas": [
+          "Ventas totales por mes:\nEnero    73000\nFebrero  75500\nMarzo    82000\nAbril    85000\n\n"
+        ],
+        "imagenes": [
+          {
+            "sha256": "28093c1c88e41c7eaa3fa44a2e8f6c0dd12a7a1515d0529a15c438bf44a5d9ac",
+            "mime": "image/png",
+            "celda": 22,
+            "ruta": "recursos/Q07_solucion_1.png"
+          }
+        ],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "mes",
+            "meses_orden",
+            "ventas",
+            "ventas_mes",
+            "ventas_mes_ordenado"
+          ],
+          "usa": [
+            "df",
+            "plt"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q08",
+      "numero": 8,
+      "titulo": "Análisis de categorías de producto",
+      "enunciado": "- Encuentra la categoría con más clientes promedio",
+      "apartados": [
+        "Encuentra la categoría con más clientes promedio"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "Clientes promedio por categoría:\nCATEGORIA_PRODUCTO\nAudio      345.0\nMóviles    300.0\nTV         367.5\nName: CLIENTES, dtype: float64\n\nLa categoría con más clientes promedio es: TV"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 23,
+          "id": "03f09d3b"
+        },
+        "codigo": [
+          {
+            "indice": 25,
+            "id": "36bc708f"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nclientes_categoria = df.groupby('CATEGORIA_PRODUCTO')['CLIENTES'].mean()\ncategoria_top = clientes_categoria.idxmax()\n\nprint(\"Clientes promedio por categoría:\")\nprint(clientes_categoria)\nprint(f\"\\nLa categoría con más clientes promedio es: {categoria_top}\")",
+        "codigo_alumno_esperado": "clientes_categoria = df.groupby('CATEGORIA_PRODUCTO')['CLIENTES'].mean()\ncategoria_top = clientes_categoria.idxmax()\nprint(\"Clientes promedio por categoría:\")\nprint(clientes_categoria)\nprint(f\"\\nLa categoría con más clientes promedio es: {categoria_top}\")",
+        "salidas": [
+          "Clientes promedio por categoría:\nCATEGORIA_PRODUCTO\nAudio      345.0\nMóviles    300.0\nTV         367.5\nName: CLIENTES, dtype: float64\n\nLa categoría con más clientes promedio es: TV\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "categoria_top",
+            "clientes_categoria"
+          ],
+          "usa": [
+            "df"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q09",
+      "numero": 9,
+      "titulo": "Estadísticas del beneficio",
+      "enunciado": "- Calcula la media.\n- Calcula la desviación estándar (ddof=0).\n- Calcula el máximo y el mínimo.",
+      "apartados": [
+        "Calcula la media.",
+        "Calcula la desviación estándar (ddof=0).",
+        "Calcula el máximo y el mínimo."
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "Media del beneficio: 10816.666666666666\nDesviación estándar del beneficio: 1552.8647361856372\nBeneficio máximo: 13500\nBeneficio mínimo: 8000"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 26,
+          "id": "57eaeefd"
+        },
+        "codigo": [
+          {
+            "indice": 28,
+            "id": "a6c50f97"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nbeneficios = df['BENEFICIO'].values\n\nprint(\"Media del beneficio:\", np.mean(beneficios))\nprint(\"Desviación estándar del beneficio:\", np.std(beneficios))\nprint(\"Beneficio máximo:\", np.max(beneficios))\nprint(\"Beneficio mínimo:\", np.min(beneficios))",
+        "codigo_alumno_esperado": "beneficios = df['BENEFICIO'].values\nprint(\"Media del beneficio:\", np.mean(beneficios))\nprint(\"Desviación estándar del beneficio:\", np.std(beneficios))\nprint(\"Beneficio máximo:\", np.max(beneficios))\nprint(\"Beneficio mínimo:\", np.min(beneficios))",
+        "salidas": [
+          "Media del beneficio: 10816.666666666666\nDesviación estándar del beneficio: 1552.8647361856372\nBeneficio máximo: 13500\nBeneficio mínimo: 8000\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "beneficios"
+          ],
+          "usa": [
+            "df",
+            "np"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01",
+        "Q03"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q10",
+      "numero": 10,
+      "titulo": "Ventas/Beneficios por ciudad",
+      "enunciado": "- Muestra un gráfico combinado: Ventas vs Beneficios por ciudad",
+      "apartados": [
+        "Muestra un gráfico combinado: Ventas vs Beneficios por ciudad"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [],
+        "imagenes": [
+          {
+            "sha256": "ad4596e38593a48e311bfd787779a16232cc5cbf870dad2dfc472d61596b7cab",
+            "mime": "image/png",
+            "celda": 30,
+            "ruta": "recursos/Q10_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 29,
+          "id": "f6bcc6f4"
+        },
+        "codigo": [
+          {
+            "indice": 31,
+            "id": "50deedab"
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\nresumen = df.groupby('CIUDAD')[['VENTAS','BENEFICIO']].sum()\n\nplt.figure(figsize=(8,6))\nplt.bar(resumen.index, resumen['VENTAS'], label='Ventas', alpha=0.7)\nplt.bar(resumen.index, resumen['BENEFICIO'], label='Beneficio', alpha=0.7)\nplt.title(\"Ventas y beneficios totales por ciudad\")\nplt.ylabel(\"Euros (€)\")\nplt.xlabel(\"Ciudad\")\nplt.legend()\nplt.grid(axis='y', linestyle='--', alpha=0.6)\nplt.show()",
+        "codigo_alumno_esperado": "resumen = df.groupby('CIUDAD')[['VENTAS','BENEFICIO']].sum()\nplt.figure(figsize=(8,6))\nplt.bar(resumen.index, resumen['VENTAS'], label='Ventas', alpha=0.7)\nplt.bar(resumen.index, resumen['BENEFICIO'], label='Beneficio', alpha=0.7)\nplt.title(\"Ventas y beneficios totales por ciudad\")\nplt.ylabel(\"Euros (€)\")\nplt.xlabel(\"Ciudad\")\nplt.legend()\nplt.grid(axis='y', linestyle='--', alpha=0.6)\nplt.show()",
+        "salidas": [],
+        "imagenes": [
+          {
+            "sha256": "53f347a584c1de139c19fe0e3983a4f562d38bd406e3d828fa97a3eb41e2c93e",
+            "mime": "image/png",
+            "celda": 31,
+            "ruta": "recursos/Q10_solucion_1.png"
+          }
+        ],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "resumen"
+          ],
+          "usa": [
+            "df",
+            "plt"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q01",
+        "Q03"
+      ],
+      "avisos": []
+    }
+  ],
+  "avisos": [
+    "Q01: sin celda de resultado esperado"
+  ]
+}

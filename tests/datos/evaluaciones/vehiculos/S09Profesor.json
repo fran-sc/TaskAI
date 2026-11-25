@@ -1,0 +1,612 @@
+{
+  "formato": "taskai/evaluacion",
+  "version_esquema": 2,
+  "tarea": {
+    "id": "vehiculos_emisiones",
+    "titulo": "Análisis de consumo y emisiones de vehículos"
+  },
+  "alumno": {
+    "usuario": "S09Profesor",
+    "nombre": "Alumno Sintético Nueve"
+  },
+  "entrega": {
+    "archivo": "Vehiculos_Emisiones_S09Profesor.ipynb",
+    "sha256": "92c6b4c9f759a93ad2c486510a65aa7395b3e3a5b76a81e9677489fb77ffcd3c"
+  },
+  "rubrica": {
+    "version": 1,
+    "especifica_sha256": "a6cff1e343e21f273ee77488a7043e1000da0ef310a978e359e0e7927296023b",
+    "general_sha256": "1b0941011f5a9f70ef4b23f9f43bae92f1d481f6faa60e4859a6bee103b1c1ad",
+    "cuestiones_sha256": "7237bc76dd26419770844fcb75230a5fdca56b15f6a7783e78a5b82293b4b1cd",
+    "catalogo_version": 1
+  },
+  "evaluador": {
+    "tipo": "llm",
+    "modelo": "claude-opus-5-5",
+    "skill": "corregir-tarea"
+  },
+  "fecha_evaluacion": "2026-11-25T10:36:19+00:00",
+  "cuestiones": [
+    {
+      "id": "Q01",
+      "dependencias": {
+        "depende_de": [],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "correcta",
+      "criterios": {
+        "importa_librerias_necesarias": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "carga_archivo_vehiculos_emmisiones": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        }
+      },
+      "incidencias": [],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q02",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia",
+          "salidas_guardadas"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "correcta",
+      "criterios": {
+        "primeras_filas": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "informacion_general": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "estadisticas": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        }
+      },
+      "incidencias": [],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q03",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia",
+          "salidas_guardadas"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "correcta",
+      "criterios": {
+        "agrupacion_correcta": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "calculo_media": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "orden_ascendente": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        }
+      },
+      "incidencias": [],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q04",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "salidas_guardadas",
+          "comparacion_referencia"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "incorrecta",
+      "criterios": {
+        "muestra_emisiones_promedio_marca": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "Usa 'datos', que no existe (el DataFrame es df): NameError."
+        },
+        "muestra_emisiones_promedio_pero": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "No llega a ejecutarse por el NameError."
+        },
+        "muestra_resultado_ordenados_mayor": {
+          "estado": "no_cumplido",
+          "grado": null,
+          "justificacion": "No llega a ejecutarse por el NameError."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "error_ejecucion",
+          "descripcion": "La salida guardada contiene un error de ejecución.",
+          "gravedad": null,
+          "criterios_afectados": [],
+          "heredada_de": null,
+          "origen": "automatico",
+          "evidencias": [
+            {
+              "tipo": "salida",
+              "celda": 11,
+              "fragmento": "NameError: name 'datos' is not defined",
+              "descripcion": "Error en la salida guardada"
+            }
+          ]
+        },
+        {
+          "codigo": "nombre_no_definido",
+          "descripcion": "Usa la variable 'datos', no definida.",
+          "gravedad": "grave",
+          "criterios_afectados": [
+            "muestra_emisiones_promedio_marca"
+          ],
+          "heredada_de": null,
+          "origen": "evaluador",
+          "evidencias": [
+            {
+              "tipo": "codigo",
+              "celda": 12,
+              "fragmento": "datos.groupby('MARCA')",
+              "descripcion": "Nombre inexistente"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "El procedimiento sería correcto con df, pero la celda falla y no produce resultado.",
+      "solucion_propuesta": {
+        "descripcion": "Usar el DataFrame df.",
+        "codigo": "emisiones_marca = df.groupby('MARCA')['EMISIONES_CO2'].mean().sort_values(ascending=False)"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q05",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia",
+          "salidas_guardadas"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "correcta",
+      "criterios": {
+        "crea_grafico_dispersion_potencia": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "establece_titulos_activa_lineas": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "anade_leyenda": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        }
+      },
+      "incidencias": [],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q06",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia"
+        ],
+        "ejecutado": false,
+        "limitaciones": "Celda sin salidas guardadas: verificado solo por el código (idéntico a la referencia)."
+      },
+      "estado": "correcta",
+      "criterios": {
+        "crea_grafica_muestre_media": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Agrupa por AÑO, calcula la media y la representa con plt.plot."
+        },
+        "anade_marcadores_grafica": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "marker='o'."
+        },
+        "anade_titulos_correspondientes": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "title, xlabel e ylabel."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "sin_ejecutar",
+          "descripcion": "No hay salidas guardadas aunque la cuestión pide mostrar resultados.",
+          "gravedad": null,
+          "criterios_afectados": [],
+          "heredada_de": null,
+          "origen": "automatico",
+          "evidencias": [
+            {
+              "tipo": "ausencia",
+              "celda": 17,
+              "fragmento": null,
+              "descripcion": "Celda sin salidas"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q07",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia",
+          "salidas_guardadas"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "correcta",
+      "criterios": {
+        "crea_figura_grafico_dispersion": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "ajusta_titulos_escalas_ejes": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "establece_marcadores_colores_diferenciados": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        }
+      },
+      "incidencias": [],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q08",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "salidas_guardadas",
+          "comparacion_referencia"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "correcta",
+      "criterios": {
+        "saca_listado_vehiculos_mas": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Filtra con df.loc y dos máscaras combinadas con &."
+        },
+        "criterios_eficiencia_consumo_5": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Consumo < 5 y emisiones < 100, como indica el enunciado."
+        }
+      },
+      "incidencias": [],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q09",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "salidas_guardadas",
+          "comparacion_referencia"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "parcialmente_correcta",
+      "criterios": {
+        "media": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Series.mean()."
+        },
+        "mediana": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Series.median()."
+        },
+        "desviacion_poblacional": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Series.std(ddof=0)."
+        },
+        "maximo": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Series.max()."
+        },
+        "minimo": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Series.min()."
+        }
+      },
+      "incidencias": [
+        {
+          "codigo": "requisito_incumplido",
+          "descripcion": "El enunciado exige NumPy y se usan métodos de pandas.",
+          "gravedad": "moderada",
+          "criterios_afectados": [],
+          "heredada_de": null,
+          "origen": "evaluador",
+          "evidencias": [
+            {
+              "tipo": "codigo",
+              "celda": 27,
+              "fragmento": "c = df['CONSUMO_L100KM']\nprint(f'Media del consumo: {c.mean():.2f} L/100 km')",
+              "descripcion": "Sin llamadas a np.*"
+            }
+          ]
+        }
+      ],
+      "explicacion_errores": "Los cálculos son correctos, pero no cumplen el requisito explícito de usar NumPy.",
+      "solucion_propuesta": {
+        "descripcion": "Usar las funciones de NumPy sobre los valores.",
+        "codigo": "v = df['CONSUMO_L100KM'].values\nnp.mean(v), np.median(v), np.std(v), np.max(v), np.min(v)"
+      },
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    },
+    {
+      "id": "Q10",
+      "dependencias": {
+        "depende_de": [
+          "Q01"
+        ],
+        "errores_heredados": []
+      },
+      "verificacion": {
+        "metodos": [
+          "analisis_estatico",
+          "comparacion_referencia",
+          "salidas_guardadas"
+        ],
+        "ejecutado": false,
+        "limitaciones": null
+      },
+      "estado": "correcta",
+      "criterios": {
+        "calcula_potencia_emisiones_medias": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "representalo_figura_dos_graficos": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "ajusta_titulos_escala_ejes": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        },
+        "muestra_leyenda": {
+          "estado": "cumplido",
+          "grado": null,
+          "justificacion": "Código equivalente al de referencia; cumple el apartado."
+        }
+      },
+      "incidencias": [],
+      "explicacion_errores": null,
+      "solucion_propuesta": null,
+      "observaciones": [],
+      "calidad_codigo": {
+        "valoracion": "buena",
+        "comentarios": []
+      },
+      "confianza": "alta",
+      "revision_manual": {
+        "requerida": false,
+        "motivos": [],
+        "resuelta_por": null
+      }
+    }
+  ],
+  "incidencias_generales": [],
+  "observaciones_generales": "Conserva el código del profesor en Q08 (no se evalúa). Q04 falla por un nombre inexistente; Q09 no usa NumPy.",
+  "avisos": [],
+  "historial": [],
+  "revisiones_profesor": []
+}

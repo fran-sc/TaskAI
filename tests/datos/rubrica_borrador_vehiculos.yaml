@@ -1,0 +1,37 @@
+tarea:
+  id: vehiculos_emisiones
+  titulo: Análisis de consumo y emisiones de vehículos
+  version: 1
+
+cuestiones:
+  - id: Q01
+    titulo: Importación de librerías y carga de datos
+    peso: 1
+
+  - id: Q02
+    titulo: Exploración general del conjunto de datos
+    peso: 1
+    criterios:
+      primeras_filas: 0.30
+      informacion_general: 0.35
+      estadisticas: 0.35
+
+  - id: Q03
+    titulo: Consumo promedio por tipo de combustible
+    peso: 1
+    criterios:
+      agrupacion_correcta: 0.30
+      calculo_media: 0.50
+      orden_ascendente: 0.20
+
+  - id: Q09
+    titulo: Estadísticas del consumo
+    peso: 1
+    criterios:
+      media: 0.20
+      mediana: 0.20
+      desviacion_poblacional: 0.20
+      maximo: 0.20
+      minimo: 0.20
+    requisitos:
+      - Utilizar NumPy

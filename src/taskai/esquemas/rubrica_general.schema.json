@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "taskai/rubrica_general@1",
+  "title": "Rúbrica general (rubrica_general.yaml)",
+  "type": "object",
+  "required": ["calificacion", "niveles"],
+  "properties": {
+    "calificacion": {
+      "type": "object",
+      "required": ["minimo", "maximo"],
+      "properties": {
+        "minimo": {"type": "number"},
+        "maximo": {"type": "number"},
+        "decimales": {"type": "integer", "minimum": 0, "maximum": 4},
+        "peso_por_defecto": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "niveles": {
+      "type": "object",
+      "minProperties": 2,
+      "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+    },
+    "ajustes": {
+      "type": ["object", "null"],
+      "additionalProperties": {"type": "number", "minimum": -1, "maximum": 1}
+    },
+    "criterios": {
+      "type": ["object", "null"],
+      "additionalProperties": {"type": "boolean"}
+    }
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: corregir-tarea
-description: Evalúa UNA entrega (cuaderno .ipynb de un alumno) de una tarea de TaskAI y registra su evaluación estructurada en JSON (sin notas). Úsala cuando el profesor pida corregir o evaluar la entrega de un alumno concreto. No procesa lotes ni calcula calificaciones.
+description: Evalúa UNA entrega (cuaderno .ipynb de un alumno) de una tarea de TaskAI y registra su evaluación estructurada en JSON (sin notas). Úsala cuando el profesor pida corregir o evaluar la entrega de un alumno concreto. No calcula calificaciones; para corregir todas las entregas de una tarea usa corregir-lote.
 ---
 
 # corregir-tarea

@@ -18,6 +18,7 @@ tareas/*/informes/**/*
 !tareas/*/informes/*/
 !tareas/*/informes/*/.gitkeep
 tareas/*/calificaciones*.csv
+tareas/*/calificaciones*.json
 tareas/*/notas*.csv
 *.zip
 

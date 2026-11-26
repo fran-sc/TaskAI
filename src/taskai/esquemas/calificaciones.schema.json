@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "taskai/calificaciones@1",
+  "title": "Calificaciones de una tarea (calificaciones.json, generado por `taskai calificar`)",
+  "type": "object",
+  "required": ["formato", "tarea", "fecha", "rubrica", "decimales", "calificaciones"],
+  "additionalProperties": false,
+  "properties": {
+    "formato": {"const": "taskai/calificaciones@1"},
+    "tarea": {"type": "string"},
+    "fecha": {"type": "string"},
+    "rubrica": {"type": "object"},
+    "decimales": {"type": "integer", "minimum": 0, "maximum": 4},
+    "calificaciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["usuario", "nombre", "nota", "minimo", "maximo", "situacion", "motivos", "avisos", "cuestiones"],
+        "additionalProperties": false,
+        "properties": {
+          "usuario": {"type": "string"},
+          "nombre": {"type": ["string", "null"]},
+          "nota": {"type": ["number", "null"]},
+          "minimo": {"type": "number"},
+          "maximo": {"type": "number"},
+          "situacion": {"enum": ["definitiva", "provisional", "pendiente"]},
+          "motivos": {"type": "array", "items": {"type": "string"}},
+          "avisos": {"type": "array", "items": {"type": "string"}},
+          "cuestiones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "titulo", "peso", "estado", "base", "ajustes", "valor", "nivel", "excluidos",
+                           "maximo", "puntos"],
+              "additionalProperties": false,
+              "properties": {
+                "id": {"type": "string", "pattern": "^Q[0-9]{2,}$"},
+                "titulo": {"type": ["string", "null"]},
+                "peso": {"type": "number", "minimum": 0},
+                "estado": {"type": ["string", "null"]},
+                "base": {"type": ["number", "null"]},
+                "ajustes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["codigo", "valor"],
+                    "additionalProperties": false,
+                    "properties": {"codigo": {"type": "string"}, "valor": {"type": "number"}}
+                  }
+                },
+                "valor": {"type": ["number", "null"]},
+                "nivel": {"type": ["string", "null"]},
+                "excluidos": {"type": "array", "items": {"type": "string"}},
+                "maximo": {"type": ["number", "null"]},
+                "puntos": {"type": ["number", "null"]}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

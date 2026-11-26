@@ -126,7 +126,15 @@ cuestiones:
     depende_de:
       - Q01
     alternativas_aceptables: []
-    errores_frecuentes: []
+    errores_frecuentes:
+      - 'Ordenar por importe (sort_values() sobre las ventas) en lugar de por mes: la ordenación
+        cronológica es requisito, así que el resultado es incorrecto aunque coincida con estos datos
+        (analiza_evolucion_mensual_ventas: no_cumplido; estado incorrecta). La construcción del
+        gráfico puede valorarse parcialmente (muestra_grafico_evolucion: parcialmente_cumplido, grado 0.5).'
+      - 'Conservar el orden de aparición en el CSV (groupby(sort=False)) en lugar de ordenar por mes: el orden
+        cronológico depende de los datos y no del código, así que se trata igual que ordenar por importe
+        (analiza_evolucion_mensual_ventas: no_cumplido; muestra_grafico_evolucion: parcialmente_cumplido, grado 0.5;
+        estado incorrecta).'
     notas: ''
     huella_enunciado: 3404f9cba77d
   - id: Q08
@@ -175,7 +183,16 @@ cuestiones:
     depende_de:
       - Q01
       - Q03
-    alternativas_aceptables: []
-    errores_frecuentes: []
+    alternativas_aceptables:
+      - 'Apilar el coste (ventas − beneficio) sobre el beneficio: la altura total de cada barra es la venta y el
+        gráfico equivale al esperado (correcta). Si la leyenda rotula «Ventas» el tramo del coste, se indica en
+        una observación, sin penalizar.'
+    errores_frecuentes:
+      - 'Barras apiladas (stacked=True): la altura de las barras no corresponde a las ventas, el gráfico
+        muestra valores incorrectos y no es válido (estado incorrecta). La construcción del gráfico puede valorarse
+        parcialmente (muestra_grafico_combinado_ventas: parcialmente_cumplido, grado 0.25).'
+      - 'Barras agrupadas una al lado de la otra en lugar de superpuestas: los valores son correctos pero el
+        gráfico no es del todo el pedido (muestra_grafico_combinado_ventas: parcialmente_cumplido, grado 0.75;
+        estado parcialmente_correcta).'
     notas: ''
     huella_enunciado: 3786bae9e3e9

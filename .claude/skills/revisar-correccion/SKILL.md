@@ -23,9 +23,10 @@ Marcas que muestra y qué significan:
 | Marca | Qué hacer |
 |---|---|
 | `NO VÁLIDA` | Ver errores con `--usuario`; normalmente reevaluar la cuestión afectada |
-| `obsoleta: especifica_sha256 / general_sha256` | La rúbrica cambió. Si además aparece `faltan datos para calificar`, reevaluar las cuestiones indicadas; si no, basta con recalcular (cambios de pesos o valores) |
-| `obsoleta: cuestiones_sha256` | Cambió el enunciado o la solución: revisar si afecta a la valoración |
-| `obsoleta: entrega modificada` | El alumno entregó otra versión: evaluación completa nueva (`corregir-tarea` + `registrar --reemplazar`) |
+| `obsoleta (recalculable): …` | La rúbrica cambió solo en pesos o valores: basta con `taskai calificar`, no hay que reevaluar |
+| `obsoleta (reevaluar): …` | La rúbrica tiene criterios o cuestiones nuevos: reevaluar las cuestiones indicadas en `faltan datos para calificar` |
+| `obsoleta (…): cuestiones_sha256` | Cambió el enunciado o la solución: revisar si afecta a la valoración |
+| `obsoleta (corregir de nuevo): … entrega modificada` | El alumno entregó otra versión: evaluación completa nueva (`corregir-tarea` + `registrar --reemplazar`) |
 | `confianza baja`, `revisión pendiente` | Revisar esas cuestiones con el profesor |
 | `integridad: …` | Indicios para el profesor (instrucciones al corrector, código del profesor borrado, enunciado modificado, salidas incoherentes, sin ejecutar) |
 

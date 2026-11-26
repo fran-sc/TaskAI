@@ -21,6 +21,13 @@
   modificación manual del profesor sin perder la evaluación original.
 * ``estado <tarea> [--usuario U [--json]]``  resume las evaluaciones: validez,
   obsolescencia, confianza baja, revisiones pendientes, integridad.
+
+Órdenes de la fase 3 (calificación e informes; sin LLM):
+
+* ``lote <tarea> [--json] [--estricto]``  clasifica las entregas (nuevas, modificadas,
+  por reevaluar, pendientes de revisión, recalculables, al día, huérfanas, colisiones).
+* ``calificar <tarea> [--json] [--estricto]``  calcula las notas con la rúbrica
+  vigente y escribe calificaciones.csv y calificaciones.json en la tarea.
 """
 
 from __future__ import annotations
@@ -31,7 +38,9 @@ import shutil
 import sys
 from pathlib import Path
 
+from . import calificacion as calm
 from . import evaluacion as evm
+from . import lote as lotem
 from . import rubrica as rub
 from .cuaderno import CuadernoInvalido, cargar_cuaderno
 from .cuestiones import extraer_cuestiones, localizar_respuestas
@@ -392,11 +401,6 @@ def orden_revisar(args) -> int:
     return _informar([], avisos)
 
 
-def _ruta_entrega(tarea: Tarea, archivo: str) -> Path:
-    directorio = tarea.directorio / ((tarea.config.get("entregas") or {}).get("directorio") or "entregas")
-    return directorio / Path(archivo).name
-
-
 def orden_estado(args) -> int:
     tarea, _ = cargar_tarea(args.tarea)
     datos, especifica, huellas = _cargar_base(tarea)
@@ -418,12 +422,15 @@ def orden_estado(args) -> int:
             print(json.dumps(evm.evaluacion_efectiva(ev), ensure_ascii=False, indent=2))
             return 0
         r = evm.resumen(ev, especifica, datos, huellas,
-                        evm.comprobar_entrega(ev, _ruta_entrega(tarea, ev["entrega"]["archivo"])))
+                        evm.comprobar_entrega(ev, evm.ruta_entrega(tarea, ev["entrega"]["archivo"], ev["alumno"]["usuario"])))
         marcas = []
         if not r["valida"]:
             marcas.append(f"NO VÁLIDA ({len(r['errores'])} errores)")
         if r["obsoleta"]:
-            marcas.append("obsoleta: " + ", ".join(r["obsoleta"]))
+            tipo = ("corregir de nuevo" if "entrega modificada" in r["obsoleta"]
+                    else "reevaluar" if any("no verificable" not in f for f in r["insuficiente_para_calificar"])
+                    else "recalculable")
+            marcas.append(f"obsoleta ({tipo}): " + ", ".join(r["obsoleta"]))
 
         if r["confianza_baja"]:
             marcas.append("confianza baja: " + ", ".join(r["confianza_baja"]))
@@ -444,6 +451,66 @@ def orden_estado(args) -> int:
             for f in r["insuficiente_para_calificar"]:
                 print(f"  falta: {f}")
     return 1 if hay_problemas and args.estricto else 0
+
+
+def orden_lote(args) -> int:
+    tarea, _ = cargar_tarea(args.tarea)
+    _cargar_base(tarea)
+    plan = lotem.clasificar(tarea)
+    if args.json:
+        print(json.dumps(plan, ensure_ascii=False, indent=2))
+    else:
+        for e in plan["elementos"]:
+            extra = f" [{', '.join(e['cuestiones'])}]" if e["cuestiones"] else ""
+            otras = f" (también: {', '.join(e['otras_situaciones'])})" if e["otras_situaciones"] else ""
+            print(f"{e['usuario']:<24} {e['situacion']:<13}{extra}{otras} → {e['accion']}")
+            for a in e["archivos"] if e["situacion"] == "colision" else []:
+                print(f"    archivo: {a}")
+            for d in e["detalles"]:
+                print(f"    {d}")
+        for a in plan["avisos"]:
+            print(f"AVISO: {a}")
+        if not plan["elementos"]:
+            print(f"no hay entregas en {plan['directorio_entregas']} ni evaluaciones")
+        else:
+            print(", ".join(f"{v} {k}" for k, v in plan["resumen"].items())
+                  + f"; requieren al evaluador: {plan['para_corregir']}")
+    trabajo = any(e["situacion"] not in ("al_dia", "recalculable") for e in plan["elementos"])
+    return 1 if args.estricto and trabajo else 0
+
+
+def orden_calificar(args) -> int:
+    tarea, _ = cargar_tarea(args.tarea)
+    _cargar_base(tarea)  # comprueba que la tarea está preparada
+    errores_general = rub.validar_rubrica_general(rub.cargar_yaml(tarea.ruta_rubrica_general))
+    if errores_general:
+        raise ErrorTarea("rubrica_general.yaml no válida: " + "; ".join(errores_general))
+    califs = calm.calificar_tarea(tarea)
+    if not califs:
+        print("no hay evaluaciones registradas")
+        return 0
+    doc = calm.documento(tarea, califs)
+    _escribir_json(tarea.directorio / "calificaciones.json", doc)
+    calm.escribir_csv(doc, tarea.directorio / "calificaciones.csv")
+    if args.json:
+        print(json.dumps(doc, ensure_ascii=False, indent=2))
+        return 0
+
+    dec = doc["decimales"]
+    for r in califs:
+        nota = calm.numero(r["nota"], dec) or "—"
+        print(f"{r['usuario']:<24} {nota:>6}  {r['situacion']}")
+        for m in r["motivos"]:
+            print(f"    motivo: {m}")
+        for a in r["avisos"]:
+            print(f"    aviso: {a}")
+    cuenta = {s: sum(r["situacion"] == s for r in califs) for s in ("definitiva", "provisional", "pendiente")}
+    definitivas = [r["nota"] for r in califs if r["situacion"] == "definitiva"]
+    media = f"; media de las definitivas: {calm.numero(sum(definitivas) / len(definitivas), dec)}" if definitivas else ""
+    print(f"{len(califs)} evaluaciones: {cuenta['definitiva']} definitivas, {cuenta['provisional']} provisionales, "
+          f"{cuenta['pendiente']} pendientes{media}")
+    print(f"escrito: {tarea.directorio / 'calificaciones.csv'} y calificaciones.json")
+    return 1 if args.estricto and cuenta["definitiva"] < len(califs) else 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -512,6 +579,18 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--json", action="store_true", help="con --usuario: imprime la evaluación efectiva")
     s.add_argument("--estricto", action="store_true", help="código de salida 1 si alguna requiere atención")
     s.set_defaults(func=orden_estado)
+
+    s = sub.add_parser("lote", help="clasifica las entregas: qué hay que corregir, revisar o recalcular")
+    s.add_argument("tarea")
+    s.add_argument("--json", action="store_true", help="plan en JSON (para la skill corregir-lote)")
+    s.add_argument("--estricto", action="store_true", help="código de salida 1 si queda trabajo")
+    s.set_defaults(func=orden_lote)
+
+    s = sub.add_parser("calificar", help="calcula las notas y escribe calificaciones.csv/.json")
+    s.add_argument("tarea")
+    s.add_argument("--json", action="store_true", help="imprime además calificaciones.json")
+    s.add_argument("--estricto", action="store_true", help="código de salida 1 si alguna no es definitiva")
+    s.set_defaults(func=orden_calificar)
 
     args = p.parse_args(argv)
     try:

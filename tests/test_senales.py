@@ -224,6 +224,11 @@ REGEX_VEH = r"^Vehiculos_Emisiones_(?P<usuario>.+?)\.ipynb$"
     ("Vehiculos_Emisiones_a26ficticio (1).ipynb", "a26ficticio", True),
     ("vehiculos emisiones a26ficticio.ipynb", "a26ficticio", True),
     ("Vehiculos_Emisiones.ipynb", "Vehiculos_Emisiones", True),
+    # descarga masiva de Moodle
+    ("Nombre Ficticio_2100001_assignsubmission_file_Vehiculos_Emisiones_a26ficticio.ipynb", "a26ficticio", False),
+    ("Nombre Ficticio_2100001_assignsubmission_file_Analisis_vehiculos_emisiones_a26ficticio.ipynb",
+     "a26ficticio", True),
+    ("Nombre_Ficticio_2100001_assignsubmission_file_Vehiculos_Emisiones_a26ficticio (1).ipynb", "a26ficticio", True),
 ])
 def test_identificar_usuario(nombre, usuario, hay_aviso):
     u, aviso = evm.identificar_usuario(nombre, REGEX_VEH, ("analisis", "vehiculos", "emisiones"))

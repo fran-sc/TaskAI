@@ -369,7 +369,7 @@ def test_cli_detecta_obsolescencia(tarea_preparada, capsys):
     capsys.readouterr()
     assert main(["estado", d, "--estricto"]) == 1
     salida = capsys.readouterr().out
-    assert "obsoleta: especifica_sha256, entrega modificada" in salida
+    assert "obsoleta (corregir de nuevo): especifica_sha256, entrega modificada" in salida
     assert "faltan datos para calificar" not in salida
 
 

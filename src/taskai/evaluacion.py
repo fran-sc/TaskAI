@@ -90,6 +90,8 @@ def huellas_tarea(tarea: Tarea) -> dict:
 _PALABRAS_GENERICAS = {"blank", "resuelto", "solucion", "enunciado", "entrega", "tarea", "copia", "copy",
                        "final", "ipynb", "analisis", "usuario"}
 _RE_SUFIJO_COPIA = re.compile(r"\s*\(\d+\)(?=\.ipynb$)", re.I)
+# Descarga masiva de Moodle: «Nombre Apellidos_<id>_assignsubmission_file_<archivo original>»
+_RE_PREFIJO_MOODLE = re.compile(r"^.*?_\d+_assignsubmission_[A-Za-z]+_(?=.)")
 
 
 def _sanear(usuario: str) -> str:
@@ -101,16 +103,18 @@ def identificar_usuario(nombre: str, regex_usuario: str | None,
                         palabras_tarea: tuple[str, ...] = ()) -> tuple[str, str | None]:
     """Usuario a partir del nombre del archivo (dato no confiable) y un aviso si no es seguro.
 
-    1. Quita sufijos de copia de descarga (``Tarea_usuario (1).ipynb``).
+    1. Quita el prefijo de la descarga masiva de Moodle
+       (``Nombre_123_assignsubmission_file_Tarea_usuario.ipynb``) y los sufijos
+       de copia (``Tarea_usuario (1).ipynb``).
     2. Aplica ``regex_usuario`` de tarea.yaml.
     3. Si el nombre no sigue el patrón, toma el último fragmento separado por
        ``_`` que no sea una palabra de la tarea (``Analisis_vehiculos_emisiones_a26x``
        → ``a26x``) y avisa para que el profesor lo compruebe.
     """
     base = Path(nombre).name
-    limpio = _RE_SUFIJO_COPIA.sub("", base)
+    limpio = _RE_SUFIJO_COPIA.sub("", _RE_PREFIJO_MOODLE.sub("", base))
     aviso_copia = (f"el nombre del archivo «{base}» tiene un sufijo de copia; se ha ignorado"
-                   if limpio != base else None)
+                   if _RE_SUFIJO_COPIA.search(base) else None)
     if not regex_usuario:
         return _sanear(Path(limpio).stem), aviso_copia
     m = re.match(regex_usuario, limpio)
@@ -130,6 +134,13 @@ def identificar_usuario(nombre: str, regex_usuario: str | None,
 def usuario_de_archivo(nombre: str, regex_usuario: str | None) -> str:
     """Usuario saneado a partir del nombre del archivo (ver :func:`identificar_usuario`)."""
     return identificar_usuario(nombre, regex_usuario)[0]
+
+
+def usuario_de_entrega(tarea: Tarea, nombre: str) -> tuple[str, str | None]:
+    """Usuario (y aviso) de un archivo de entrega con la configuración de la tarea."""
+    entregas = tarea.config.get("entregas") or {}
+    palabras = tuple(re.findall(r"[A-Za-z]{3,}", f"{tarea.id} {entregas.get('glob', '')}"))
+    return identificar_usuario(nombre, entregas.get("regex_usuario"), palabras)
 
 
 def nombre_de_identificacion(linea: str | None) -> str | None:
@@ -202,9 +213,7 @@ def generar_contexto(tarea: Tarea, ruta_entrega: Path) -> tuple[dict, dict]:
     rub_por_id = {q["id"]: q for q in especifica["cuestiones"]}
 
     entrega = cargar_cuaderno(ruta_entrega)
-    palabras = tuple(re.findall(r"[A-Za-z]{3,}", f"{tarea.id} {(tarea.config.get('entregas') or {}).get('glob', '')}"))
-    usuario, aviso_usuario = identificar_usuario(
-        ruta_entrega.name, (tarea.config.get("entregas") or {}).get("regex_usuario"), palabras)
+    usuario, aviso_usuario = usuario_de_entrega(tarea, ruta_entrega.name)
     rutas = rutas_alumno(tarea, usuario)
     loc = localizar_respuestas(entrega, datos, tarea.deteccion)
     alias = _alias_notebook(entrega)
@@ -655,6 +664,22 @@ def comprobar_suficiencia(ev: dict, especifica: dict, catalogo_codigos: set[str]
             if i["codigo"] not in validos:
                 faltas.append(f"{q['id']}: incidencia '{i['codigo']}' fuera del catálogo")
     return faltas
+
+
+def ruta_entrega(tarea: Tarea, archivo: str, usuario: str | None = None) -> Path:
+    """Ruta en ``entregas/`` del archivo evaluado (solo el nombre: es dato no confiable).
+
+    Si ese archivo ya no está y se indica ``usuario``, devuelve el único archivo
+    actual de ese usuario (p. ej. la misma entrega descargada de nuevo con otro
+    nombre), igual que ``taskai lote``. Con varios o ninguno, la ruta original.
+    """
+    directorio = tarea.directorio / ((tarea.config.get("entregas") or {}).get("directorio") or "entregas")
+    ruta = directorio / Path(archivo).name
+    if ruta.is_file() or usuario is None or not directorio.is_dir():
+        return ruta
+    candidatos = [p for p in directorio.glob("*.ipynb")
+                  if p.is_file() and usuario_de_entrega(tarea, p.name)[0] == usuario]
+    return candidatos[0] if len(candidatos) == 1 else ruta
 
 
 def comprobar_entrega(ev: dict, ruta: Path) -> str | None:

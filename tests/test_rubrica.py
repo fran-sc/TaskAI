@@ -124,7 +124,7 @@ def test_volcado_yaml_legible_y_reversible():
     assert yaml.safe_load(texto) == r
 
 
-@pytest.mark.parametrize("nombre", ["rubrica", "rubrica_general", "cuestiones", "evaluacion", "tarea"])
+@pytest.mark.parametrize("nombre", ["rubrica", "rubrica_general", "cuestiones", "evaluacion", "tarea", "calificaciones"])
 def test_esquemas_son_validos(nombre):
     jsonschema.Draft202012Validator.check_schema(rub.esquema(nombre))
 

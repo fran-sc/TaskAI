@@ -15,7 +15,7 @@ Lee también `docs/arquitectura.md` (formatos de datos, decisiones y limitacione
 | `src/taskai/incidencias.yaml` | Catálogo de códigos de incidencia (estables; no renombrar) |
 | `tests/entregas_sinteticas/` | Entregas ficticias para pruebas (generadas por `generar.py`) |
 | `scripts/taskai` | Lanzador de la CLI (no requiere instalar el paquete) |
-| `plantillas/` | Plantilla de rúbrica general |
+| `plantillas/` | Plantilla de rúbrica general y plantilla Typst de los informes PDF |
 | `.claude/skills/` | Skills: `preparar-tarea`, `corregir-tarea`, `corregir-lote`, `revisar-correccion`, `generar-tarea` |
 | `.claude/settings.json` | Permisos del proyecto: permite `scripts/taskai` y `pytest`; deniega ejecutar cuadernos y leer `tareas/*/entregas/` |
 | `tareas/<id>/` | Una carpeta por tarea (ver estructura abajo) |
@@ -60,6 +60,7 @@ scripts/taskai estado    tareas/<id> [--usuario U [--json]]   # validez, obsoles
 scripts/taskai lote      tareas/<id> [--json] [--estricto]    # qué corregir, reevaluar, revisar o recalcular
 scripts/taskai calificar tareas/<id> [--json] [--estricto]    # notas → calificaciones.csv/.json (sin LLM)
 scripts/taskai informes  tareas/<id> [--usuario U] [--forzar] # informes/markdown: alumnos con nota definitiva + resumen_profesor.md
+scripts/taskai pdf       tareas/<id> [--usuario U] [--forzar] # informes/pdf con Typst, a partir del Markdown actual (con tus ediciones)
 ```
 
 ## Reglas de seguridad (obligatorias)
@@ -130,8 +131,8 @@ scripts/taskai informes  tareas/<id> [--usuario U] [--forzar] # informes/markdow
 | 1 | Análisis, arquitectura, extracción de cuestiones, rúbricas iniciales | **Implementada** |
 | 2 | Evaluación individual (skills `corregir-tarea` y `revisar-correccion`), evaluaciones JSON | **Implementada** |
 | 3 | Lotes (`taskai lote`, skill `corregir-lote`), notas y CSV (`taskai calificar`) | **Implementada** |
-| 3 | Informes Markdown (`taskai informes`) | **Implementada** |
-| 3 | PDF con Typst (`taskai pdf`) | En curso (`docs/plan_fase3.md`) |
+| 3 | Informes Markdown (`taskai informes`) y PDF con Typst (`taskai pdf`) | **Implementada** |
+| 3 | Documentación final y prueba con entregas reales | En curso (`docs/plan_fase3.md`, pasos 7–8) |
 | 4 | Generación de tareas nuevas | Pendiente de diseño detallado |
 
 Las skills de fases no implementadas lo indican: no improvises su funcionalidad.

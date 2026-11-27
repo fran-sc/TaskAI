@@ -1,7 +1,7 @@
 # Plan de la fase 3: lotes, calificación e informes
 
-Estado: **en curso** — hechos los pasos 1–5 (calificación, CSV, lote, skill `corregir-lote`
-e informes Markdown). P7 confirmada por el profesor.
+Estado: **en curso** — hechos los pasos 1–6 (calificación, CSV, lote, skill `corregir-lote`,
+informes Markdown y PDF con Typst). P7 confirmada por el profesor.
 Parte del diseño ya fijado en `docs/arquitectura.md` (§3.8 fórmula, §3.9 lotes).
 
 ## 1. Alcance
@@ -157,6 +157,12 @@ evaluación, de la rúbrica y de la nota.) Al regenerar:
   funciones de Typst (p. ej. `#read(...)`); el código va en bloques `raw`.
   Se compila con `typst compile --root <directorio temporal>` que solo contiene
   el `.typ` y la plantilla.
+- (Implementado con un enfoque más estricto que escapar caracteres: el
+  conversor nunca emite marcado con texto del informe; todo texto va en
+  **cadenas literales** de Typst (`#"…"`, `raw("…")`), que son inertes. Se
+  compila con `--ignore-system-fonts` y tiempo límite. No se compila un informe
+  cuya nota ya no es definitiva ni uno desactualizado; si está editado y
+  desactualizado, solo con `--forzar`. También se genera `resumen_profesor.pdf`.)
 - Plantilla `plantillas/informe.typ`: A4, cabecera con tarea y alumno, pie con
   página, tablas y código legibles. Se lee el Markdown **actual** (con las
   ediciones del profesor). Sin informe Markdown ⇒ no hay PDF.

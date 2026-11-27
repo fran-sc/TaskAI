@@ -134,3 +134,24 @@ llegará en una fase posterior.
   `xlabel`, `legend`, `grid`, `marker`…). Las imágenes guardadas del alumno
   son indicio adicional (`revision_imagenes`).
 - Sé conciso y específico. Cita celdas y fragmentos reales; no generalices.
+
+## Redacción: qué lee el alumno
+
+`taskai informes` copia literalmente varios campos al informe del alumno.
+Escríbelos **en segunda persona, dirigidos al alumno** (tú), con tono
+respetuoso y constructivo:
+
+| Lo lee el alumno (segunda persona) | Solo lo lee el profesor (impersonal) |
+|---|---|
+| `justificacion` de criterios no cumplidos o parciales | `evidencias[].descripcion` |
+| `explicacion_errores` | `verificacion.limitaciones` |
+| `solucion_propuesta.descripcion` | `revision_manual.motivos` |
+| `observaciones` y `calidad_codigo.comentarios` | descripción de incidencias de integridad o informativas |
+| `descripcion` de incidencias funcionales, de calidad y positivas | |
+| `dependencias.errores_heredados[].descripcion` y `observaciones_generales` | |
+
+- Bien: «Calculas `COSTE - VENTAS`; el beneficio bruto es `VENTAS - COSTE`.»,
+  «Puedes obtenerlo con `df.groupby('CIUDAD')['VENTAS'].sum()`.»
+- Mal: «El alumno calcula…», «Calcula COSTE - VENTAS…» (tercera persona).
+- No menciones al corrector, la IA, la confianza ni la revisión manual en
+  esos campos: eso va en los campos internos.

@@ -63,6 +63,12 @@ scripts/taskai revisar tareas/<id> U --cuestion Q03 \
   motivo y cambios; la evaluación original no se modifica.
 - `--resolver` marca como resuelta la revisión manual pendiente.
 - `--motivo` es obligatorio: escribe el criterio del profesor, no el tuyo.
+- **Lo lee el alumno**: `--observacion`, `--explicacion`, `--solucion` y la
+  descripción de `--anadir` (si la incidencia es funcional o de calidad) van a
+  su informe, y también `--motivo` cuando la revisión cambia un `--criterio`
+  (sustituye a la justificación). Redáctalos en **segunda persona**, dirigidos
+  al alumno («Inviertes el orden de la resta…»), salvo que el profesor dicte
+  otro texto.
 - `taskai revisar` muestra después los avisos de coherencia de la evaluación
   efectiva (el profesor tiene la última palabra: son avisos, no errores).
   Si la combinación de cambios no tiene sentido (p. ej. `correcta` con un

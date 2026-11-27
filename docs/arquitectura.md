@@ -72,7 +72,7 @@ Observaciones relevantes para el diseño:
        revisar (profesor) / registrar --cuestion (reevaluación) ─▶ misma evaluación, sin perder el original
                                             │
                  calificar (Python, sin LLM) ─▶ calificaciones.csv + calificaciones.json
-                 informes (Python, sin LLM) ─▶ informes/markdown/*.md ─▶ [pendiente] pdf (Typst) ─▶ informes/pdf/*.pdf
+                 informes (Python, sin LLM) ─▶ informes/markdown/*.md ─▶ pdf (Typst) ─▶ informes/pdf/*.pdf
 ```
 
 Principio rector: **el LLM juzga, Python calcula**. Todo lo que puede
@@ -271,8 +271,11 @@ evaluación efectiva y de la nota calculada con la rúbrica vigente:
   (cuestión, nivel, puntos/máximo) y, por cuestión, criterios no alcanzados con
   su justificación, errores (`explicacion_errores` e incidencias funcionales),
   aviso de error heredado, ajustes con la descripción del catálogo, solución
-  propuesta, aspectos mejorables y calidad (si no es «buena»); al final, las
-  observaciones generales. De las revisiones del profesor solo se muestra el motivo.
+  propuesta, aspectos mejorables y destacables y calidad (solo si es
+  `mejorable` o `deficiente`); al final, las observaciones generales. Las
+  cuestiones sin nada que añadir a la tabla no tienen apartado. De las
+  revisiones del profesor solo se muestra el motivo. Los textos fijos van en
+  segunda persona; los del evaluador también (lo exige la skill `corregir-tarea`).
 - `resumen_profesor.md` (interno): tabla de todos los alumnos con nota,
   situación, estado del informe y motivos; informes no generados; por alumno,
   confianza, revisiones manuales, criterios no verificables, revisiones,
@@ -287,6 +290,28 @@ editado: no se sobrescribe y la versión nueva va a `<nombre>.nuevo.md`
 si el cuerpo que se generaría ahora es distinto del generado; `taskai estado`
 lo avisa, igual que un informe que ya no corresponde porque la nota dejó de ser
 definitiva (nunca se borra: hay que retirarlo a mano).
+
+### 3.11 Informes PDF (`informes/pdf/`)
+
+`taskai pdf` (`src/taskai/typst.py`) compila con Typst el Markdown **actual**
+(con las ediciones del profesor) usando `plantillas/informe.typ` (A4, cabecera
+con tarea y alumno desde la segunda página, pie «Página n de m»). Typst no lee
+Markdown y no se usan `pandoc` ni paquetes de Typst Universe (requieren
+internet): un conversor propio cubre títulos, párrafos, negrita, cursiva,
+código en línea y en bloque, listas (anidadas y numeradas), tablas, citas,
+líneas horizontales, saltos de línea y comentarios HTML (se omiten). Imágenes,
+enlaces y HTML se muestran como texto literal, con aviso.
+
+Seguridad: todo texto del informe llega a Typst como **cadena literal**
+(`#"…"`, `raw("…")`), nunca como marcado, así que `#read("/etc/passwd")` en
+una observación se imprime tal cual. Se compila en un directorio temporal
+(`--root`) que solo contiene el documento y la plantilla, sin fuentes del
+sistema y con tiempo límite.
+
+No se compila el informe de un alumno cuya nota ya no es definitiva ni uno
+desactualizado (hay que ejecutar antes `taskai informes`); uno editado y
+desactualizado, solo con `--forzar`. Si queda un PDF anterior de un informe
+omitido, se avisa para que no se entregue.
 
 ## 4. Decisiones adoptadas
 
@@ -435,6 +460,5 @@ definitiva (nunca se borra: hay que retirarlo a mano).
 
 ## 6. Próximos pasos
 
-1. PDF de los informes con Typst (`taskai pdf`).
-2. Ejecución aislada de cuadernos (contenedor sin red) para verificar resultados.
-3. `generar-tarea`.
+1. Ejecución aislada de cuadernos (contenedor sin red) para verificar resultados.
+2. `generar-tarea`.

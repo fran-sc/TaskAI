@@ -58,10 +58,43 @@ def test_informe_cascada(ventas):
     assert "## Nota final: 9,00 / 10,00" in texto
     assert "| Q03. Cálculo del Beneficio | Incorrecta | 0,00 / 1,00 |" in texto
     q09 = texto.split("### Q09")[1].split("### Q10")[0]
-    assert "arrastra un error de Q03" in q09 and "no se ha vuelto a penalizar" in q09
+    assert "Parte de tu resultado arrastra un error de Q03" in q09 and "no se te vuelve a penalizar" in q09
     assert "Errores detectados" not in q09  # correcta: la aclaración va sin ese encabezado
     assert "```python\ndf['BENEFICIO'] = df['VENTAS'] - df['COSTE']\n```" in texto
     assert "## Observaciones generales" in texto
+
+
+def test_solo_cuestiones_con_algo_que_anadir(ventas):
+    """La tabla basta para las cuestiones sin observaciones; la calidad solo si es claramente mejorable."""
+    def cambio(ev):
+        q = next(q for q in ev["cuestiones"] if q["id"] == "Q01")
+        q["calidad_codigo"] = {"valoracion": "aceptable", "comentarios": []}
+        q = next(q for q in ev["cuestiones"] if q["id"] == "Q02")
+        q["calidad_codigo"] = {"valoracion": "deficiente", "comentarios": []}
+        q = next(q for q in ev["cuestiones"] if q["id"] == "Q04")
+        q["incidencias"].append({"codigo": "calidad_excepcional", "descripcion": "Usas una solución muy elegante.",
+                                 "origen": "evaluador",
+                                 "evidencias": [{"tipo": "codigo", "celda": 12, "descripcion": "Vectorizado"}]})
+    _modificar_ev(ventas, "S07Cascada", cambio)
+    infm.generar_informes(ventas)
+    texto = _leer(ventas, "S07Cascada.md")
+    assert "### Q01" not in texto and "Sin observaciones" not in texto and "aceptable" not in texto
+    assert "### Q02" in texto and "**Calidad del código:** deficiente." in texto
+    q04 = texto.split("### Q04")[1].split("###")[0]
+    assert "**Aspectos destacables**" in q04 and "- Usas una solución muy elegante." in q04
+    assert [l for l in texto.splitlines() if l.startswith("### ")] == [
+        "### Q02. Datos generales", "### Q03. Cálculo del Beneficio", "### Q04. Ventas promedio por tienda",
+        "### Q09. Estadísticas del beneficio", "### Q10. Ventas/Beneficios por ciudad"]
+
+
+def test_sin_detalle_si_no_hay_nada_que_anadir(tarea_preparada):
+    tarea = _con_evaluaciones(tarea_preparada, ["S01Completa"])
+    _modificar_ev(tarea, "S01Completa", lambda ev: [
+        q.update(observaciones=[], explicacion_errores=None, solucion_propuesta=None,
+                 calidad_codigo={"valoracion": "buena", "comentarios": []}) for q in ev["cuestiones"]] and None)
+    infm.generar_informes(tarea)
+    texto = _leer(tarea, "S01Completa.md")
+    assert "## Nota final: 10,00 / 10,00" in texto and "## Detalle por cuestión" not in texto
 
 
 def test_ajustes_con_descripcion_del_catalogo(ventas):

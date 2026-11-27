@@ -30,6 +30,8 @@
   vigente y escribe calificaciones.csv y calificaciones.json en la tarea.
 * ``informes <tarea> [--usuario U] [--forzar]``  genera informes/markdown/<usuario>.md
   (solo notas definitivas) y resumen_profesor.md, sin sobrescribir ediciones del profesor.
+* ``pdf <tarea> [--usuario U] [--forzar]``  compila con Typst los informes Markdown
+  actuales (con las ediciones del profesor) a informes/pdf/.
 """
 
 from __future__ import annotations
@@ -48,6 +50,7 @@ from . import rubrica as rub
 from .cuaderno import CuadernoInvalido, cargar_cuaderno
 from .cuestiones import extraer_cuestiones, localizar_respuestas
 from .tarea import ErrorTarea, Tarea, cargar_tarea, guardar_config
+from .typst import ErrorTypst
 
 RAIZ = Path(__file__).resolve().parents[2]
 PLANTILLA_GENERAL = RAIZ / "plantillas" / "rubrica.yaml"
@@ -551,6 +554,24 @@ def orden_informes(args) -> int:
     return 0
 
 
+def orden_pdf(args) -> int:
+    tarea, _ = cargar_tarea(args.tarea)
+    usuario = evm.usuario_de_archivo(args.usuario, None) if args.usuario else None
+    r = infm.generar_pdfs(tarea, usuario=usuario, forzar=args.forzar)
+    if not r["documentos"]:
+        print("no hay informes Markdown (ejecuta `taskai informes`)")
+        return 0
+    for d in r["documentos"]:
+        print(f"{d['nombre']:<24} {d['resultado']}" + (f": {d['motivo']}" if d["motivo"] else ""))
+        for a in d["avisos"]:
+            print(f"    aviso: {a}")
+    for a in r["avisos"]:
+        print(f"AVISO: {a}")
+    generados = sum(d["resultado"] == "generado" for d in r["documentos"])
+    print(f"{generados} PDF en {infm.dir_pdf(tarea)}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="taskai", description="Corrección asistida de tareas en Jupyter")
     sub = p.add_subparsers(dest="orden", required=True)
@@ -637,10 +658,17 @@ def main(argv: list[str] | None = None) -> int:
                    help="sobrescribir informes editados por el profesor (deja copia .bak)")
     s.set_defaults(func=orden_informes)
 
+    s = sub.add_parser("pdf", help="compila con Typst los informes Markdown a PDF")
+    s.add_argument("tarea")
+    s.add_argument("--usuario", help="solo el informe de este alumno")
+    s.add_argument("--forzar", action="store_true",
+                   help="compilar también informes editados aunque haya una versión nueva sin revisar")
+    s.set_defaults(func=orden_pdf)
+
     args = p.parse_args(argv)
     try:
         return args.func(args)
-    except (ErrorTarea, evm.ErrorEvaluacion, CuadernoInvalido, FileNotFoundError) as e:
+    except (ErrorTarea, evm.ErrorEvaluacion, CuadernoInvalido, ErrorTypst, FileNotFoundError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 2
 

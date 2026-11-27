@@ -50,8 +50,8 @@ ETIQUETAS_NIVEL = {
     "sin_responder": "Sin responder",
 }
 ETIQUETAS_SITUACION = {"definitiva": "definitiva", "provisional": "provisional", "pendiente": "pendiente"}
-# «buena» no se menciona: repetirla en cada cuestión solo añade ruido.
-ETIQUETAS_CALIDAD = {"aceptable": "aceptable", "mejorable": "mejorable", "deficiente": "deficiente"}
+# Solo se menciona la calidad claramente mejorable; lo destacable llega por incidencias positivas.
+ETIQUETAS_CALIDAD = {"mejorable": "mejorable", "deficiente": "deficiente"}
 
 
 # ---------------------------------------------------------------------------
@@ -140,7 +140,10 @@ def _justificacion(texto: str) -> str:
 
 
 def _seccion_cuestion(q: dict | None, c: dict, q_rub: dict, dec: int) -> list[str]:
-    """Bloque de una cuestión del informe del alumno."""
+    """Bloque de una cuestión del informe del alumno; vacío si no hay nada que añadir a la tabla.
+
+    Los textos fijos van en segunda persona: el informe se dirige al alumno.
+    """
     titulo = c.get("titulo") or q_rub.get("titulo") or ""
     out = [f"### {c['id']}. {titulo}" if titulo else f"### {c['id']}", ""]
     if c["peso"] <= 0:
@@ -151,9 +154,6 @@ def _seccion_cuestion(q: dict | None, c: dict, q_rub: dict, dec: int) -> list[st
     if q is None:
         return out + ["No se ha evaluado esta cuestión.", ""]
     contenido: list[str] = []
-
-    if q["estado"] == "sin_respuesta":
-        contenido += ["No se ha encontrado respuesta a esta cuestión.", ""]
 
     criterios_rub = rub.normalizar_criterios(q_rub.get("criterios"))
     no_superados = []
@@ -180,8 +180,8 @@ def _seccion_cuestion(q: dict | None, c: dict, q_rub: dict, dec: int) -> list[st
         contenido += [_parrafo(q["explicacion_errores"]), ""]
 
     for h in q["dependencias"]["errores_heredados"]:
-        contenido += [f"> Parte del resultado arrastra un error de {h['cuestion']} "
-                      f"({_parrafo(h['descripcion']).rstrip('.')}); no se ha vuelto a penalizar aquí.", ""]
+        contenido += [f"> Parte de tu resultado arrastra un error de {h['cuestion']} "
+                      f"({_parrafo(h['descripcion']).rstrip('.')}); no se te vuelve a penalizar aquí.", ""]
 
     if c["ajustes"]:
         contenido += ["**Ajustes aplicados**", ""]
@@ -205,10 +205,14 @@ def _seccion_cuestion(q: dict | None, c: dict, q_rub: dict, dec: int) -> list[st
     mejorables += [t for t in calidad.get("comentarios") or [] if t not in mejorables]
     if mejorables:
         contenido += ["**Aspectos mejorables**", "", *[_item(t) for t in dict.fromkeys(mejorables)], ""]
+    destacables = [i["descripcion"] for i in q["incidencias"]
+                   if _info_catalogo(i["codigo"]).get("tipo") == "positiva"]
+    if destacables:
+        contenido += ["**Aspectos destacables**", "", *[_item(t) for t in dict.fromkeys(destacables)], ""]
     if calidad["valoracion"] in ETIQUETAS_CALIDAD and q["estado"] != "sin_respuesta":
         contenido += [f"**Calidad del código:** {ETIQUETAS_CALIDAD[calidad['valoracion']]}.", ""]
 
-    return out + (contenido or ["Sin observaciones.", ""])
+    return out + contenido if contenido else []
 
 
 def informe_alumno(ev: dict, calif: dict, especifica: dict, decimales: int, titulo_tarea: str) -> str:
@@ -234,9 +238,11 @@ def informe_alumno(ev: dict, calif: dict, especifica: dict, decimales: int, titu
     if ajustes:
         out += ["Ajustes aplicados: " + "; ".join(ajustes) + ".", ""]
 
-    out += ["## Detalle por cuestión", ""]
+    detalle = []
     for c in calif["cuestiones"]:
-        out += _seccion_cuestion(por_id.get(c["id"]), c, rub_por_id.get(c["id"], {}), dec)
+        detalle += _seccion_cuestion(por_id.get(c["id"]), c, rub_por_id.get(c["id"], {}), dec)
+    if detalle:  # solo las cuestiones con algo que añadir a la tabla
+        out += ["## Detalle por cuestión", "", *detalle]
 
     if ef.get("observaciones_generales"):
         out += ["## Observaciones generales", "", _parrafo(ef["observaciones_generales"]), ""]
@@ -478,3 +484,57 @@ def _texto_estado(resultado: str) -> str:
         "editado_desactualizado": "editado (desactualizado)", "desactualizado": "desactualizado",
         "no_generado": "no generado", "no_existe": "no generado", "no_corresponde": "no corresponde",
     }.get(resultado, resultado)
+
+
+# ---------------------------------------------------------------------------
+# PDF (Typst)
+# ---------------------------------------------------------------------------
+
+def dir_pdf(tarea: Tarea) -> Path:
+    return tarea.directorio / "informes" / "pdf"
+
+
+def generar_pdfs(tarea: Tarea, *, usuario: str | None = None, forzar: bool = False) -> dict:
+    """Compila a PDF los informes Markdown **actuales** (con las ediciones del profesor).
+
+    Se omite un informe cuya nota ya no es definitiva, o que está desactualizado
+    (hay que ejecutar antes ``taskai informes``); si además está editado, ``forzar``
+    lo compila igualmente. El resumen del profesor se compila siempre (salvo con ``usuario``).
+    Devuelve ``{"documentos": [{nombre, resultado, motivo, avisos}], "avisos": [...]}``.
+    """
+    from . import typst as ty
+
+    if ty.ejecutable() is None:
+        raise ty.ErrorTypst("no se encuentra el ejecutable `typst`; instálalo para generar PDF")
+    base_md, base_pdf = dir_markdown(tarea), dir_pdf(tarea)
+    evaluaciones = {ev["alumno"]["usuario"]: ev for ev in calm.cargar_evaluaciones(tarea)}
+    if usuario is not None and not (base_md / f"{usuario}.md").exists():
+        raise FileNotFoundError(f"no existe el informe {base_md / (usuario + '.md')} (ejecuta `taskai informes`)")
+    rutas = sorted(p for p in base_md.glob("*.md") if not p.name.endswith(".nuevo.md")) if base_md.exists() else []
+    documentos, avisos = [], []
+    for ruta in rutas:
+        nombre = ruta.stem
+        if usuario is not None and nombre != usuario:
+            continue
+        pdf = base_pdf / f"{nombre}.pdf"
+        motivo = None
+        if ruta.name != ARCHIVO_RESUMEN:
+            ev = evaluaciones.get(nombre)
+            estado = estado_informe(tarea, ev) if ev else None
+            if ev is None:
+                motivo = "no hay evaluación registrada de este alumno"
+            elif estado == "no_corresponde":
+                motivo = "la nota ya no es definitiva"
+            elif estado == "desactualizado":
+                motivo = "informe desactualizado: ejecuta antes `taskai informes`"
+            elif estado == "editado_desactualizado" and not forzar:
+                motivo = (f"informe editado y desactualizado: revisa {ruta.with_suffix('.nuevo.md').name} "
+                          "o usa --forzar para compilar tu versión")
+        if motivo:
+            documentos.append({"nombre": nombre, "resultado": "omitido", "motivo": motivo, "avisos": []})
+            if pdf.exists():
+                avisos.append(f"{nombre}: el PDF anterior ({pdf.name}) no se ha actualizado: no lo entregues")
+            continue
+        avisos_conv = ty.compilar(ruta.read_text(encoding="utf-8"), pdf)
+        documentos.append({"nombre": nombre, "resultado": "generado", "motivo": None, "avisos": avisos_conv})
+    return {"documentos": documentos, "avisos": avisos}

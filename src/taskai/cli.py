@@ -28,6 +28,8 @@
   por reevaluar, pendientes de revisión, recalculables, al día, huérfanas, colisiones).
 * ``calificar <tarea> [--json] [--estricto]``  calcula las notas con la rúbrica
   vigente y escribe calificaciones.csv y calificaciones.json en la tarea.
+* ``informes <tarea> [--usuario U] [--forzar]``  genera informes/markdown/<usuario>.md
+  (solo notas definitivas) y resumen_profesor.md, sin sobrescribir ediciones del profesor.
 """
 
 from __future__ import annotations
@@ -40,6 +42,7 @@ from pathlib import Path
 
 from . import calificacion as calm
 from . import evaluacion as evm
+from . import informe as infm
 from . import lote as lotem
 from . import rubrica as rub
 from .cuaderno import CuadernoInvalido, cargar_cuaderno
@@ -440,6 +443,10 @@ def orden_estado(args) -> int:
             marcas.append("integridad: " + ", ".join(r["integridad"]))
         if r["insuficiente_para_calificar"]:
             marcas.append(f"faltan datos para calificar ({len(r['insuficiente_para_calificar'])})")
+        if (infm.dir_markdown(tarea) / f"{r['usuario']}.md").exists():
+            est = infm.estado_informe(tarea, ev)
+            if est in ("desactualizado", "editado_desactualizado", "no_corresponde"):
+                marcas.append(f"informe: {RESULTADOS_INFORME[est]}")
         hay_problemas |= bool(marcas)
         if r["entrega"] == "reescrita":  # informativo: no requiere atención
             marcas.append("archivo reescrito sin cambios en las respuestas")
@@ -511,6 +518,37 @@ def orden_calificar(args) -> int:
           f"{cuenta['pendiente']} pendientes{media}")
     print(f"escrito: {tarea.directorio / 'calificaciones.csv'} y calificaciones.json")
     return 1 if args.estricto and cuenta["definitiva"] < len(califs) else 0
+
+
+RESULTADOS_INFORME = {
+    "creado": "creado", "actualizado": "actualizado", "sin_cambios": "sin cambios",
+    "editado": "editado por el profesor, sin novedades",
+    "conservado": "editado por el profesor: versión nueva en .nuevo.md", "forzado": "sobrescrito (copia .bak)",
+    "no_generado": "no generado", "al_dia": "al día", "desactualizado": "desactualizado",
+    "editado_desactualizado": "editado y desactualizado", "no_existe": "no existe",
+    "no_corresponde": "existe pero la nota ya no es definitiva",
+}
+
+
+def orden_informes(args) -> int:
+    tarea, _ = cargar_tarea(args.tarea)
+    _cargar_base(tarea)
+    errores_general = rub.validar_rubrica_general(rub.cargar_yaml(tarea.ruta_rubrica_general))
+    if errores_general:
+        raise ErrorTarea("rubrica_general.yaml no válida: " + "; ".join(errores_general))
+    usuario = evm.usuario_de_archivo(args.usuario, None) if args.usuario else None
+    r = infm.generar_informes(tarea, usuario=usuario, forzar=args.forzar)
+    if not r["alumnos"]:
+        print("no hay evaluaciones registradas")
+        return 0
+    for a in r["alumnos"]:
+        print(f"{a['usuario']:<24} {a['situacion']:<12} {RESULTADOS_INFORME.get(a['resultado'], a['resultado'])}")
+    if r["resumen"]:
+        print(f"{infm.ARCHIVO_RESUMEN}: {RESULTADOS_INFORME.get(r['resumen'], r['resumen'])}")
+    for a in r["avisos"]:
+        print(f"AVISO: {a}")
+    print(f"directorio: {infm.dir_markdown(tarea)}")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -591,6 +629,13 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--json", action="store_true", help="imprime además calificaciones.json")
     s.add_argument("--estricto", action="store_true", help="código de salida 1 si alguna no es definitiva")
     s.set_defaults(func=orden_calificar)
+
+    s = sub.add_parser("informes", help="genera los informes Markdown (alumnos con nota definitiva y profesor)")
+    s.add_argument("tarea")
+    s.add_argument("--usuario", help="solo el informe de este alumno (el resumen se regenera igualmente)")
+    s.add_argument("--forzar", action="store_true",
+                   help="sobrescribir informes editados por el profesor (deja copia .bak)")
+    s.set_defaults(func=orden_informes)
 
     args = p.parse_args(argv)
     try:

@@ -212,15 +212,23 @@ def calificar_tarea(tarea: Tarea) -> list[dict]:
     datos = json.loads(tarea.ruta_cuestiones.read_text(encoding="utf-8"))
     especifica = rub.cargar_yaml(tarea.ruta_rubrica)
     general = rub.cargar_yaml(tarea.ruta_rubrica_general)
-    resultado = []
-    for ruta in sorted((tarea.directorio / "evaluaciones").glob("*.json")):
-        ev = json.loads(Path(ruta).read_text(encoding="utf-8"))
-        estado = evm.comprobar_entrega(ev, evm.ruta_entrega(tarea, ev["entrega"]["archivo"], ev["alumno"]["usuario"]))
-        r = calcular(ev, especifica, general, motivos=motivos_externos(ev, especifica, datos, estado))
-        if estado is None:
-            r["avisos"].append("la entrega ya no está en el directorio de entregas")
-        resultado.append(r)
+    resultado = [calificar_evaluacion(tarea, ev, especifica, general, datos) for ev in cargar_evaluaciones(tarea)]
     return sorted(resultado, key=lambda r: r["usuario"])
+
+
+def cargar_evaluaciones(tarea: Tarea) -> list[dict]:
+    """Evaluaciones registradas de la tarea, en orden de archivo."""
+    return [json.loads(Path(ruta).read_text(encoding="utf-8"))
+            for ruta in sorted((tarea.directorio / "evaluaciones").glob("*.json"))]
+
+
+def calificar_evaluacion(tarea: Tarea, ev: dict, especifica: dict, general: dict, datos: dict) -> dict:
+    """Nota de una evaluación registrada, con los motivos externos (validez, suficiencia, entrega)."""
+    estado = evm.comprobar_entrega(ev, evm.ruta_entrega(tarea, ev["entrega"]["archivo"], ev["alumno"]["usuario"]))
+    r = calcular(ev, especifica, general, motivos=motivos_externos(ev, especifica, datos, estado))
+    if estado is None:
+        r["avisos"].append("la entrega ya no está en el directorio de entregas")
+    return r
 
 
 # ---------------------------------------------------------------------------

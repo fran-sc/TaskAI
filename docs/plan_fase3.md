@@ -1,6 +1,7 @@
 # Plan de la fase 3: lotes, calificación e informes
 
-Estado: **en curso** — hechos los pasos 1–4 (calificación, CSV, lote y skill `corregir-lote`).
+Estado: **en curso** — hechos los pasos 1–5 (calificación, CSV, lote, skill `corregir-lote`
+e informes Markdown). P7 confirmada por el profesor.
 Parte del diseño ya fijado en `docs/arquitectura.md` (§3.8 fórmula, §3.9 lotes).
 
 ## 1. Alcance
@@ -51,7 +52,7 @@ envío de informes o notas a plataformas externas.
   denominador `Σ P_q` y se avisa.
 - **P6. Redondeo**: `Decimal` con `ROUND_HALF_UP` (el `round()` de Python
   redondea 7,125 a 7,12).
-- **P7. Qué ve el alumno**: todo lo que **cambia su nota** (incluida una
+- **P7 (confirmada). Qué ve el alumno**: todo lo que **cambia su nota** (incluida una
   incidencia de integridad si tiene ajuste) aparece en su informe con la
   descripción del catálogo. Lo que no cambia la nota y es interno (confianza,
   evidencias, señales, `instrucciones_al_corrector` sin ajuste) va solo al resumen del profesor.
@@ -116,7 +117,7 @@ al profesor. No califica por su cuenta: sugiere `taskai calificar`.
 
 Generación **determinista** en Python a partir de la evaluación efectiva y
 `calificaciones.json`; el LLM no interviene (los textos ya están en la
-evaluación). Sustituye al borrador con marcadores de `plantillas/informe.md`.
+evaluación). Sustituye al antiguo borrador con marcadores `plantillas/informe.md` (retirado).
 
 **Informe del alumno** (`informes/markdown/<usuario>.md`):
 encabezado (tarea, nombre, usuario, fecha) → nota → tabla de desglose
@@ -132,7 +133,10 @@ cuestión, revisiones y reevaluaciones, incidencias de integridad y generales,
 avisos de identificación, informes no generados por ser provisionales o pendientes.
 
 **Ediciones del profesor**: cada informe lleva un comentario inicial
-`<!-- taskai: huella_generada=…, huella_evaluacion=… -->`. Al regenerar:
+`<!-- taskai: huella_generada=…, generado=… -->`. (Implementado sin
+`huella_evaluacion`: el informe está desactualizado si el cuerpo que se
+generaría ahora difiere de `huella_generada`, lo que cubre cambios de la
+evaluación, de la rúbrica y de la nota.) Al regenerar:
 - cuerpo sin editar ⇒ se sobrescribe;
 - editado ⇒ no se toca; se escribe `<usuario>.nuevo.md` y se avisa
   (`--forzar` sobrescribe dejando `.bak`);

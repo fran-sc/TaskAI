@@ -71,8 +71,8 @@ Observaciones relevantes para el diseño:
                                             │
        revisar (profesor) / registrar --cuestion (reevaluación) ─▶ misma evaluación, sin perder el original
                                             │
-                 [pendiente] calificar (Python, sin LLM) ─▶ calificaciones.csv
-                 [pendiente] informes (Python + Typst) ─▶ informes/markdown/*.md ─▶ informes/pdf/*.pdf
+                 calificar (Python, sin LLM) ─▶ calificaciones.csv + calificaciones.json
+                 informes (Python, sin LLM) ─▶ informes/markdown/*.md ─▶ [pendiente] pdf (Typst) ─▶ informes/pdf/*.pdf
 ```
 
 Principio rector: **el LLM juzga, Python calcula**. Todo lo que puede
@@ -262,6 +262,32 @@ evaluación **efectiva**. Las incidencias `error_heredado` nunca penalizan.
   criterios `no_verificable` pendientes ⇒ reevaluar o revisar solo lo indicado.
 - `calificaciones.csv`: usuario, nombre, una columna por cuestión, ajustes y nota.
 
+### 3.10 Informes Markdown (`informes/markdown/`)
+
+`taskai informes` (`src/taskai/informe.py`) genera, sin LLM, a partir de la
+evaluación efectiva y de la nota calculada con la rúbrica vigente:
+
+- `<usuario>.md`, **solo si la nota es definitiva**: nota, tabla de desglose
+  (cuestión, nivel, puntos/máximo) y, por cuestión, criterios no alcanzados con
+  su justificación, errores (`explicacion_errores` e incidencias funcionales),
+  aviso de error heredado, ajustes con la descripción del catálogo, solución
+  propuesta, aspectos mejorables y calidad (si no es «buena»); al final, las
+  observaciones generales. De las revisiones del profesor solo se muestra el motivo.
+- `resumen_profesor.md` (interno): tabla de todos los alumnos con nota,
+  situación, estado del informe y motivos; informes no generados; por alumno,
+  confianza, revisiones manuales, criterios no verificables, revisiones,
+  reevaluaciones, incidencias de integridad (con la primera evidencia) y
+  generales, y avisos.
+
+La primera línea de cada archivo es
+`<!-- taskai: huella_generada=<sha256 del cuerpo>, generado=<fecha> -->`.
+Si el cuerpo no coincide con la huella (o falta la línea), el profesor lo ha
+editado: no se sobrescribe y la versión nueva va a `<nombre>.nuevo.md`
+(`--forzar` sobrescribe dejando `.md.bak`). Un informe está **desactualizado**
+si el cuerpo que se generaría ahora es distinto del generado; `taskai estado`
+lo avisa, igual que un informe que ya no corresponde porque la nota dejó de ser
+definitiva (nunca se borra: hay que retirarlo a mano).
+
 ## 4. Decisiones adoptadas
 
 1. **Emparejamiento por número de cuestión**, no por id de celda (ids
@@ -409,8 +435,6 @@ evaluación **efectiva**. Las incidencias `error_heredado` nunca penalizan.
 
 ## 6. Próximos pasos
 
-1. Procesamiento por lotes (`taskai lote`: nuevas/modificadas/obsoletas).
-2. `taskai calificar` (fórmula de 3.8) y `calificaciones.csv`.
-3. Informes Markdown y PDF con Typst.
-4. Ejecución aislada de cuadernos (contenedor sin red) para verificar resultados.
-5. `generar-tarea`.
+1. PDF de los informes con Typst (`taskai pdf`).
+2. Ejecución aislada de cuadernos (contenedor sin red) para verificar resultados.
+3. `generar-tarea`.

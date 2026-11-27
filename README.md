@@ -88,7 +88,7 @@ src/taskai/               paquete Python (cuaderno, cuestiones, analisis, rubric
 src/taskai/esquemas/      esquemas JSON de todos los formatos
 src/taskai/incidencias.yaml  catálogo de códigos de incidencia
 scripts/taskai            lanzador de la CLI
-plantillas/               rubrica.yaml (rúbrica general), informe.md (borrador)
+plantillas/               rubrica.yaml (rúbrica general)
 tareas/<id>/              tarea.yaml, cuadernos, cuestiones.json, recursos/, rúbricas,
                           datos/, entregas/, evaluaciones/, informes/
 tests/                    pruebas pytest; entregas_sinteticas/ (ficticias)

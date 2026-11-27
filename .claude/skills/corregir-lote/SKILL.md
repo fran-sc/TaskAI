@@ -76,5 +76,6 @@ el procedimiento de la skill `corregir-tarea`, cuyas reglas siguen vigentes
    entregas con revisión manual pendiente o criterios `no_verificable` (quedarán
    **pendientes, sin nota**, hasta revisarlas con `revisar-correccion`);
    indicios de integridad; avisos de identificación. Sugiere
-   `scripts/taskai calificar tareas/<id>` cuando no quede nada pendiente.
+   `scripts/taskai calificar tareas/<id>` cuando no quede nada pendiente y,
+   después, `scripts/taskai informes tareas/<id>` y `scripts/taskai pdf tareas/<id>`.
    **No calcules ni anticipes notas.**

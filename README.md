@@ -6,8 +6,9 @@ formato Jupyter Notebook, con Claude Code, skills y scripts Python deterministas
 Cada tarea tiene un cuaderno de **enunciado** (`*_BLANK.ipynb`) y uno
 **resuelto** (`*_RESUELTO.ipynb`). TaskAI identifica sus cuestiones, genera
 rúbricas editables en YAML y evalúa cada entrega del alumnado en un JSON
-estructurado (sin ejecutar su código). En fases posteriores calculará notas
-de 0 a 10 y generará informes y un CSV.
+estructurado (sin ejecutar su código). Después calcula las notas de 0 a 10
+sin LLM, genera un CSV para la hoja de cálculo y un informe por alumno en
+Markdown (editable) y PDF.
 
 ## Estado
 
@@ -15,13 +16,13 @@ de 0 a 10 y generará informes y un CSV.
 |---|---|---|
 | 1 | Extracción de cuestiones y rúbricas iniciales | ✅ implementada y probada |
 | 2 | Evaluación individual de entregas y revisión | ✅ implementada y probada |
-| — | Lotes, notas y CSV | diseñada |
-| 3 | Informes Markdown/PDF (Typst) | diseñada |
+| 3 | Corrección en lote, notas, CSV e informes Markdown/PDF (Typst) | ✅ implementada y probada |
 | 4 | Generación de tareas | pendiente |
 
 ## Instalación
 
-Requiere Python ≥ 3.10. Las skills se usan con Claude Code; Typst solo será necesario para los informes PDF.
+Requiere Python ≥ 3.10. Las skills se usan con Claude Code. Para los informes
+PDF hace falta [Typst](https://typst.app) (probado con 0.15; no usa paquetes externos).
 
 ```bash
 python3 -m venv .venv                      # o, sin python3-venv:
@@ -74,6 +75,33 @@ Si `rubrica.yaml` ya existe, `preparar` no la modifica y deja una
 `rubrica.propuesta.yaml`; `preparar --fusionar` añade lo que falte
 conservando lo editado (con copia `.bak`).
 
+### Corregir todas las entregas, calificar e informar (fase 3)
+
+Con Claude Code, pide «corrige las entregas de la tarea Y» o usa `/corregir-lote`
+(skill **corregir-lote**): muestra el plan, pide confirmación y corrige cada
+entrega en un subagente. Después:
+
+```bash
+scripts/taskai lote      tareas/mi_tarea   # qué falta: nuevas, modificadas, por reevaluar, por revisar...
+scripts/taskai calificar tareas/mi_tarea   # calificaciones.csv (; y coma decimal) + calificaciones.json
+scripts/taskai informes  tareas/mi_tarea   # informes/markdown/<usuario>.md + resumen_profesor.md
+#   ... revisar y, si se quiere, editar los informes Markdown ...
+scripts/taskai pdf       tareas/mi_tarea   # informes/pdf/<usuario>.pdf
+```
+
+- **Situación de cada nota**: `definitiva`; `provisional` (entrega modificada,
+  criterios nuevos en la rúbrica, evaluación no válida…) o `pendiente` (algo sin
+  verificar o una revisión manual abierta: **no hay nota**). El CSV indica el motivo.
+- Solo se generan informes de notas **definitivas**. El del alumno, en segunda
+  persona, recoge lo que cambia su nota (criterios no alcanzados, errores,
+  ajustes, solución propuesta, aspectos mejorables); lo interno (confianza,
+  evidencias, integridad, revisiones) va solo a `resumen_profesor.md`.
+- Las **ediciones del profesor** en los informes Markdown se respetan: al
+  regenerar, la versión nueva se deja en `<usuario>.nuevo.md` (`--forzar` la
+  sustituye con copia `.bak`), y `taskai estado` avisa si un informe quedó desactualizado.
+- Cambiar pesos o ajustes en las rúbricas solo exige volver a `calificar`
+  (y a generar informes), sin LLM.
+
 Con Claude Code, la skill **preparar-tarea** (`/preparar-tarea`, en `.claude/skills/`) ejecuta estos
 pasos, explica los avisos y puede refinar la rúbrica.
 
@@ -82,15 +110,16 @@ pasos, explica los avisos y puede refinar la rúbrica.
 ```
 CLAUDE.md                 instrucciones para Claude Code (seguridad, corrección, convenciones)
 docs/arquitectura.md      análisis, formatos de datos, decisiones y limitaciones
-.claude/skills/           preparar-tarea · corregir-tarea · revisar-correccion · generar-tarea
+.claude/skills/           preparar-tarea · corregir-tarea · corregir-lote · revisar-correccion · generar-tarea
 .claude/settings.json     permisos del proyecto (no ejecutar cuadernos, no leer entregas en crudo)
-src/taskai/               paquete Python (cuaderno, cuestiones, analisis, rubrica, tarea, senales, evaluacion, cli)
+src/taskai/               paquete Python (cuaderno, cuestiones, analisis, rubrica, tarea, senales, evaluacion,
+                          lote, calificacion, informe, typst, cli)
 src/taskai/esquemas/      esquemas JSON de todos los formatos
 src/taskai/incidencias.yaml  catálogo de códigos de incidencia
 scripts/taskai            lanzador de la CLI
 plantillas/               rubrica.yaml (rúbrica general), informe.typ (plantilla de los PDF)
 tareas/<id>/              tarea.yaml, cuadernos, cuestiones.json, recursos/, rúbricas,
-                          datos/, entregas/, evaluaciones/, informes/
+                          datos/, entregas/, evaluaciones/, informes/, calificaciones.csv/.json
 tests/                    pruebas pytest; entregas_sinteticas/ (ficticias)
 ```
 

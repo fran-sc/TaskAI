@@ -35,7 +35,8 @@ datos/                  datos que usa el cuaderno (p. ej. CSV)
 entregas/               cuadernos del alumnado        ⚠ datos personales, fuera de Git
 evaluaciones/           <usuario>.json por alumno ⚠ datos personales, fuera de Git
   .trabajo/<usuario>/   contexto.json, borrador.json, imagenes/, anteriores/
-informes/markdown|pdf   informes individuales         ⚠ datos personales, fuera de Git
+informes/markdown|pdf   informes individuales + resumen_profesor  ⚠ datos personales, fuera de Git
+calificaciones.csv|json notas (GENERADO por `taskai calificar`)    ⚠ datos personales, fuera de Git
 ```
 
 ## Órdenes
@@ -132,7 +133,6 @@ scripts/taskai pdf       tareas/<id> [--usuario U] [--forzar] # informes/pdf con
 | 2 | Evaluación individual (skills `corregir-tarea` y `revisar-correccion`), evaluaciones JSON | **Implementada** |
 | 3 | Lotes (`taskai lote`, skill `corregir-lote`), notas y CSV (`taskai calificar`) | **Implementada** |
 | 3 | Informes Markdown (`taskai informes`) y PDF con Typst (`taskai pdf`) | **Implementada** |
-| 3 | Documentación final y prueba con entregas reales | En curso (`docs/plan_fase3.md`, pasos 7–8) |
 | 4 | Generación de tareas nuevas | Pendiente de diseño detallado |
 
 Las skills de fases no implementadas lo indican: no improvises su funcionalidad.

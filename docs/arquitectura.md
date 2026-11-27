@@ -59,8 +59,13 @@ Observaciones relevantes para el diseño:
               │ │ tarea.py      tarea.yaml                                    │
               │ │ senales.py    señales de análisis estático (fase 2)         │
               │ │ evaluacion.py contexto, borrador, validación, revisiones    │
+              │ │ lote.py       clasificación de entregas (fase 3)            │
+              │ │ calificacion.py notas, calificaciones.csv/.json (fase 3)    │
+              │ │ informe.py    informes Markdown, protección de ediciones    │
+              │ │ typst.py      Markdown → Typst seguro, compilación a PDF    │
               │ │ cli.py        preparar|extraer|validar|confirmar|localizar  │
               │ │               contexto|registrar|revisar|estado             │
+              │ │               lote|calificar|informes|pdf                   │
               │ └──────────────────────────────────────────────────────────────┘
               │
  entrega.ipynb┴─▶ contexto (Python) ─▶ .trabajo/<u>/contexto.json + borrador.json
@@ -232,7 +237,7 @@ iguales a las vigentes al registrar.
 
 Ejemplos reales (sobre entregas sintéticas): `tests/datos/evaluaciones/`.
 
-### 3.8 Cálculo de la nota (fase siguiente; fórmula fijada)
+### 3.8 Cálculo de la nota (`calificacion.py`)
 
 ```
 valor del criterio c:   v_c = 1 si cumplido; grado (o 0.5) si parcialmente_cumplido; 0 si no_cumplido
@@ -245,9 +250,22 @@ nota final:             N = min + (max − min) · Σ_q P_q · s_q / Σ_q P_q,  
 
 `P_q` es el `peso` de la cuestión (por defecto 1); al dividir por `Σ P_q`
 la escala es 0–10 sea cual sea el número de cuestiones. Se calcula sobre la
-evaluación **efectiva**. Las incidencias `error_heredado` nunca penalizan.
+evaluación **efectiva** y con la rúbrica **vigente**. Las incidencias
+`error_heredado` nunca penalizan. Detalles fijados en la fase 3:
 
-### 3.9 Lotes y recálculo (fase siguiente; diseño)
+- `parcialmente_cumplido` sin `grado` vale `niveles.parcialmente_correcta`.
+- Cada ajuste se aplica una vez por **código distinto** y cuestión; las
+  `incidencias_generales` no ajustan la nota.
+- Una cuestión sin criterios calificables (todos `no_aplicable`) sale de `Σ P_q`, con aviso.
+- Redondeo `ROUND_HALF_UP` con `Decimal` (7,125 → 7,13), solo en la nota final.
+- El **nivel** que se muestra en los informes es el de mayor valor ≤ `s_q`
+  (`sin_responder` solo si el estado es `sin_respuesta`).
+- **Situación**: `pendiente` (sin nota) si hay algo `no_verificable` o una
+  revisión manual abierta; `provisional` si la evaluación no es válida, la
+  rúbrica tiene criterios o cuestiones nuevos o la entrega cambió;
+  `definitiva` en otro caso. Un cambio solo de pesos o valores no hace provisional.
+
+### 3.9 Lotes y recálculo (`lote.py`, `taskai lote` y `calificar`)
 
 - **Nueva/modificada** (`comprobar_entrega`, ya usada por `taskai estado`), en
   dos pasos: (1) SHA-256 del archivo frente a `entrega.sha256`; si coincide,
@@ -260,7 +278,16 @@ evaluación **efectiva**. Las incidencias `error_heredado` nunca penalizan.
   basta para una rúbrica dada. Cambios de pesos de cuestiones o criterios,
   valores de ajustes o de niveles ⇒ basta. Criterios o cuestiones nuevos, o
   criterios `no_verificable` pendientes ⇒ reevaluar o revisar solo lo indicado.
-- `calificaciones.csv`: usuario, nombre, una columna por cuestión, ajustes y nota.
+- `taskai lote` clasifica cada usuario: `nueva`, `modificada`, `reevaluar`,
+  `revision_pendiente`/`no_verificable`, `recalculable`, `al_dia`/`reescrita`,
+  `huerfana` (evaluación sin entrega) y `colision` (dos archivos ⇒ mismo
+  usuario; no se corrige ninguno). La skill `corregir-lote` usa su `--json`.
+- `calificaciones.csv` (para hoja de cálculo en español: `;`, coma decimal,
+  UTF-8 con BOM, textos que empiezan por `=+-@` neutralizados):
+  `usuario;nombre;Q01;…;Qnn;nota;situacion;motivos`, donde `Qnn` son los
+  puntos que aporta la cuestión ya ajustada. `calificaciones.json`
+  (esquema `calificaciones.schema.json`) guarda el detalle y las huellas de la
+  rúbrica usada.
 
 ### 3.10 Informes Markdown (`informes/markdown/`)
 
@@ -399,6 +426,27 @@ omitido, se avisa para que no se entregue.
     - la comparación numérica contaba números de las cabeceras (el «100» de
       «L/100 km»): se ignoran los números que aparecen en el título o el enunciado.
 
+### Fase 3
+
+25. **Notas fuera de las evaluaciones**: se calculan siempre al vuelo con la
+    rúbrica vigente; `calificaciones.*` e informes son derivados regenerables.
+26. **Lo no verificado no se puntúa** (decisión del profesor): mejor una nota
+    pendiente que una nota calculada sobre un criterio sin comprobar.
+27. **Informes deterministas**: Python compone los textos ya registrados; el
+    LLM no interviene al generar informes, así que regenerarlos es gratuito y
+    reproducible. Los textos que lee el alumno se redactan en segunda persona
+    al evaluar (skills `corregir-tarea` y `revisar-correccion`).
+28. **Qué ve el alumno** (P7): lo que cambia su nota; lo interno va al
+    resumen del profesor. Las cuestiones sin nada que añadir a la tabla no
+    tienen apartado; la calidad solo se menciona si es mejorable o deficiente.
+29. **Ediciones del profesor sobre los informes** protegidas por la huella del
+    cuerpo generado, en lugar de una capa de datos aparte: el profesor edita
+    Markdown normal.
+30. **Typst sin Markdown externo**: conversor propio y todo texto como cadena
+    literal, en lugar de escapar caracteres (más difícil de equivocar).
+31. **Corrección en lote con un subagente por entrega** (máximo 3 en
+    paralelo): contexto limpio por alumno y coste visible antes de empezar.
+
 ## 5. Limitaciones detectadas
 
 - **Encabezados**: solo se reconocen cuestiones con número explícito. Un
@@ -459,6 +507,21 @@ omitido, se avisa para que no se entregue.
   que una orden de shell arbitraria (p. ej. `cat`) lea una entrega si el
   profesor la aprueba. Las reglas de `CLAUDE.md` y de las skills siguen
   siendo la protección principal.
+
+### Fase 3
+
+- Los informes copian los textos del evaluador: su calidad (persona
+  gramatical, redundancias, menciones internas) depende de que la skill se
+  siga. Las evaluaciones anteriores a la regla de la segunda persona quedan
+  en tercera persona; sus informes se reescribieron a mano (ediciones del profesor).
+- Una revisión del profesor tiene un único motivo para toda la cuestión: en
+  el informe sustituye a las justificaciones de los criterios que cambia.
+- El conversor Markdown → Typst cubre un subconjunto: imágenes, enlaces y
+  HTML salen como texto literal (con aviso).
+- Un informe o PDF que deja de corresponder (la nota ya no es definitiva) no se
+  borra; se avisa y hay que retirarlo a mano.
+- La edición de un informe se detecta por su cuerpo completo: cualquier cambio,
+  incluso de espacios, cuenta como edición.
 
 ## 6. Próximos pasos
 

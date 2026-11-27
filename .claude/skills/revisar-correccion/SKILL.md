@@ -96,7 +96,14 @@ cambiada, error del evaluador, nueva información):
    profesor sobre esa cuestión, se siguen aplicando: avisa al profesor para
    que decida si mantenerlas.
 
-## 5. Identificar evaluaciones con baja confianza
+## 5. Después de revisar
+
+Una revisión o reevaluación cambia la nota y el informe: sugiere al profesor
+`scripts/taskai calificar tareas/<id>` y `scripts/taskai informes tareas/<id>`
+(respeta los informes que haya editado: la versión nueva queda en
+`<usuario>.nuevo.md` para que la compare) y, después, `scripts/taskai pdf tareas/<id>`.
+
+## 6. Identificar evaluaciones con baja confianza
 
 `taskai estado tareas/<id> --estricto` termina con código 1 si alguna
 evaluación requiere atención. Prioriza: no válidas → entrega modificada →

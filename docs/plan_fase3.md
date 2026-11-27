@@ -1,7 +1,10 @@
 # Plan de la fase 3: lotes, calificación e informes
 
-Estado: **en curso** — hechos los pasos 1–6 (calificación, CSV, lote, skill `corregir-lote`,
-informes Markdown y PDF con Typst). P7 confirmada por el profesor.
+Estado: **implementada** (pasos 1–8). P1–P7 aplicadas (P7 confirmada por el
+profesor). Probada con las entregas reales de las dos tareas: 26 informes
+generados; los textos de las evaluaciones previas se pasaron a segunda
+persona editando los informes. El documento de referencia es ahora
+`docs/arquitectura.md` (§3.8–3.11, decisiones 25–31).
 Parte del diseño ya fijado en `docs/arquitectura.md` (§3.8 fórmula, §3.9 lotes).
 
 ## 1. Alcance

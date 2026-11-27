@@ -127,9 +127,35 @@ def test_revision_del_profesor_sin_marcas_internas(ventas):
     infm.generar_informes(ventas)
     texto = _leer(ventas, "S07Cascada.md")
     assert "## Nota final: 9,50 / 10,00" in texto
-    assert "(cumplido en parte): El planteamiento es correcto salvo el orden de la resta." in texto
+    assert "(cumplido en parte)\n\nEl planteamiento es correcto salvo el orden de la resta.\n" in texto
     assert "profesor]" not in texto and "(antes:" not in texto
     assert "Revisión R1" in _leer(ventas, infm.ARCHIVO_RESUMEN)
+
+
+def test_motivo_de_revision_una_sola_vez_y_sin_etiqueta(ventas):
+    """Una revisión que cambia varios criterios: su motivo es de la cuestión, no de cada criterio."""
+    _modificar_ev(ventas, "S04Parcial", lambda ev: evm.anadir_revision(
+        ev, "Q07", {"criterios": {"analiza_evolucion_mensual_ventas": {"estado": "no_cumplido"},
+                                  "muestra_grafico_evolucion": {"estado": "parcialmente_cumplido", "grado": 0.5}}},
+        "Criterio del profesor: si no se ordena por mes, el resultado es incorrecto"))
+    infm.generar_informes(ventas)
+    q07 = _leer(ventas, "S04Parcial.md").split("### Q07")[1].split("###")[0]
+    assert q07.lower().count("si no se ordena por mes") == 1
+    assert "Criterio del profesor" not in q07
+    assert "\nSi no se ordena por mes, el resultado es incorrecto.\n" in q07
+    assert "- *" in q07 and "*:" not in q07.split("**Criterios no alcanzados**")[1].split("\n\n\n")[0]
+    # el resumen del profesor conserva el motivo completo
+    assert "Criterio del profesor: si no se ordena por mes" in _leer(ventas, infm.ARCHIVO_RESUMEN)
+
+
+@pytest.mark.parametrize("motivo, esperado", [
+    ("Criterio del profesor: si no se ordena, es incorrecto", "Si no se ordena, es incorrecto."),
+    ("criterio del profesor - vale", "Vale."),
+    ("Correcto por otra vía.", "Correcto por otra vía."),
+    ("Criterio del profesor:", ""),
+])
+def test_motivo_para_alumno(motivo, esperado):
+    assert infm.motivo_para_alumno(motivo) == esperado
 
 
 def test_otra_tarea(tarea_preparada):

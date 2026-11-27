@@ -274,7 +274,9 @@ evaluación efectiva y de la nota calculada con la rúbrica vigente:
   propuesta, aspectos mejorables y destacables y calidad (solo si es
   `mejorable` o `deficiente`); al final, las observaciones generales. Las
   cuestiones sin nada que añadir a la tabla no tienen apartado. De las
-  revisiones del profesor solo se muestra el motivo. Los textos fijos van en
+  revisiones del profesor solo se muestra el motivo, una vez por cuestión bajo
+  la lista de criterios (los criterios revisados van sin justificación propia)
+  y sin la etiqueta «Criterio del profesor:». Los textos fijos van en
   segunda persona; los del evaluador también (lo exige la skill `corregir-tarea`).
 - `resumen_profesor.md` (interno): tabla de todos los alumnos con nota,
   situación, estado del informe y motivos; informes no generados; por alumno,

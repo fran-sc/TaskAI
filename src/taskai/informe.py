@@ -39,7 +39,9 @@ from .tarea import Tarea
 
 ARCHIVO_RESUMEN = "resumen_profesor.md"
 _RE_CABECERA = re.compile(r"^<!-- taskai: huella_generada=(?P<huella>[0-9a-f]{64})(?:, generado=(?P<fecha>[^ ]*))? -->$")
-_RE_JUSTIF_PROFESOR = re.compile(r"^\[R\d+ profesor\] (?P<motivo>.*?)(?: \(antes: [a-z_]+\))?$", re.S)
+_RE_JUSTIF_PROFESOR = re.compile(r"^\[(?P<rev>R\d+) profesor\] (?P<motivo>.*?)(?: \(antes: [a-z_]+\))?$", re.S)
+# Etiqueta que el profesor antepone a veces a su motivo; al alumno no le aporta nada.
+_RE_ETIQUETA_MOTIVO = re.compile(r"^\s*criterio del profesor\s*[:.\-–—]\s*", re.I)
 
 ETIQUETAS_NIVEL = {
     "correcta": "Correcta",
@@ -133,10 +135,22 @@ def _info_catalogo(codigo: str) -> dict:
     return evm.catalogo()["incidencias"].get(codigo, {})
 
 
-def _justificacion(texto: str) -> str:
-    """Las revisiones del profesor guardan ``[Rn profesor] motivo (antes: estado)``: al alumno, solo el motivo."""
-    m = _RE_JUSTIF_PROFESOR.match(texto or "")
-    return m["motivo"] if m else (texto or "")
+def _revision_de(justificacion: str) -> tuple[str, str] | None:
+    """``(Rn, motivo)`` si la justificación procede de una revisión del profesor.
+
+    ``evaluacion_efectiva`` la guarda como ``[Rn profesor] motivo (antes: estado)``.
+    """
+    m = _RE_JUSTIF_PROFESOR.match(justificacion or "")
+    return (m["rev"], m["motivo"]) if m else None
+
+
+def motivo_para_alumno(motivo: str) -> str:
+    """Motivo de una revisión tal como lo lee el alumno: sin «Criterio del profesor:», con mayúscula y punto."""
+    texto = _RE_ETIQUETA_MOTIVO.sub("", _parrafo(motivo)).strip()
+    if not texto:
+        return ""
+    texto = texto[:1].upper() + texto[1:]
+    return texto if texto[-1] in ".!?…" else texto + "."
 
 
 def _seccion_cuestion(q: dict | None, c: dict, q_rub: dict, dec: int) -> list[str]:
@@ -157,14 +171,23 @@ def _seccion_cuestion(q: dict | None, c: dict, q_rub: dict, dec: int) -> list[st
 
     criterios_rub = rub.normalizar_criterios(q_rub.get("criterios"))
     no_superados = []
+    motivos_profesor: list[str] = []  # un motivo de revisión vale para toda la cuestión: se muestra una vez
     for nombre, v in q["criterios"].items():
         if v["estado"] not in evm.ESTADOS_NO_SUPERADO:
             continue
         desc = (criterios_rub.get(nombre) or {}).get("descripcion") or humanizar(nombre)
         parcial = " (cumplido en parte)" if v["estado"] == "parcialmente_cumplido" else ""
-        no_superados.append(_item(f"*{_parrafo(desc)}*{parcial}: {_justificacion(v['justificacion'])}"))
+        revision = _revision_de(v["justificacion"])
+        if revision:
+            motivo = motivo_para_alumno(revision[1])
+            if motivo and motivo not in motivos_profesor:
+                motivos_profesor.append(motivo)
+            no_superados.append(_item(f"*{_parrafo(desc)}*{parcial}"))
+        else:
+            no_superados.append(_item(f"*{_parrafo(desc)}*{parcial}: {v['justificacion']}"))
     if no_superados and q["estado"] != "sin_respuesta":
         contenido += ["**Criterios no alcanzados**", "", *no_superados, ""]
+        contenido += [m for motivo in motivos_profesor for m in (motivo, "")]
 
     errores = [i for i in q["incidencias"]
                if _info_catalogo(i["codigo"]).get("tipo") == "negativa"

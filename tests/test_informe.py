@@ -269,3 +269,67 @@ def test_cli_informes(ventas, capsys):
     assert "informe: desactualizado" in linea
 
     assert main(["informes", str(ventas.directorio), "--usuario", "NoExiste"]) == 2
+
+
+# ---------------------------------------------------------------------------
+# Paquete para Moodle
+# ---------------------------------------------------------------------------
+
+def _con_pdfs_falsos(tarea, ids):
+    """Informes Markdown + PDF de mentira (no hace falta Typst) y nombres de entrega de Moodle."""
+    for usuario, ident in ids.items():
+        nombre = (f"Alumna Ficticia {usuario}_{ident}_assignsubmission_file_Ventas_Tiendas_{usuario}.ipynb"
+                  if ident else f"Ventas_Tiendas_{usuario}.ipynb")
+        _modificar_ev(tarea, usuario, lambda ev, n=nombre: ev["entrega"].update(archivo=n))
+    infm.generar_informes(tarea)
+    infm.dir_pdf(tarea).mkdir(parents=True, exist_ok=True)
+    for md in infm.dir_markdown(tarea).glob("*.md"):
+        (infm.dir_pdf(tarea) / f"{md.stem}.pdf").write_bytes(b"%PDF-1.4 " + md.stem.encode())
+
+
+def test_empaquetar_moodle(ventas):
+    import zipfile
+
+    _con_pdfs_falsos(ventas, {"S04Parcial": "900001", "S06Mejorable": "900002",
+                              "S07Cascada": None, "S08Manipulacion": "900004"})
+    r = infm.empaquetar_moodle(ventas)
+    assert [i["usuario"] for i in r["incluidos"]] == ["S04Parcial", "S06Mejorable"]
+    omitidos = {o["usuario"]: o["motivo"] for o in r["omitidos"]}
+    assert "id de Moodle" in omitidos["S07Cascada"]
+    assert "no es definitiva" in omitidos["S08Manipulacion"]
+    with zipfile.ZipFile(r["ruta"]) as z:
+        nombres = z.namelist()
+        assert z.read(nombres[0]) == b"%PDF-1.4 S04Parcial"
+    assert nombres == [f"Alumna Ficticia S04Parcial_900001_assignsubmission_file_Informe_{ventas.id}_S04Parcial.pdf",
+                       f"Alumna Ficticia S06Mejorable_900002_assignsubmission_file_Informe_{ventas.id}_S06Mejorable.pdf"]
+    assert not any("resumen" in n for n in nombres)
+    # el formato que analiza Moodle: nombre_id_assignsubmission_file_archivo
+    assert [n.split("_", 4)[1:4] for n in nombres] == [["900001", "assignsubmission", "file"],
+                                                       ["900002", "assignsubmission", "file"]]
+
+
+def test_moodle_omite_pdf_viejo_desactualizado_e_ids_repetidos(ventas):
+    import os
+
+    _con_pdfs_falsos(ventas, {"S04Parcial": "900001", "S06Mejorable": "900001", "S07Cascada": "900003"})
+    md = infm.dir_markdown(ventas) / "S07Cascada.md"
+    os.utime(infm.dir_pdf(ventas) / "S07Cascada.pdf", (md.stat().st_mtime - 60,) * 2)
+    r = infm.empaquetar_moodle(ventas)
+    assert r["incluidos"] == [] and r["ruta"] is None
+    omitidos = {o["usuario"]: o["motivo"] for o in r["omitidos"]}
+    assert "repetido" in omitidos["S04Parcial"] and "repetido" in omitidos["S06Mejorable"]
+    assert "anterior al Markdown" in omitidos["S07Cascada"]
+
+    _modificar_ev(ventas, "S04Parcial", _obs("Otra."))
+    omitidos = {o["usuario"]: o["motivo"] for o in infm.empaquetar_moodle(ventas)["omitidos"]}
+    assert "desactualizado" in omitidos["S04Parcial"]
+
+
+def test_cli_moodle(ventas, capsys, tmp_path):
+    _con_pdfs_falsos(ventas, {"S04Parcial": "900001", "S06Mejorable": None})
+    capsys.readouterr()
+    destino = tmp_path / "paquete.zip"
+    assert main(["moodle", str(ventas.directorio), "--salida", str(destino)]) == 0
+    salida = capsys.readouterr().out
+    assert destino.exists() and "1 informes en" in salida and "S06Mejorable" in salida and "OMITIDO" in salida
+    assert main(["moodle", str(ventas.directorio), "--salida", str(destino), "--estricto"]) == 1

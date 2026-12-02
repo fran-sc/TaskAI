@@ -35,7 +35,7 @@ datos/                  datos que usa el cuaderno (p. ej. CSV)
 entregas/               cuadernos del alumnado        ⚠ datos personales, fuera de Git
 evaluaciones/           <usuario>.json por alumno ⚠ datos personales, fuera de Git
   .trabajo/<usuario>/   contexto.json, borrador.json, imagenes/, anteriores/
-informes/markdown|pdf   informes individuales + resumen_profesor  ⚠ datos personales, fuera de Git
+informes/markdown|pdf   informes individuales + resumen_profesor; moodle_<id>.zip  ⚠ datos personales, fuera de Git
 calificaciones.csv|json notas (GENERADO por `taskai calificar`)    ⚠ datos personales, fuera de Git
 ```
 
@@ -62,6 +62,7 @@ scripts/taskai lote      tareas/<id> [--json] [--estricto]    # qué corregir, r
 scripts/taskai calificar tareas/<id> [--json] [--estricto]    # notas → calificaciones.csv/.json (sin LLM)
 scripts/taskai informes  tareas/<id> [--usuario U] [--forzar] # informes/markdown: alumnos con nota definitiva + resumen_profesor.md
 scripts/taskai pdf       tareas/<id> [--usuario U] [--forzar] # informes/pdf con Typst, a partir del Markdown actual (con tus ediciones)
+scripts/taskai moodle    tareas/<id> [--salida Z] [--estricto] # informes/moodle_<id>.zip: PDF con el id de Moodle para subirlos en bloque
 ```
 
 ## Reglas de seguridad (obligatorias)

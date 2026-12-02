@@ -342,6 +342,24 @@ desactualizado (hay que ejecutar antes `taskai informes`); uno editado y
 desactualizado, solo con `--forzar`. Si queda un PDF anterior de un informe
 omitido, se avisa para que no se entregue.
 
+### 3.12 Paquete para Moodle (`informes/moodle_<id>.zip`)
+
+`taskai moodle` reúne los PDF de los alumnos en un zip para la acción de Moodle
+«Subir múltiples archivos de retroalimentación en un ZIP» (la tarea debe tener
+activados los «Archivos de retroalimentación»). Moodle no asigna los archivos
+por el nombre del alumno sino por el **id de participante** del nombre del
+archivo, con el mismo formato que la descarga masiva de entregas:
+`Nombre Apellidos_<id>_assignsubmission_file_<archivo>`. Por eso cada PDF se
+llama `<prefijo de su entrega>Informe_<tarea>_<usuario>.pdf`, tomando el prefijo
+del nombre del archivo evaluado o, si no lo tiene, del archivo actual del
+alumno en `entregas/`.
+
+Se omite (con el motivo) a un alumno sin informe definitivo, con el Markdown
+desactualizado, sin PDF o con un PDF anterior a su Markdown, sin id de Moodle
+en el nombre de la entrega o con un id repetido. El resumen del profesor nunca
+se incluye. El zip contiene datos personales: lo ignoran `.gitignore` (`*.zip`
+e `informes/`).
+
 ## 4. Decisiones adoptadas
 
 1. **Emparejamiento por número de cuestión**, no por id de celda (ids

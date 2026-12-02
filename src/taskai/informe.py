@@ -561,3 +561,89 @@ def generar_pdfs(tarea: Tarea, *, usuario: str | None = None, forzar: bool = Fal
         avisos_conv = ty.compilar(ruta.read_text(encoding="utf-8"), pdf)
         documentos.append({"nombre": nombre, "resultado": "generado", "motivo": None, "avisos": avisos_conv})
     return {"documentos": documentos, "avisos": avisos}
+
+
+# ---------------------------------------------------------------------------
+# Paquete para Moodle
+# ---------------------------------------------------------------------------
+
+# Prefijo de la descarga masiva de Moodle: «Nombre Apellidos_<id>_assignsubmission_file_».
+# Moodle asigna cada archivo del zip de retroalimentación por ese <id> de participante
+# (no por el nombre) y separa los campos por «_», así que el nombre no puede contenerlo.
+_RE_ID_MOODLE = re.compile(r"^(?P<prefijo>[^_/]+_(?P<id>\d+)_assignsubmission_file_)")
+
+
+def ruta_paquete_moodle(tarea: Tarea) -> Path:
+    return tarea.directorio / "informes" / f"moodle_{tarea.id}.zip"
+
+
+def prefijo_moodle(tarea: Tarea, ev: dict) -> tuple[str, str] | None:
+    """``(prefijo, id)`` de Moodle sacados del nombre de la entrega (el evaluado o el actual)."""
+    nombres = [ev["entrega"]["archivo"],
+               evm.ruta_entrega(tarea, ev["entrega"]["archivo"], ev["alumno"]["usuario"]).name]
+    for nombre in nombres:
+        m = _RE_ID_MOODLE.match(Path(nombre).name)
+        if m:
+            return m["prefijo"], m["id"]
+    return None
+
+
+def empaquetar_moodle(tarea: Tarea, destino: Path | None = None) -> dict:
+    """Zip con los PDF de los alumnos para «Subir múltiples archivos de retroalimentación en un ZIP».
+
+    Cada PDF se llama ``<prefijo de su entrega>Informe_<tarea>_<usuario>.pdf``. Se omite un
+    alumno si su informe no está listo para entregar (nota no definitiva, Markdown
+    desactualizado, PDF inexistente o anterior al Markdown) o si no se conoce su id de
+    Moodle (o lo comparte con otro). El resumen del profesor nunca se incluye.
+    Devuelve ``{"ruta", "incluidos": [{usuario, id, archivo}], "omitidos": [{usuario, motivo}]}``.
+    """
+    import zipfile
+
+    destino = Path(destino) if destino else ruta_paquete_moodle(tarea)
+    base_md, base_pdf = dir_markdown(tarea), dir_pdf(tarea)
+    candidatos, omitidos = [], []
+    for ev in sorted(calm.cargar_evaluaciones(tarea), key=lambda e: e["alumno"]["usuario"]):
+        u = ev["alumno"]["usuario"]
+        md, pdf = base_md / f"{u}.md", base_pdf / f"{u}.pdf"
+        estado = estado_informe(tarea, ev)
+        motivo = None
+        if estado in ("no_existe", "no_corresponde"):
+            motivo = "sin informe: la nota no es definitiva o falta `taskai informes`"
+        elif estado in ("desactualizado", "editado_desactualizado"):
+            motivo = "informe desactualizado: ejecuta `taskai informes` y `taskai pdf`"
+        elif not pdf.exists():
+            motivo = "falta el PDF: ejecuta `taskai pdf`"
+        elif pdf.stat().st_mtime < md.stat().st_mtime:
+            motivo = "el PDF es anterior al Markdown (¿lo editaste después?): ejecuta `taskai pdf`"
+        moodle = prefijo_moodle(tarea, ev)
+        if motivo is None and moodle is None:
+            motivo = ("el nombre de su entrega no trae el id de Moodle "
+                      "(«Nombre_<id>_assignsubmission_file_...»)")
+        if motivo:
+            omitidos.append({"usuario": u, "motivo": motivo})
+            continue
+        candidatos.append({"usuario": u, "id": moodle[1],
+                           "archivo": f"{moodle[0]}Informe_{tarea.id}_{u}.pdf", "pdf": pdf})
+
+    por_id: dict[str, list[str]] = {}
+    for c in candidatos:
+        por_id.setdefault(c["id"], []).append(c["usuario"])
+    incluidos = []
+    for c in candidatos:
+        otros = [o for o in por_id[c["id"]] if o != c["usuario"]]
+        if otros:
+            omitidos.append({"usuario": c["usuario"],
+                             "motivo": f"id de Moodle {c['id']} repetido (también {', '.join(otros)})"})
+        else:
+            incluidos.append(c)
+
+    if incluidos:
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        temporal = destino.with_name(destino.name + ".tmp")
+        with zipfile.ZipFile(temporal, "w", zipfile.ZIP_DEFLATED) as z:
+            for c in incluidos:
+                z.write(c["pdf"], c["archivo"])
+        temporal.replace(destino)
+    return {"ruta": str(destino) if incluidos else None,
+            "incluidos": [{k: c[k] for k in ("usuario", "id", "archivo")} for c in incluidos],
+            "omitidos": sorted(omitidos, key=lambda o: o["usuario"])}

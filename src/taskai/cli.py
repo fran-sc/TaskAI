@@ -572,6 +572,24 @@ def orden_pdf(args) -> int:
     return 0
 
 
+def orden_moodle(args) -> int:
+    tarea, _ = cargar_tarea(args.tarea)
+    r = infm.empaquetar_moodle(tarea, Path(args.salida) if args.salida else None)
+    for i in r["incluidos"]:
+        print(f"{i['usuario']:<24} {i['id']:>10}  {i['archivo']}")
+    for o in r["omitidos"]:
+        print(f"{o['usuario']:<24} OMITIDO: {o['motivo']}")
+    if r["ruta"]:
+        print(f"{len(r['incluidos'])} informes en {r['ruta']}"
+              + (f"; {len(r['omitidos'])} omitidos" if r["omitidos"] else ""))
+        print("súbelo en Moodle: tarea → Ver todos los envíos → Acción sobre las calificaciones → "
+              "«Subir múltiples archivos de retroalimentación en un ZIP» "
+              "(requiere «Archivos de retroalimentación» activado en la tarea)")
+    else:
+        print("no hay ningún informe listo para empaquetar")
+    return 1 if args.estricto and r["omitidos"] else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="taskai", description="Corrección asistida de tareas en Jupyter")
     sub = p.add_subparsers(dest="orden", required=True)
@@ -664,6 +682,12 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--forzar", action="store_true",
                    help="compilar también informes editados aunque haya una versión nueva sin revisar")
     s.set_defaults(func=orden_pdf)
+
+    s = sub.add_parser("moodle", help="empaqueta los PDF de los alumnos en un zip para subirlo a Moodle")
+    s.add_argument("tarea")
+    s.add_argument("--salida", help="ruta del zip (por defecto informes/moodle_<id>.zip)")
+    s.add_argument("--estricto", action="store_true", help="código de salida 1 si se omite algún alumno")
+    s.set_defaults(func=orden_moodle)
 
     args = p.parse_args(argv)
     try:

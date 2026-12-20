@@ -5,6 +5,7 @@ import pytest
 from conftest import VEHICULOS, VENTAS, bytes_de, code, cuaderno, md
 from taskai.cuaderno import cargar_cuaderno, leer_cuaderno
 from taskai.cuestiones import (
+    PATRON_PARTE_PUNTO,
     detectar_encabezado,
     extraer_apartados,
     extraer_cuestiones,
@@ -180,3 +181,58 @@ def test_segmentar_preambulo_y_secciones():
     pre, secs = segmentar(nb)
     assert [c.indice for c in pre] == [0]
     assert [(s.numero, [c.indice for c in s.celdas]) for s in secs] == [(1, [2, 3]), (2, [])]
+
+
+# --- Numeración por partes («### E1.7») y cierre por encabezados sin número ---
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("### E1.1\n---\n- Carga", (101, "E1.1")),
+    ("### E2.6 Frontera", (206, "Frontera")),
+    ("## E1.12: Doce", (112, "Doce")),
+])
+def test_patron_encabezado_por_partes(texto, esperado):
+    assert detectar_encabezado(texto, patron=PATRON_PARTE_PUNTO) == esperado
+
+
+@pytest.mark.parametrize("texto", ["### Perceptrón", "## PARTE 2 - CLASIFICADOR", "### 3. Tercera"])
+def test_patron_encabezado_por_partes_no_detecta(texto):
+    assert detectar_encabezado(texto, patron=PATRON_PARTE_PUNTO) is None
+
+
+def test_patron_encabezado_respeta_niveles():
+    assert detectar_encabezado("# E1.1", niveles=[3], patron=PATRON_PARTE_PUNTO) is None
+
+
+CFG_PARTES = {"patron_encabezado": PATRON_PARTE_PUNTO, "cerrar_con_encabezado": True}
+
+
+def test_segmentar_cierra_con_encabezado_sin_numero():
+    nb = leer_cuaderno(bytes_de(cuaderno([
+        md("### E1.1"), code("a"),                  # 0, 1
+        md("## PARTE 2"), md("### Perceptrón"),     # 2, 3: cierran E1.1
+        code("class P: pass"),                      # 4: fuera de toda cuestión
+        md("### E2.1\n---\n- B"), md("#### Nota"),  # 5, 6: nivel inferior, no cierra
+        code("b"),                                  # 7
+    ])))
+    pre, secs = segmentar(nb, CFG_PARTES)
+    assert [c.indice for c in pre] == [2, 3, 4]
+    assert [(s.numero, [c.indice for c in s.celdas]) for s in secs] == [(101, [1]), (201, [6, 7])]
+
+
+def test_segmentar_sin_cierre_por_defecto():
+    nb = leer_cuaderno(bytes_de(cuaderno([md("## 1. A"), md("## Otra sección"), code("x")])))
+    _, secs = segmentar(nb)
+    assert [c.indice for c in secs[0].celdas] == [1, 2]
+
+
+def test_extraer_por_partes_apartados_en_celda_siguiente_y_avisos():
+    nb = leer_cuaderno(bytes_de(cuaderno([
+        md("### E1.1\n---\n- Uno"), code("# SOLUCIÓN"),
+        md("### E1.2\n---"), md("- Dos\n- Tres"), code("# SOLUCIÓN"),
+        md("### E2.2\n---\n- Cuatro"), code("# SOLUCIÓN"),
+    ])))
+    datos = extraer_cuestiones(nb, config=CFG_PARTES)
+    assert [q["id"] for q in datos["cuestiones"]] == ["Q101", "Q102", "Q202"]
+    assert datos["cuestiones"][1]["apartados"] == ["Dos", "Tres"]
+    assert any("parte 2 no es consecutiva" in a for a in datos["avisos"])
+    assert not any("parte 1" in a for a in datos["avisos"])

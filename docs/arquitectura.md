@@ -112,6 +112,20 @@ datos: [ventas_tiendas.csv]                             # deducido del código d
 deteccion: {}    # sobrescribe CONFIG_DETECCION (niveles de encabezado, patrones…)
 ```
 
+Opciones de `deteccion` para cuadernos con otra numeración (ejemplo en
+`tareas/perceptron_penguins/tarea.yaml`):
+
+- `patron_encabezado`: expresión regular para la primera línea del encabezado
+  de cuestión, con grupos `num` (obligatorio), `parte` y `titulo`
+  (opcionales). Con `parte`, el número es `parte*100 + num`: `### E1.7` → Q107,
+  `### E2.3` → Q203; la numeración consecutiva se comprueba dentro de cada
+  parte. Sin título, la etiqueta (`E1.7`) hace de título.
+  `taskai.cuestiones.PATRON_PARTE_PUNTO` es un patrón de este tipo.
+- `cerrar_con_encabezado: true`: un encabezado Markdown sin número de nivel
+  igual o superior al de la cuestión en curso (`## PARTE 2`, `### Perceptrón`)
+  la cierra; las celdas siguientes, hasta la próxima cuestión, no pertenecen a
+  ninguna (no se evalúan).
+
 ### 3.2 `cuestiones.json` (generado, no editar)
 
 Por cuestión: `id` (`Q01`…), `numero`, `titulo`, `enunciado` (Markdown sin
@@ -470,7 +484,8 @@ e `informes/`).
 - **Encabezados**: solo se reconocen cuestiones con número explícito. Un
   encabezado como `## 2024 en cifras` se tomaría por la cuestión 2024
   (restringible con `deteccion.niveles_encabezado`); subapartados `3a`, `3.1`
-  no se distinguen como cuestiones propias.
+  no se distinguen como cuestiones propias (salvo con
+  `deteccion.patron_encabezado`, que admite numeración por partes `E1.7`).
 - **Dependencias** deducidas de la solución de referencia: si el alumno usa
   otros nombres, el LLM debe razonar la dependencia. No se detectan
   dependencias por efectos laterales no visibles (`inplace=True` sobre una

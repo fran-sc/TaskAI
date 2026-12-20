@@ -40,7 +40,20 @@ CONFIG_DETECCION = {
     "patron_version": r"\[\s*ver(?:si[oó]n)?\s*:\s*([^\]\s]+)\s*\]",
     "marcador_solucion": "# SOLUCIÓN",
     "librerias": ["NumPy", "Pandas", "Matplotlib", "Seaborn", "SciPy", "scikit-learn", "Plotly"],
+    # Patrón alternativo de encabezado de cuestión (opcional). Se aplica a la
+    # primera línea no vacía de la celda; grupos con nombre: ``num``
+    # (obligatorio), ``parte`` y ``titulo`` (opcionales). Con ``parte`` el
+    # número es parte*100 + num: «### E1.7» → 107 → Q107.
+    "patron_encabezado": None,
+    # Si es verdadero, un encabezado Markdown no numerado de nivel igual o
+    # superior al de la cuestión en curso (p. ej. «## PARTE 2») la cierra; las
+    # celdas siguientes, hasta la próxima cuestión, no pertenecen a ninguna.
+    "cerrar_con_encabezado": False,
 }
+
+# Encabezado propuesto para numeración «E<parte>.<n>»: ``patron_encabezado``
+# en tarea.yaml puede copiarlo.
+PATRON_PARTE_PUNTO = r"^\s*#{1,6}\s*[A-Za-z]{0,3}\s*(?P<parte>\d+)\.(?P<num>\d+)\b[\s.:)\-–—]*(?P<titulo>.*)$"
 
 _KEYCAP = "(?:[0-9]️?⃣)+"
 _RE_ENCABEZADO = re.compile(
@@ -59,9 +72,27 @@ _RE_SEPARADOR = re.compile(r"^\s*(?:-{3,}|\*{3,}|_{3,})\s*$")
 _RE_BLOQUE_CODIGO = re.compile(r"```[^\n]*\n(.*?)```", re.S)
 
 
-def detectar_encabezado(texto: str, niveles: list[int] | None = None) -> tuple[int, str] | None:
-    """Devuelve ``(numero, titulo)`` si la primera línea no vacía es un encabezado numerado."""
+_RE_TITULO_MD = re.compile(r"^\s*(?P<almohadillas>#{1,6})\s")
+
+
+def nivel_encabezado(texto: str) -> int | None:
+    """Nivel (1–6) si la primera línea no vacía es un encabezado Markdown."""
     primera = next((l for l in texto.splitlines() if l.strip()), "")
+    m = _RE_TITULO_MD.match(primera)
+    return len(m.group("almohadillas")) if m else None
+
+
+def detectar_encabezado(
+    texto: str, niveles: list[int] | None = None, patron: str | None = None
+) -> tuple[int, str] | None:
+    """Devuelve ``(numero, titulo)`` si la primera línea no vacía es un encabezado numerado.
+
+    Con ``patron`` (véase ``CONFIG_DETECCION["patron_encabezado"]``) se usa ese
+    patrón en lugar del predeterminado.
+    """
+    primera = next((l for l in texto.splitlines() if l.strip()), "")
+    if patron:
+        return _detectar_con_patron(primera, niveles, patron)
     m = _RE_ENCABEZADO.match(primera)
     if not m:
         return None
@@ -74,6 +105,23 @@ def detectar_encabezado(texto: str, niveles: list[int] | None = None) -> tuple[i
     else:
         numero = int(m.group("palabra") or m.group("num"))
     titulo = m.group("titulo").strip().strip("*_ ").strip()
+    return numero, titulo
+
+
+def _detectar_con_patron(primera: str, niveles: list[int] | None, patron: str) -> tuple[int, str] | None:
+    m = re.match(patron, primera, re.IGNORECASE)
+    if not m:
+        return None
+    nivel = nivel_encabezado(primera)
+    if niveles and nivel is not None and nivel not in niveles:
+        return None
+    grupos = m.groupdict()
+    numero = int(grupos["num"])
+    if grupos.get("parte"):
+        numero += int(grupos["parte"]) * 100
+    titulo = (grupos.get("titulo") or "").strip().strip("*_ ").strip()
+    if not titulo:  # «### E1.1» sin título: la etiqueta hace de título
+        titulo = re.sub(r"^\s*#+\s*", "", primera).strip().strip("*_ ").strip()
     return numero, titulo
 
 
@@ -98,13 +146,23 @@ def segmentar(cuaderno: Cuaderno, config: dict | None = None) -> tuple[list[Celd
     cfg = {**CONFIG_DETECCION, **(config or {})}
     preambulo: list[Celda] = []
     secciones: list[Seccion] = []
+    abierta = False
     for celda in cuaderno.celdas:
-        det = detectar_encabezado(celda.fuente, cfg["niveles_encabezado"]) if celda.es_markdown else None
+        det = (detectar_encabezado(celda.fuente, cfg["niveles_encabezado"], cfg.get("patron_encabezado"))
+               if celda.es_markdown else None)
         if det:
             secciones.append(Seccion(numero=det[0], titulo=det[1], encabezado=celda))
-        elif secciones:
+            abierta = True
+            continue
+        if abierta and cfg.get("cerrar_con_encabezado") and celda.es_markdown:
+            nivel = nivel_encabezado(celda.fuente)
+            nivel_q = nivel_encabezado(secciones[-1].encabezado.fuente)
+            if nivel is not None and (nivel_q is None or nivel <= nivel_q):
+                abierta = False
+        if abierta:
             secciones[-1].celdas.append(celda)
         else:
+            # Antes de la primera cuestión o entre cuestiones cerradas: no se evalúa.
             preambulo.append(celda)
     return preambulo, secciones
 
@@ -252,13 +310,20 @@ def _codigo(celdas: list[Celda]) -> str:
     return "\n\n".join(c.fuente.rstrip() for c in celdas if c.es_codigo)
 
 
-def _avisos_numeracion(secciones: list[Seccion], nombre: str) -> list[str]:
+def _avisos_numeracion(secciones: list[Seccion], nombre: str, por_partes: bool = False) -> list[str]:
     avisos = []
     numeros = [s.numero for s in secciones]
     duplicados = sorted({n for n in numeros if numeros.count(n) > 1})
     if duplicados:
         avisos.append(f"{nombre}: números de cuestión duplicados {duplicados}")
-    if numeros and numeros != list(range(1, len(numeros) + 1)):
+    if por_partes and numeros and all(n >= 100 for n in numeros):
+        partes: dict[int, list[int]] = {}
+        for n in numeros:
+            partes.setdefault(n // 100, []).append(n % 100)
+        for parte, nums in partes.items():
+            if nums != list(range(1, len(nums) + 1)):
+                avisos.append(f"{nombre}: la numeración de la parte {parte} no es consecutiva desde 1: {nums}")
+    elif numeros and numeros != list(range(1, len(numeros) + 1)):
         avisos.append(f"{nombre}: la numeración no es consecutiva desde 1: {numeros}")
     return avisos
 
@@ -276,9 +341,10 @@ def extraer_cuestiones(
     pre_e, sec_e = segmentar(enunciado, cfg)
     pre_s, sec_s = segmentar(solucion, cfg) if solucion else ([], [])
     avisos: list[str] = list(enunciado.avisos) + (list(solucion.avisos) if solucion else [])
-    avisos += _avisos_numeracion(sec_e, "enunciado")
+    por_partes = bool(cfg.get("patron_encabezado"))
+    avisos += _avisos_numeracion(sec_e, "enunciado", por_partes)
     if solucion:
-        avisos += _avisos_numeracion(sec_s, "solución")
+        avisos += _avisos_numeracion(sec_s, "solución", por_partes)
     if not sec_e:
         avisos.append("no se ha detectado ninguna cuestión en el enunciado; revisa 'deteccion' en tarea.yaml")
 
@@ -317,7 +383,8 @@ def extraer_cuestiones(
             "numero": se.numero,
             "titulo": se.titulo,
             "enunciado": texto_enunciado,
-            "apartados": extraer_apartados(cuerpo),
+            # Si la celda del encabezado solo tiene el título, el enunciado está en las siguientes.
+            "apartados": extraer_apartados(cuerpo) if cuerpo else extraer_apartados(texto_enunciado),
             "librerias_exigidas": librerias_exigidas(se.titulo, texto_enunciado, cfg["librerias"]),
             "resultado_esperado": {
                 "texto": [b for c in esperado for b in _bloques_texto(c, cfg)],

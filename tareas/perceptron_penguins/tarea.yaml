@@ -1,0 +1,19 @@
+# Configuración de la tarea perceptron_penguins.
+# Generado por `taskai preparar`; puede editarse a mano.
+# deteccion: sobrescribe los patrones de taskai.cuestiones.CONFIG_DETECCION.
+
+id: perceptron_penguins
+titulo: Perceptrón para clasificar pingüinos (Palmer Penguins)
+cuadernos:
+  enunciado: Perceptron_Penguin_BLANK.ipynb
+  solucion: Perceptron_Penguin_RESUELTO.ipynb
+entregas:
+  directorio: entregas
+  glob: Perceptron_Penguin_*.ipynb
+  regex_usuario: ^Perceptron_Penguin_(?P<usuario>.+?)\.ipynb$
+datos: []
+deteccion:
+  # Cuestiones «### E1.1 … E2.6»: número = parte*100 + ejercicio (E1.7 → Q107).
+  patron_encabezado: '^\s*#{1,6}\s*E\s*(?P<parte>\d+)\.(?P<num>\d+)\b[\s.:)\-–—]*(?P<titulo>.*)$'
+  # «## PARTE 2» y «### Perceptrón» cierran la cuestión anterior (no se evalúan).
+  cerrar_con_encabezado: true

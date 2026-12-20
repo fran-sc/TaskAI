@@ -1,0 +1,914 @@
+{
+  "formato": "taskai/cuestiones@1",
+  "tarea": {
+    "titulo": null,
+    "objetivo": null,
+    "version": "1",
+    "nombre_entrega": "Perceptron_Penguin_USUARIO.ipynb",
+    "patron_entrega": {
+      "glob": "Perceptron_Penguin_*.ipynb",
+      "regex_usuario": "^Perceptron_Penguin_(?P<usuario>.+?)\\.ipynb$"
+    },
+    "archivos_datos": []
+  },
+  "origen": {
+    "enunciado": {
+      "archivo": "Perceptron_Penguin_BLANK.ipynb",
+      "sha256": "dc6582c812f05e61731a8ff5c3da142dcc65571b6278f2949d232faace530734"
+    },
+    "solucion": {
+      "archivo": "Perceptron_Penguin_RESUELTO.ipynb",
+      "sha256": "d7f1af3976dc34e1346cdeadd9378bed2fd7722f1b512b255ea4f48bab4e3e93"
+    }
+  },
+  "preambulo": {
+    "celda_identificacion": {
+      "indice": 1,
+      "id": null
+    }
+  },
+  "cuestiones": [
+    {
+      "id": "Q101",
+      "numero": 101,
+      "titulo": "E1.1",
+      "enunciado": "- Crea un DataFrame de Pandas a partir del dataset empleando la URL suministrada.\n\n- Muestra las primeras cinco filas del dataset.",
+      "apartados": [
+        "Crea un DataFrame de Pandas a partir del dataset empleando la URL suministrada.",
+        "Muestra las primeras cinco filas del dataset."
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "<center>\n\n\n\n</center>"
+        ],
+        "imagenes": [
+          {
+            "sha256": "7bdefc9ac8422aafe0743486da1f75ff20d8ce440db1e8db626fa4e34e64d2d6",
+            "mime": "image/png",
+            "celda": 13,
+            "ruta": "recursos/Q101_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 12,
+          "id": null
+        },
+        "codigo": [
+          {
+            "indice": 14,
+            "id": null
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n\ndf = pd.read_csv('https://www.google.com/url?q=https%3A%2F%2Fdrive.google.com%2Fuc%3Fexport%3Ddownload%26id%3D1LBXrNeCBJGYYB9IRYY4q_vw6SR6J-hQi')\ndf.head(5)",
+        "codigo_alumno_esperado": "df = pd.read_csv('https://www.google.com/url?q=https%3A%2F%2Fdrive.google.com%2Fuc%3Fexport%3Ddownload%26id%3D1LBXrNeCBJGYYB9IRYY4q_vw6SR6J-hQi')\ndf.head(5)",
+        "salidas": [
+          "  species     island  culmen_length_mm  culmen_depth_mm  flipper_length_mm  \\\n0  Adelie  Torgersen              39.1             18.7              181.0   \n1  Adelie  Torgersen              39.5             17.4              186.0   \n2  Adelie  Torgersen              40.3             18.0              195.0   \n3  Adelie  Torgersen               NaN              NaN                NaN   \n4  Adelie  Torgersen              36.7             19.3              193.0   \n\n   body_mass_g     sex  \n0       3750.0    MALE  \n1       3800.0  FEMALE  \n2       3250.0  FEMALE  \n3          NaN     NaN  \n4       3450.0  FEMALE  "
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "df"
+          ],
+          "usa": [
+            "pd"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [],
+      "avisos": [
+        "el texto del enunciado difiere entre BLANK y RESUELTO"
+      ]
+    },
+    {
+      "id": "Q102",
+      "numero": 102,
+      "titulo": "E1.2",
+      "enunciado": "- Modifica el dataframe original eliminando las filas sin valor (NaN) en alguna de las columnas de datos numéricos (culmen_length_mm, culmen_depth_mm, flipper_length_mm, body_mass_g).\n\n- Muestra el número de filas resultantes en el dataframe.",
+      "apartados": [
+        "Modifica el dataframe original eliminando las filas sin valor (NaN) en alguna de las columnas de datos numéricos (culmen_length_mm, culmen_depth_mm, flipper_length_mm, body_mass_g).",
+        "Muestra el número de filas resultantes en el dataframe."
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "Muestras: 342"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 15,
+          "id": null
+        },
+        "codigo": [
+          {
+            "indice": 17,
+            "id": null
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n\ndf.dropna(inplace=True,\n          subset=['culmen_length_mm', 'culmen_depth_mm', 'flipper_length_mm',\n                  'body_mass_g'])\n\nprint(f'Muestras: {df.shape[0]}')",
+        "codigo_alumno_esperado": "df.dropna(inplace=True,\n          subset=['culmen_length_mm', 'culmen_depth_mm', 'flipper_length_mm',\n                  'body_mass_g'])\nprint(f'Muestras: {df.shape[0]}')",
+        "salidas": [
+          "Muestras: 342\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [],
+          "usa": [
+            "df"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q101"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q103",
+      "numero": 103,
+      "titulo": "E1.3",
+      "enunciado": "- Muestra las filas de índices 0, 3, 213 y 339",
+      "apartados": [
+        "Muestra las filas de índices 0, 3, 213 y 339"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "<center>\n\n\n\n</center>"
+        ],
+        "imagenes": [
+          {
+            "sha256": "e838b5cb4bf89242ae50003eb4a2fe5812b697138688fb084b69d5529d294009",
+            "mime": "image/png",
+            "celda": 19,
+            "ruta": "recursos/Q103_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 18,
+          "id": null
+        },
+        "codigo": [
+          {
+            "indice": 20,
+            "id": null
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n\ndf.iloc[[0, 3, 213, 339]]",
+        "codigo_alumno_esperado": "df.iloc[[0, 3, 213, 339]]",
+        "salidas": [
+          "       species     island  culmen_length_mm  culmen_depth_mm  \\\n0       Adelie  Torgersen              39.1             18.7   \n4       Adelie  Torgersen              36.7             19.3   \n214  Chinstrap      Dream              45.7             17.0   \n341     Gentoo     Biscoe              50.4             15.7   \n\n     flipper_length_mm  body_mass_g     sex  \n0                181.0       3750.0    MALE  \n4                193.0       3450.0  FEMALE  \n214              195.0       3650.0  FEMALE  \n341              222.0       5750.0    MALE  "
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [],
+          "usa": [
+            "df"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q101"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q104",
+      "numero": 104,
+      "titulo": "E1.4",
+      "enunciado": "- Separa las tres clases en tres arrays de Numpy diferentes. Dichos arrays sólo contendrán los valores de las columnas de datos numéricos (culmen_length_mm, culmen_depth_mm, flipper_length_mm, flipper_length_mm)\n\n- Imprime el tamaño de cada uno de los arrays y la primera de sus muestras.",
+      "apartados": [
+        "Separa las tres clases en tres arrays de Numpy diferentes. Dichos arrays sólo contendrán los valores de las columnas de datos numéricos (culmen_length_mm, culmen_depth_mm, flipper_length_mm, flipper_length_mm)",
+        "Imprime el tamaño de cada uno de los arrays y la primera de sus muestras."
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "Adelie: (151, 4) [  39.1   18.7  181.  3750. ]\nChinstrap: (68, 4) [  46.5   17.9  192.  3500. ]\nGentoo: (123, 4) [  46.1   13.2  211.  4500. ]"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 21,
+          "id": null
+        },
+        "codigo": [
+          {
+            "indice": 23,
+            "id": null
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n\ncolumns = ['culmen_length_mm', 'culmen_depth_mm', 'flipper_length_mm',\n           'body_mass_g']\n\nadelie = df[df['species'] == 'Adelie'][columns].to_numpy()\ngentoo = df[df['species'] == 'Gentoo'][columns].to_numpy()\nchinstrap = df[df['species'] == 'Chinstrap'][columns].to_numpy()\n\nprint(f\"Adelie: {adelie.shape} {adelie[0]}\")\nprint(f\"Chinstrap: {chinstrap.shape} {chinstrap[0]}\")\nprint(f\"Gentoo: {gentoo.shape} {gentoo[0]}\")",
+        "codigo_alumno_esperado": "columns = ['culmen_length_mm', 'culmen_depth_mm', 'flipper_length_mm',\n           'body_mass_g']\nadelie = df[df['species'] == 'Adelie'][columns].to_numpy()\ngentoo = df[df['species'] == 'Gentoo'][columns].to_numpy()\nchinstrap = df[df['species'] == 'Chinstrap'][columns].to_numpy()\nprint(f\"Adelie: {adelie.shape} {adelie[0]}\")\nprint(f\"Chinstrap: {chinstrap.shape} {chinstrap[0]}\")\nprint(f\"Gentoo: {gentoo.shape} {gentoo[0]}\")",
+        "salidas": [
+          "Adelie: (151, 4) [  39.1   18.7  181.  3750. ]\nChinstrap: (68, 4) [  46.5   17.9  192.  3500. ]\nGentoo: (123, 4) [  46.1   13.2  211.  4500. ]\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "adelie",
+            "chinstrap",
+            "columns",
+            "gentoo"
+          ],
+          "usa": [
+            "df"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q101"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q105",
+      "numero": 105,
+      "titulo": "E1.5",
+      "enunciado": "- Calcula las medias de la longitud y ancho del pico y de la longitud de aleta de cada una de las clases y muéstralas en una tabla.",
+      "apartados": [
+        "Calcula las medias de la longitud y ancho del pico y de la longitud de aleta de cada una de las clases y muéstralas en una tabla."
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          " Species   Culmen_Length_mm Culmen_Depth_mm Flipper_Length_mm   Body_mass_g  \n============================================================================\nAdelie          38.79           18.35          189.95            3700.66       \nChinstrap       48.83           18.42          195.82            3733.09       \nGentoo          47.50           14.98          217.19            5076.02"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 24,
+          "id": null
+        },
+        "codigo": [
+          {
+            "indice": 26,
+            "id": null
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n\narrays = {'Adelie': adelie, 'Chinstrap': chinstrap, 'Gentoo': gentoo}\n\nprint(f\"{'Species':^10s} {'Culmen_Length_mm':^15s} {'Culmen_Depth_mm':^15s} {'Flipper_Length_mm':^15s} {'Body_mass_g':^15s}\")\nprint(\"=\" * 76)\n\nfor name, arr in arrays.items():\n    print(f\"{name:10s} {arr[:,0].mean():^15.2f} {arr[:,1].mean():^15.2f} {arr[:,2].mean():^15.2f} {arr[:,3].mean():^20.2f}\")",
+        "codigo_alumno_esperado": "arrays = {'Adelie': adelie, 'Chinstrap': chinstrap, 'Gentoo': gentoo}\nprint(f\"{'Species':^10s} {'Culmen_Length_mm':^15s} {'Culmen_Depth_mm':^15s} {'Flipper_Length_mm':^15s} {'Body_mass_g':^15s}\")\nprint(\"=\" * 76)\nfor name, arr in arrays.items():\n    print(f\"{name:10s} {arr[:,0].mean():^15.2f} {arr[:,1].mean():^15.2f} {arr[:,2].mean():^15.2f} {arr[:,3].mean():^20.2f}\")",
+        "salidas": [
+          " Species   Culmen_Length_mm Culmen_Depth_mm Flipper_Length_mm   Body_mass_g  \n============================================================================\nAdelie          38.79           18.35          189.95            3700.66       \nChinstrap       48.83           18.42          195.82            3733.09       \nGentoo          47.50           14.98          217.19            5076.02       \n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "arr",
+            "arrays",
+            "name"
+          ],
+          "usa": [
+            "adelie",
+            "chinstrap",
+            "gentoo"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q104"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q106",
+      "numero": 106,
+      "titulo": "E1.6",
+      "enunciado": "- Crea una gráfica que represente el ancho del cúlmen (Y) frente a su longitud (X) de cada una de las especies.\n\n- Añade los títulos y leyenda correspondientes, así como los marcadores mostrados en el resultado adjunto.",
+      "apartados": [
+        "Crea una gráfica que represente el ancho del cúlmen (Y) frente a su longitud (X) de cada una de las especies.",
+        "Añade los títulos y leyenda correspondientes, así como los marcadores mostrados en el resultado adjunto."
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "<center>\n\n\n\n</center>"
+        ],
+        "imagenes": [
+          {
+            "sha256": "68b19362129468fbe6c7d5984f5ce32dad00d5f5d92f0bd3a35bdf3865e5a77f",
+            "mime": "image/png",
+            "celda": 28,
+            "ruta": "recursos/Q106_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 27,
+          "id": null
+        },
+        "codigo": [
+          {
+            "indice": 29,
+            "id": null
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n\nplt.title(\"Palmer Penguins Dataset\")\nplt.xlabel(\"Culmen Length (mm)\")\nplt.ylabel(\"Culmen Depth (mm)\")\n\nplt.scatter(adelie[:,0], adelie[:,1], label='adelie', marker=\".\")\nplt.scatter(chinstrap[:,0], chinstrap[:,1], label='chinstrap', marker=\"+\")\nplt.scatter(gentoo[:,0], gentoo[:,1], label='gentoo', marker=\"*\")\n\nplt.legend()\n\nplt.show()",
+        "codigo_alumno_esperado": "plt.title(\"Palmer Penguins Dataset\")\nplt.xlabel(\"Culmen Length (mm)\")\nplt.ylabel(\"Culmen Depth (mm)\")\nplt.scatter(adelie[:,0], adelie[:,1], label='adelie', marker=\".\")\nplt.scatter(chinstrap[:,0], chinstrap[:,1], label='chinstrap', marker=\"+\")\nplt.scatter(gentoo[:,0], gentoo[:,1], label='gentoo', marker=\"*\")\nplt.legend()\nplt.show()",
+        "salidas": [],
+        "imagenes": [
+          {
+            "sha256": "c9007c8f7f3c343e44dd964f6efdfe5b9d8c3ead5a238a8449da391b8d26b820",
+            "mime": "image/png",
+            "celda": 29,
+            "ruta": "recursos/Q106_solucion_1.png"
+          }
+        ],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [],
+          "usa": [
+            "adelie",
+            "chinstrap",
+            "gentoo",
+            "plt"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q104"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q107",
+      "numero": 107,
+      "titulo": "E1.7",
+      "enunciado": "- Crea una nueva gráfica similar a la anterior pero que muestre el peso del pingüino (Y) frente a la longitud de su aleta (X).",
+      "apartados": [
+        "Crea una nueva gráfica similar a la anterior pero que muestre el peso del pingüino (Y) frente a la longitud de su aleta (X)."
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "<center>\n\n\n\n</center>"
+        ],
+        "imagenes": [
+          {
+            "sha256": "9a9bb4fe6d5817dbeaad6caea7d8f816cd05e056acb59694ae9f37e2f0dcf738",
+            "mime": "image/png",
+            "celda": 32,
+            "ruta": "recursos/Q107_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 30,
+          "id": null
+        },
+        "codigo": [
+          {
+            "indice": 33,
+            "id": null
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n\nplt.title(\"Palmer Penguins Dataset\")\nplt.xlabel(\"Flipper Length (mm)\")\nplt.ylabel(\"Body Mass (gr)\")\n\nplt.scatter(adelie[:,2], adelie[:,3], label='adelie', marker=\".\")\nplt.scatter(chinstrap[:,2], chinstrap[:,3], label='chinstrap', marker=\"+\")\nplt.scatter(gentoo[:,2], gentoo[:,3], label='gentoo', marker=\"*\")\n\nplt.legend()\n\nplt.show()",
+        "codigo_alumno_esperado": "plt.title(\"Palmer Penguins Dataset\")\nplt.xlabel(\"Flipper Length (mm)\")\nplt.ylabel(\"Body Mass (gr)\")\nplt.scatter(adelie[:,2], adelie[:,3], label='adelie', marker=\".\")\nplt.scatter(chinstrap[:,2], chinstrap[:,3], label='chinstrap', marker=\"+\")\nplt.scatter(gentoo[:,2], gentoo[:,3], label='gentoo', marker=\"*\")\nplt.legend()\nplt.show()",
+        "salidas": [],
+        "imagenes": [
+          {
+            "sha256": "7cf57524239fa4952ccbbfe9a1e1981c96f86b90448f9b2751e3c8ae386d9b8e",
+            "mime": "image/png",
+            "celda": 33,
+            "ruta": "recursos/Q107_solucion_1.png"
+          }
+        ],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [],
+          "usa": [
+            "adelie",
+            "chinstrap",
+            "gentoo",
+            "plt"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q104"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q108",
+      "numero": 108,
+      "titulo": "E1.8",
+      "enunciado": "- Crea una visualización que muestre tres gráficas representando los histogramas de la relación del peso (eje Y) frente a la longitud de la aleta (eje X) de las tres especies.\n\n- La visualización tendrá un tamaño de 9x3.\n\n- Las gráficas serán de 8x8 bins.\n\n- Añade los títulos de las gráficas y de los ejes.\n\n- Añade un padding de 2.",
+      "apartados": [
+        "Crea una visualización que muestre tres gráficas representando los histogramas de la relación del peso (eje Y) frente a la longitud de la aleta (eje X) de las tres especies.",
+        "La visualización tendrá un tamaño de 9x3.",
+        "Las gráficas serán de 8x8 bins.",
+        "Añade los títulos de las gráficas y de los ejes.",
+        "Añade un padding de 2."
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "<center>\n\n\n\n</center>"
+        ],
+        "imagenes": [
+          {
+            "sha256": "2fc5aeeea975b0e5933eb0eec2f895d9acd012de7b22b47a638bfc1238d4cd60",
+            "mime": "image/png",
+            "celda": 35,
+            "ruta": "recursos/Q108_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 34,
+          "id": null
+        },
+        "codigo": [
+          {
+            "indice": 36,
+            "id": null
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n\narrays = {'Adelie': adelie, 'Chinstrap': chinstrap, 'Gentoo': gentoo}\n\nfig, ax = plt.subplots(nrows=1, ncols=3, figsize=(9,3))\n\nfor i,(name, arr) in enumerate(arrays.items()):\n    ax[i].hist2d(arr[:,2], arr[:,3], bins=[8,8])\n    ax[i].set_title(name)\n    ax[i].set_ylabel(\"Body Mass (gr)\")\n    ax[i].set_xlabel(\"Flipper Length (mm)\")\n\nplt.tight_layout(pad=2)\n\nplt.show()",
+        "codigo_alumno_esperado": "arrays = {'Adelie': adelie, 'Chinstrap': chinstrap, 'Gentoo': gentoo}\nfig, ax = plt.subplots(nrows=1, ncols=3, figsize=(9,3))\nfor i,(name, arr) in enumerate(arrays.items()):\n    ax[i].hist2d(arr[:,2], arr[:,3], bins=[8,8])\n    ax[i].set_title(name)\n    ax[i].set_ylabel(\"Body Mass (gr)\")\n    ax[i].set_xlabel(\"Flipper Length (mm)\")\nplt.tight_layout(pad=2)\nplt.show()",
+        "salidas": [],
+        "imagenes": [
+          {
+            "sha256": "53c6781189ec577f0aaffa3c1cdb90be48cf301aa9cb31f1fe8686ec5ef0f54d",
+            "mime": "image/png",
+            "celda": 36,
+            "ruta": "recursos/Q108_solucion_1.png"
+          }
+        ],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "arr",
+            "arrays",
+            "ax",
+            "fig",
+            "i",
+            "name"
+          ],
+          "usa": [
+            "adelie",
+            "chinstrap",
+            "gentoo",
+            "plt"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q104"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q201",
+      "numero": 201,
+      "titulo": "E2.1",
+      "enunciado": "- Crea el conjunto de datos de entrenamiento:\n  - Los datos de entrada para el modelo (X) consistirá en un array de NumPy de valores punto flotante con la longitud y ancho de pico de las muestras de las clases **Gentoo** y **Adelie**.\n  - El vector de etiquetas (Y) será un array de NumPy de números enteros con el valor `0` para la clase **Adelie** y el valor `1` para las muestras de **Gentoo**.\n- Muestra el `shape` y el `tipo` de ambos arrays.",
+      "apartados": [
+        "Crea el conjunto de datos de entrenamiento: Los datos de entrada para el modelo (X) consistirá en un array de NumPy de valores punto flotante con la longitud y ancho de pico de las muestras de las clases **Gentoo** y **Adelie**.; El vector de etiquetas (Y) será un array de NumPy de números enteros con el valor `0` para la clase **Adelie** y el valor `1` para las muestras de **Gentoo**.",
+        "Muestra el `shape` y el `tipo` de ambos arrays."
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "X shape: (274, 2)\nX type: float64\nY shape: (274,)\nY type: int32"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 40,
+          "id": null
+        },
+        "codigo": [
+          {
+            "indice": 42,
+            "id": null
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n\n# Extraemos los datos\ncolumns = ['culmen_length_mm', 'culmen_depth_mm', 'species']\n\ndata = df[df['species'].isin(('Adelie','Gentoo'))][columns]\n\nX = data[['culmen_length_mm', 'culmen_depth_mm']].to_numpy(dtype=np.float64)\nY = data['species'].map({'Adelie':0, 'Gentoo':1}).to_numpy(dtype=np.int32)\n\nprint(f\"X shape: {X.shape}\")\nprint(f\"X type: {X.dtype}\")\nprint(f\"Y shape: {Y.shape}\")\nprint(f\"Y type: {Y.dtype}\")",
+        "codigo_alumno_esperado": "# Extraemos los datos\ncolumns = ['culmen_length_mm', 'culmen_depth_mm', 'species']\ndata = df[df['species'].isin(('Adelie','Gentoo'))][columns]\nX = data[['culmen_length_mm', 'culmen_depth_mm']].to_numpy(dtype=np.float64)\nY = data['species'].map({'Adelie':0, 'Gentoo':1}).to_numpy(dtype=np.int32)\nprint(f\"X shape: {X.shape}\")\nprint(f\"X type: {X.dtype}\")\nprint(f\"Y shape: {Y.shape}\")\nprint(f\"Y type: {Y.dtype}\")",
+        "salidas": [
+          "X shape: (274, 2)\nX type: float64\nY shape: (274,)\nY type: int32\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "X",
+            "Y",
+            "columns",
+            "data"
+          ],
+          "usa": [
+            "df",
+            "np"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q101"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q202",
+      "numero": 202,
+      "titulo": "E2.2",
+      "enunciado": "- Crea un modelo de Perceptrón a partir de la clase dada y entrénalo para clasificar entre las clases **Gentoo** y **Adelie** por sus dimensiones de pico.\n- Entrena el menor número de iteraciones que haga que el modelo clasifique correctamente todas las muestras (error=0)\n- Muestra los parámetros y error finales.",
+      "apartados": [
+        "Crea un modelo de Perceptrón a partir de la clase dada y entrénalo para clasificar entre las clases **Gentoo** y **Adelie** por sus dimensiones de pico.",
+        "Entrena el menor número de iteraciones que haga que el modelo clasifique correctamente todas las muestras (error=0)",
+        "Muestra los parámetros y error finales."
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "Parámetros:\nw0: -1.0\nw1: 29.5\nw2: -75.3\nError Final: 0"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 43,
+          "id": null
+        },
+        "codigo": [
+          {
+            "indice": 45,
+            "id": null
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n\n# Creamos el modelo\nmodel = Perceptron()\n\n# Entrenamos el modelo\nhistory = model.train(X, Y, epochs=12)\n\n# Mostramos los parámetros y error finales\nprint(f\"Parámetros:\\nw0: {model.params[0]}\\nw1: {model.params[1]}\\nw2: {model.params[2]}\")\nprint(f\"Error Final: {history[-1][1]}\")",
+        "codigo_alumno_esperado": "# Creamos el modelo\nmodel = Perceptron()\n# Entrenamos el modelo\nhistory = model.train(X, Y, epochs=12)\n# Mostramos los parámetros y error finales\nprint(f\"Parámetros:\\nw0: {model.params[0]}\\nw1: {model.params[1]}\\nw2: {model.params[2]}\")\nprint(f\"Error Final: {history[-1][1]}\")",
+        "salidas": [
+          "Parámetros:\nw0: -1.0\nw1: 29.5\nw2: -75.3\nError Final: 0\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "history",
+            "model"
+          ],
+          "usa": [
+            "Perceptron",
+            "X",
+            "Y"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q201"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q203",
+      "numero": 203,
+      "titulo": "E2.3",
+      "enunciado": "- Visualiza las dos clases de Iris así como la recta de frontera entre ambas que define el perceptrón con los parámetros obtenidos.",
+      "apartados": [
+        "Visualiza las dos clases de Iris así como la recta de frontera entre ambas que define el perceptrón con los parámetros obtenidos."
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [],
+        "imagenes": [
+          {
+            "sha256": "b8aa1176e857a6d774b8e0a6d331393ea5e550b37a8b1f41399ac31acd5a165d",
+            "mime": "image/png",
+            "celda": 47,
+            "ruta": "recursos/Q203_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 46,
+          "id": null
+        },
+        "codigo": [
+          {
+            "indice": 48,
+            "id": null
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n\n# parámetros del modelo\nw0,w1,w2 = model.params\n\n# pendiente y desplazamiento de la recta de frontera\nm = - w1/w2\nb = (0.5 - w0) / w2\n\n# puntos (x,y) de la recta\nx = np.array([30, 60])\ny = m * x + b\n\n# creamos el gráfico\nplt.title(\"Palmer Penguins Dataset\")\nplt.xlabel(\"Culmen Length (mm)\")\nplt.ylabel(\"Culmen Depth (mm)\")\n\nplt.scatter(adelie[:,0], adelie[:,1], label='adelie', marker=\".\")\nplt.scatter(gentoo[:,0], gentoo[:,1], label='gentoo', marker=\"*\")\nplt.plot(x, y, color='y', label='Boundary')\n\nplt.legend()\n\nplt.show()",
+        "codigo_alumno_esperado": "# parámetros del modelo\nw0,w1,w2 = model.params\n# pendiente y desplazamiento de la recta de frontera\nm = - w1/w2\nb = (0.5 - w0) / w2\n# puntos (x,y) de la recta\nx = np.array([30, 60])\ny = m * x + b\n# creamos el gráfico\nplt.title(\"Palmer Penguins Dataset\")\nplt.xlabel(\"Culmen Length (mm)\")\nplt.ylabel(\"Culmen Depth (mm)\")\nplt.scatter(adelie[:,0], adelie[:,1], label='adelie', marker=\".\")\nplt.scatter(gentoo[:,0], gentoo[:,1], label='gentoo', marker=\"*\")\nplt.plot(x, y, color='y', label='Boundary')\nplt.legend()\nplt.show()",
+        "salidas": [],
+        "imagenes": [
+          {
+            "sha256": "58732412c313cd4a241567c66cc37d5312d77ef392d67471f5bce69a87bf8dcd",
+            "mime": "image/png",
+            "celda": 48,
+            "ruta": "recursos/Q203_solucion_1.png"
+          }
+        ],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "b",
+            "m",
+            "w0",
+            "w1",
+            "w2",
+            "x",
+            "y"
+          ],
+          "usa": [
+            "adelie",
+            "gentoo",
+            "model",
+            "np",
+            "plt"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q104",
+        "Q202"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q204",
+      "numero": 204,
+      "titulo": "E2.4",
+      "enunciado": "- Calcula la media y desviación estándar de la entrada (X).\n- Utilízalas para normalizar la entrada aplicando [normalización estándar](https://es.wikipedia.org/wiki/Unidad_tipificada) en un nuevo array `X_norm`.\n\n$$ X\\_norm = \\frac{X - \\mu}{\\sigma} $$\n\n- Muestra el `shape` del nuevo array y los valores calculados.",
+      "apartados": [
+        "Calcula la media y desviación estándar de la entrada (X).",
+        "Utilízalas para normalizar la entrada aplicando [normalización estándar](https://es.wikipedia.org/wiki/Unidad_tipificada) en un nuevo array `X_norm`.",
+        "Muestra el `shape` del nuevo array y los valores calculados."
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "Mean: [42.70291971 16.83613139]\nStd: [5.18607683 2.00973207]\nX_norm shape: (274, 2)"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 49,
+          "id": null
+        },
+        "codigo": [
+          {
+            "indice": 51,
+            "id": null
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n\n# Normalizamos la entrada\nx_mean = X.mean(axis=0)\nx_std = X.std(axis=0)\nX_norm = (X - x_mean) / x_std\n\nprint(f\"Mean: {x_mean}\")\nprint(f\"Std: {x_std}\")\nprint(f'X_norm shape: {X_norm.shape}')",
+        "codigo_alumno_esperado": "# Normalizamos la entrada\nx_mean = X.mean(axis=0)\nx_std = X.std(axis=0)\nX_norm = (X - x_mean) / x_std\nprint(f\"Mean: {x_mean}\")\nprint(f\"Std: {x_std}\")\nprint(f'X_norm shape: {X_norm.shape}')",
+        "salidas": [
+          "Mean: [42.70291971 16.83613139]\nStd: [5.18607683 2.00973207]\nX_norm shape: (274, 2)\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "X_norm",
+            "x_mean",
+            "x_std"
+          ],
+          "usa": [
+            "X"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q201"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q205",
+      "numero": 205,
+      "titulo": "E2.5",
+      "enunciado": "- Crea un nuevo modelo de Perceptrón y entrénalo para clasificar entre las clases **Gentoo** y **Adelie** por sus dimensiones de pico utilizando la entrada normalizada.\n- Entrena el menor número de iteraciones que haga que el modelo clasifique correctamente todas las muestras (error=0).\n  - Debería ser **muy inferior** al caso anterior.\n- Muestra los parámetros y error finales.",
+      "apartados": [
+        "Crea un nuevo modelo de Perceptrón y entrénalo para clasificar entre las clases **Gentoo** y **Adelie** por sus dimensiones de pico utilizando la entrada normalizada.",
+        "Entrena el menor número de iteraciones que haga que el modelo clasifique correctamente todas las muestras (error=0).; Debería ser **muy inferior** al caso anterior.",
+        "Muestra los parámetros y error finales."
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [
+          "Parámetros:\nw0: 0.0\nw1: 1.3883326895310744\nw2: -1.4429784170835975\nError Final: 0"
+        ],
+        "imagenes": []
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 52,
+          "id": null
+        },
+        "codigo": [
+          {
+            "indice": 54,
+            "id": null
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n\n# Creamos el modelo\nmodel = Perceptron()\n\n# Entrenamos el modelo\nhistory = model.train(X_norm, Y, epochs=2)\n\n# Mostramos los parámetros y error finales\nprint(f\"Parámetros:\\nw0: {model.params[0]}\\nw1: {model.params[1]}\\nw2: {model.params[2]}\")\nprint(f\"Error Final: {history[-1][1]}\")",
+        "codigo_alumno_esperado": "# Creamos el modelo\nmodel = Perceptron()\n# Entrenamos el modelo\nhistory = model.train(X_norm, Y, epochs=2)\n# Mostramos los parámetros y error finales\nprint(f\"Parámetros:\\nw0: {model.params[0]}\\nw1: {model.params[1]}\\nw2: {model.params[2]}\")\nprint(f\"Error Final: {history[-1][1]}\")",
+        "salidas": [
+          "Parámetros:\nw0: 0.0\nw1: 1.3883326895310744\nw2: -1.4429784170835975\nError Final: 0\n"
+        ],
+        "imagenes": [],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "history",
+            "model"
+          ],
+          "usa": [
+            "Perceptron",
+            "X_norm",
+            "Y"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q201",
+        "Q204"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "Q206",
+      "numero": 206,
+      "titulo": "E2.6",
+      "enunciado": "- Visualiza las dos clases de Iris así como la recta de frontera entre ambas que define el perceptrón con los parámetros obtenidos.\n- **IMPORTANTE:** En este caso, al haber entrenado con datos normalizados, si queremos representear la recta de frontera frente a los datos originales, tenemos que \"desnormalizar\" los parámetros obtenidos utilizando los valores de la media ($\\mu$) y desviación estándar ($\\sigma$) calculados para los datos originales, obteniendo así la pendiente y desplazamiento de la recta en la escala original:\n\n$$ m_{real} = -\\frac{w_{1}\\sigma_{1}}{w_{2}\\sigma_{0}} $$\n\n$$ b_{real} = \\frac{\\sigma_{1}}{w_{2}}(w_{1}\\frac{\\mu_{0}}{\\sigma_{0}} + w_{2}\\frac{\\mu_{1}}{\\sigma_{1}} - w_{0}) $$",
+      "apartados": [
+        "Visualiza las dos clases de Iris así como la recta de frontera entre ambas que define el perceptrón con los parámetros obtenidos.",
+        "**IMPORTANTE:** En este caso, al haber entrenado con datos normalizados, si queremos representear la recta de frontera frente a los datos originales, tenemos que \"desnormalizar\" los parámetros obtenidos utilizando los valores de la media ($\\mu$) y desviación estándar ($\\sigma$) calculados para los datos originales, obteniendo así la pendiente y desplazamiento de la recta en la escala original:"
+      ],
+      "librerias_exigidas": [],
+      "resultado_esperado": {
+        "texto": [],
+        "imagenes": [
+          {
+            "sha256": "2ee4a12e9baeefbb41272820e993ccfbb64053ea7e503df9863720c8173e1155",
+            "mime": "image/png",
+            "celda": 56,
+            "ruta": "recursos/Q206_esperado_1.png"
+          }
+        ]
+      },
+      "codigo_profesor": "# SOLUCIÓN",
+      "celdas_enunciado": {
+        "encabezado": {
+          "indice": 55,
+          "id": null
+        },
+        "codigo": [
+          {
+            "indice": 57,
+            "id": null
+          }
+        ]
+      },
+      "solucion": {
+        "codigo": "# SOLUCIÓN\n\n# parámetros del modelo\nw0, w1, w2 = model.params\n\n# pendiente y desplazamiento de la recta de frontera (desnormalizada)\nm = -(w1/w2)*(x_std[1]/x_std[0])\nb = (x_std[1]/w2)*(w1*(x_mean[0]/x_std[0]) + w2*(x_mean[1]/x_std[1]) - w0)\n\n# puntos (x,y) de la recta\nx = np.array([30, 60])\ny = m * x + b\n\n# creamos el gráfico\nplt.title(\"Palmer Penguins Dataset\")\nplt.xlabel(\"Culmen Length (mm)\")\nplt.ylabel(\"Culmen Depth (mm)\")\n\nplt.scatter(adelie[:,0], adelie[:,1], label='adelie', marker=\".\")\nplt.scatter(gentoo[:,0], gentoo[:,1], label='gentoo', marker=\"*\")\nplt.plot(x, y, color='y', label='Boundary')\n\nplt.legend()\n\nplt.show()",
+        "codigo_alumno_esperado": "# parámetros del modelo\nw0, w1, w2 = model.params\n# pendiente y desplazamiento de la recta de frontera (desnormalizada)\nm = -(w1/w2)*(x_std[1]/x_std[0])\nb = (x_std[1]/w2)*(w1*(x_mean[0]/x_std[0]) + w2*(x_mean[1]/x_std[1]) - w0)\n# puntos (x,y) de la recta\nx = np.array([30, 60])\ny = m * x + b\n# creamos el gráfico\nplt.title(\"Palmer Penguins Dataset\")\nplt.xlabel(\"Culmen Length (mm)\")\nplt.ylabel(\"Culmen Depth (mm)\")\nplt.scatter(adelie[:,0], adelie[:,1], label='adelie', marker=\".\")\nplt.scatter(gentoo[:,0], gentoo[:,1], label='gentoo', marker=\"*\")\nplt.plot(x, y, color='y', label='Boundary')\nplt.legend()\nplt.show()",
+        "salidas": [],
+        "imagenes": [
+          {
+            "sha256": "ababbb78f779d300baa17cbf4461cc44b1578a9010cf71cb28788859c13f6e8b",
+            "mime": "image/png",
+            "celda": 57,
+            "ruta": "recursos/Q206_solucion_1.png"
+          }
+        ],
+        "con_errores": false,
+        "sin_salidas": false,
+        "simbolos": {
+          "define": [
+            "b",
+            "m",
+            "w0",
+            "w1",
+            "w2",
+            "x",
+            "y"
+          ],
+          "usa": [
+            "adelie",
+            "gentoo",
+            "model",
+            "np",
+            "plt",
+            "x_mean",
+            "x_std"
+          ],
+          "columnas_definidas": [],
+          "importa": []
+        }
+      },
+      "depende_de": [
+        "Q104",
+        "Q204",
+        "Q205"
+      ],
+      "avisos": []
+    }
+  ],
+  "avisos": [
+    "Q101: el texto del enunciado difiere entre BLANK y RESUELTO"
+  ]
+}

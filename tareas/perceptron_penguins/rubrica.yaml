@@ -1,0 +1,376 @@
+# Rúbrica ESPECÍFICA de la tarea perceptron_penguins.
+# Generada por `taskai preparar` y pensada para editarse a mano.
+# - peso: peso relativo de la cuestión (por defecto, todas iguales).
+# - criterios: nombre -> {peso, descripcion} o nombre -> peso. Los pesos de
+#   cada cuestión deberían sumar 1 (si no, se normalizan al calificar).
+# - requisitos: condiciones obligatorias (p. ej. «Utilizar NumPy»).
+# - depende_de: cuestiones de las que hereda resultados; un error heredado
+#   solo se penaliza en la cuestión de origen.
+# - alternativas_aceptables / errores_frecuentes / notas: indicaciones para el corrector.
+# - huella_enunciado: NO editar. Identifica el enunciado con el que se revisó la
+#   cuestión; si el enunciado cambia, `taskai validar` avisa. Tras revisar los
+#   criterios, `taskai confirmar <tarea> <Qnn>` la actualiza.
+# Al volver a ejecutar `taskai preparar --fusionar` se conservan los cambios
+# (pero no los comentarios) y se guarda una copia .bak.
+
+formato: taskai/rubrica@1
+tarea:
+  id: perceptron_penguins
+  titulo: Perceptrón para clasificar pingüinos (Palmer Penguins)
+  version: 1
+cuestiones:
+  - id: Q101
+    titulo: E1.1 Carga del dataset
+    peso: 1
+    criterios:
+      carga_dataframe:
+        peso: 0.6
+        descripcion: Crea un DataFrame de Pandas con el dataset (desde la URL o desde el archivo penguins_size.csv
+          descargado por la celda inicial).
+      muestra_cinco_filas:
+        peso: 0.4
+        descripcion: Muestra las cinco primeras filas del DataFrame.
+    requisitos:
+      - Utilizar Pandas (DataFrame)
+    depende_de: []
+    alternativas_aceptables:
+      - pd.read_csv('penguins_size.csv') (archivo descargado) en lugar de la URL
+      - df.head() sin argumento (por defecto, 5 filas) o df.iloc[:5]
+    errores_frecuentes: []
+    notas: 'Errata de enunciado: el BLANK dice «empleando la URL suministrada» y el RESUELTO «a partir del dataset
+      suministrado»; se aceptan ambas formas de carga.'
+    huella_enunciado: 79576c2cb8c7
+  - id: Q102
+    titulo: E1.2 Eliminación de filas con NaN
+    peso: 1
+    criterios:
+      elimina_nan_numericas:
+        peso: 0.6
+        descripcion: Elimina del DataFrame original (modificándolo o reasignándolo) las filas con NaN en alguna
+          de las columnas numéricas culmen_length_mm, culmen_depth_mm, flipper_length_mm y body_mass_g, y
+          solo en ellas (resultado esperado, 342 filas).
+      muestra_numero_filas:
+        peso: 0.4
+        descripcion: Muestra el número de filas resultantes.
+    requisitos: []
+    depende_de:
+      - Q101
+    alternativas_aceptables:
+      - df = df.dropna(subset=[...]) en lugar de inplace=True
+      - len(df), df.shape[0] o df.index.size para contar filas
+    errores_frecuentes:
+      - df.dropna() sin subset elimina también las filas con NaN en 'sex' (334 filas en lugar de 342)
+      - Calcular el dropna sin guardarlo (el DataFrame original no cambia)
+    notas: ''
+    huella_enunciado: 703303f98773
+  - id: Q103
+    titulo: E1.3 Selección de filas por posición
+    peso: 1
+    criterios:
+      muestra_filas_posiciones:
+        peso: 1.0
+        descripcion: Muestra las filas en las posiciones 0, 3, 213 y 339 del DataFrame ya limpio; el resultado
+          esperado muestra las etiquetas de índice 0, 4, 214 y 341, es decir, selección posicional (iloc).
+    requisitos: []
+    depende_de:
+      - Q101
+      - Q102
+    alternativas_aceptables:
+      - df.take([0, 3, 213, 339])
+      - df.reset_index(drop=True).loc[[0, 3, 213, 339]] (muestra las mismas filas con índice renumerado)
+    errores_frecuentes:
+      - df.loc[[0, 3, 213, 339]] tras el dropna produce KeyError (las etiquetas 3 y 339 se eliminaron)
+    notas: ''
+    huella_enunciado: 081a176b5883
+  - id: Q104
+    titulo: E1.4 Arrays NumPy por especie
+    peso: 1
+    criterios:
+      arrays_por_especie:
+        peso: 0.6
+        descripcion: Crea tres arrays de NumPy, uno por especie (Adelie, Chinstrap, Gentoo), con las columnas
+          numéricas culmen_length_mm, culmen_depth_mm, flipper_length_mm y body_mass_g (shapes (151, 4), (68, 4)
+          y (123, 4)); también es correcto seguir la lista literal del enunciado (errata).
+      imprime_shape_primera:
+        peso: 0.4
+        descripcion: Imprime el shape de cada array y su primera muestra.
+    requisitos:
+      - Utilizar NumPy (arrays)
+    depende_de:
+      - Q101
+      - Q102
+    alternativas_aceptables:
+      - .to_numpy(), .values o np.array(df[...])
+      - groupby('species') para separar las clases
+    errores_frecuentes:
+      - Incluir columnas no numéricas (species, island, sex)
+    notas: 'Errata de enunciado: la lista de columnas repite flipper_length_mm y omite body_mass_g. Decisión del
+      profesor: NO penalizar a quien siga la errata (flipper_length_mm duplicada o sin body_mass_g); cuenta como
+      correcto. Sus consecuencias en E1.5-E1.8 tampoco se penalizan.'
+    huella_enunciado: 5c6bcd7d7967
+  - id: Q105
+    titulo: E1.5 Tabla de medias por especie
+    peso: 1
+    criterios:
+      calcula_medias:
+        peso: 0.6
+        descripcion: Calcula la media por especie de cada columna numérica (las cuatro del resultado esperado,
+          o las tres que cita el enunciado; ambas son correctas).
+      muestra_tabla:
+        peso: 0.4
+        descripcion: Muestra los resultados en forma de tabla (una fila por especie y una columna por variable);
+          el formato puede variar, los valores no.
+    requisitos: []
+    depende_de:
+      - Q104
+    alternativas_aceptables:
+      - arr.mean(axis=0) o np.mean sobre los arrays de E1.4
+      - df.groupby('species')[columnas].mean() o un DataFrame construido con las medias
+    errores_frecuentes:
+      - Calcular la media de todo el array sin axis=0 (un único valor)
+    notas: 'Errata de enunciado: cita tres variables (pico y aleta) pero el resultado esperado incluye también body_mass_g.
+      Decisión del profesor: NO penalizar a quien muestre solo las tres medias del enunciado, ni la columna duplicada
+      heredada de la errata de E1.4.'
+    huella_enunciado: 44275c287d47
+  - id: Q106
+    titulo: E1.6 Dispersión del pico por especie
+    peso: 1
+    criterios:
+      dispersion_pico:
+        peso: 0.5
+        descripcion: Gráfico de dispersión con el ancho del pico (culmen_depth, Y) frente a su longitud (culmen_length,
+          X), con una serie por especie (tres en total) en un mismo eje.
+      titulos_leyenda_marcadores:
+        peso: 0.5
+        descripcion: Incluye título, etiquetas de los ejes y leyenda, y usa un marcador distinto para cada especie,
+          como en el resultado esperado.
+    requisitos: []
+    depende_de:
+      - Q104
+    alternativas_aceptables:
+      - plt.plot(..., marker, linestyle='') en lugar de plt.scatter
+      - seaborn.scatterplot con hue y style por especie
+      - Otros textos de título y ejes o colores distintos, si son descriptivos
+    errores_frecuentes:
+      - Intercambiar los ejes X e Y
+      - Usar el mismo marcador para todas las especies
+    notas: ''
+    huella_enunciado: e04bcc6c5357
+  - id: Q107
+    titulo: E1.7 Dispersión peso-aleta por especie
+    peso: 1
+    criterios:
+      dispersion_peso_aleta:
+        peso: 0.6
+        descripcion: Gráfico de dispersión con el peso (body_mass_g, Y) frente a la longitud de la aleta (flipper_length_mm,
+          X), con una serie por especie en un mismo eje.
+      formato_como_anterior:
+        peso: 0.4
+        descripcion: Mantiene el formato de la gráfica anterior (título, etiquetas de ejes, leyenda y marcadores
+          distintos por especie).
+    requisitos: []
+    depende_de:
+      - Q104
+    alternativas_aceptables:
+      - Las mismas que en E1.6
+    errores_frecuentes:
+      - Intercambiar los ejes X e Y
+      - Usar columnas equivocadas del array (p. ej. índices 0 y 1)
+    notas: ''
+    huella_enunciado: 096d6d4ebc3c
+  - id: Q108
+    titulo: E1.8 Histogramas 2D peso-aleta
+    peso: 1
+    criterios:
+      tres_histogramas_2d:
+        peso: 0.4
+        descripcion: Figura de 1x3 ejes, uno por especie, cada uno con un histograma bidimensional (hist2d o
+          equivalente) del peso (Y) frente a la longitud de la aleta (X).
+      tamano_9x3:
+        peso: 0.15
+        descripcion: Tamaño de figura 9x3 (figsize=(9, 3)).
+      bins_8x8:
+        peso: 0.15
+        descripcion: Histogramas de 8x8 bins.
+      titulos_graficas_ejes:
+        peso: 0.15
+        descripcion: Título por gráfica (nombre de la especie) y etiquetas en los ejes.
+      padding_2:
+        peso: 0.15
+        descripcion: Separación entre gráficas con padding 2 (p. ej. tight_layout(pad=2)).
+    requisitos: []
+    depende_de:
+      - Q104
+    alternativas_aceptables:
+      - bins=8 (equivale a 8x8)
+      - plt.subplots + bucle o tres llamadas a plt.subplot
+      - fig.tight_layout(pad=2) o plt.tight_layout(pad=2)
+      - Etiquetas de eje Y solo en la primera gráfica, si las tres comparten eje
+    errores_frecuentes:
+      - Histogramas 1D (plt.hist) en lugar de 2D
+      - Figura 3x1 en lugar de 1x3
+    notas: ''
+    huella_enunciado: 46dfdeb81957
+  - id: Q201
+    titulo: E2.1 Conjunto de entrenamiento
+    peso: 1
+    criterios:
+      entrada_x:
+        peso: 0.35
+        descripcion: X es un array de NumPy de tipo flotante con la longitud y el ancho del pico (2 columnas)
+          de las muestras Adelie y Gentoo (shape (274, 2)).
+      etiquetas_y:
+        peso: 0.35
+        descripcion: Y es un array de NumPy de enteros con 0 para Adelie y 1 para Gentoo, alineado con X (shape
+          (274,)).
+      muestra_shape_tipo:
+        peso: 0.3
+        descripcion: Muestra el shape y el tipo (dtype) de ambos arrays.
+    requisitos:
+      - Utilizar NumPy (arrays)
+    depende_de:
+      - Q101
+      - Q102
+    alternativas_aceptables:
+      - Concatenar los arrays de E1.4 (np.vstack / np.concatenate) y construir Y con np.zeros/np.ones
+      - Y de tipo int64 (dtype entero por defecto en Linux/Colab); int32 solo aparece en el resultado esperado
+      - np.where(df.species == 'Gentoo', 1, 0)
+    errores_frecuentes:
+      - Incluir la especie Chinstrap
+      - Etiquetas invertidas (Adelie=1, Gentoo=0)
+      - Mostrar type(X) en lugar de X.dtype (vale si además se ve el dtype)
+    notas: ''
+    huella_enunciado: 0259374a6521
+  - id: Q202
+    titulo: E2.2 Entrenamiento del perceptrón
+    peso: 1
+    criterios:
+      crea_entrena_modelo:
+        peso: 0.35
+        descripcion: Crea una instancia de la clase Perceptron dada y la entrena con X e Y de E2.1.
+      epocas_minimas:
+        peso: 0.35
+        descripcion: Usa el menor número de épocas con error final 0 (12 con los datos en el orden del dataset);
+          se valora que lo justifique (historial de errores, bucle o prueba documentada).
+      muestra_parametros_error:
+        peso: 0.3
+        descripcion: Muestra los tres parámetros finales (w0, w1, w2) y el error de la última época.
+    requisitos: []
+    depende_de:
+      - Q201
+    alternativas_aceptables:
+      - Buscar el mínimo con un bucle que reentrena modelos nuevos o recorriendo el historial de train
+      - Otro número de épocas o parámetros si las muestras están en otro orden (p. ej. barajadas), siempre que
+        el error final sea 0 y el número sea mínimo para ese orden
+    errores_frecuentes:
+      - Llamar a train varias veces sobre el mismo modelo (las épocas se acumulan)
+      - Número de épocas mayor que el mínimo (error 0, pero no mínimo)
+      - Tomar como error final el de la primera época del historial
+    notas: 'Los parámetros esperados (w0=-1, w1=29.5, w2=-75.3, 12 épocas) dependen del orden de las muestras;
+      filtrar el DataFrame o concatenar adelie+gentoo da el mismo orden.'
+    huella_enunciado: ee0da75e9560
+  - id: Q203
+    titulo: E2.3 Frontera de decisión
+    peso: 1
+    criterios:
+      dispersion_dos_clases:
+        peso: 0.4
+        descripcion: Representa las muestras Adelie y Gentoo (ancho frente a longitud del pico) con leyenda y
+          marcadores distintos.
+      recta_frontera:
+        peso: 0.6
+        descripcion: Dibuja la recta frontera deducida de los parámetros del modelo (w0 + w1·x + w2·y = 0, es
+          decir, m = -w1/w2 y b = -w0/w2), que separa visualmente ambas clases.
+    requisitos: []
+    depende_de:
+      - Q104
+      - Q202
+    alternativas_aceptables:
+      - b = -w0/w2 o b = (0.5 - w0)/w2 (el solucionario usa 0.5; la diferencia es inapreciable)
+      - Cualquier rango de x que cubra los datos; np.linspace, ax.axline
+      - Usar X e Y de E2.1 para la dispersión en lugar de los arrays de E1.4
+    errores_frecuentes:
+      - Signo equivocado en la pendiente o en el desplazamiento
+      - Despejar mal la recta (p. ej. m = -w2/w1)
+    notas: 'Errata de enunciado: dice «las dos clases de Iris»; se refiere a las especies de pingüino Adelie y Gentoo.'
+    huella_enunciado: 8a0be8b2be34
+  - id: Q204
+    titulo: E2.4 Normalización estándar
+    peso: 1
+    criterios:
+      media_desviacion:
+        peso: 0.4
+        descripcion: Calcula la media y la desviación típica de X por columna (axis=0) (resultado esperado
+          Mean [42.70 16.84], Std [5.19 2.01]).
+      x_norm:
+        peso: 0.4
+        descripcion: Crea X_norm = (X - μ) / σ en un nuevo array con ese nombre.
+      muestra_valores:
+        peso: 0.2
+        descripcion: Muestra el shape de X_norm y los valores de media y desviación.
+    requisitos: []
+    depende_de:
+      - Q201
+    alternativas_aceptables:
+      - np.mean / np.std con axis=0
+      - sklearn.preprocessing.StandardScaler (usa ddof=0), si además muestra μ y σ
+    errores_frecuentes:
+      - Media o desviación globales (sin axis=0)
+      - Desviación muestral (ddof=1), p. ej. con pandas .std(); difiere ligeramente del resultado esperado
+      - Sobrescribir X en lugar de crear X_norm (rompe E2.6)
+    notas: ''
+    huella_enunciado: 7c3e7968b8c5
+  - id: Q205
+    titulo: E2.5 Entrenamiento con datos normalizados
+    peso: 1
+    criterios:
+      crea_entrena_modelo_norm:
+        peso: 0.35
+        descripcion: Crea un nuevo Perceptron y lo entrena con X_norm e Y.
+      epocas_minimas_norm:
+        peso: 0.35
+        descripcion: Usa el menor número de épocas con error final 0 (2 en el solucionario), muy inferior al
+          de E2.2.
+      muestra_parametros_error_norm:
+        peso: 0.3
+        descripcion: Muestra los tres parámetros finales y el error de la última época.
+    requisitos: []
+    depende_de:
+      - Q201
+      - Q204
+    alternativas_aceptables:
+      - Las mismas que en E2.2
+    errores_frecuentes:
+      - Reutilizar el modelo de E2.2 en lugar de crear uno nuevo
+      - Entrenar con X en lugar de X_norm
+    notas: ''
+    huella_enunciado: c54388677a7b
+  - id: Q206
+    titulo: E2.6 Frontera desnormalizada
+    peso: 1
+    criterios:
+      dispersion_dos_clases_original:
+        peso: 0.3
+        descripcion: Representa las muestras Adelie y Gentoo en la escala original (sin normalizar), con leyenda
+          y marcadores distintos.
+      desnormaliza_parametros:
+        peso: 0.4
+        descripcion: Calcula m_real y b_real con las fórmulas del enunciado a partir de los parámetros del modelo
+          de E2.5 y de μ y σ de E2.4.
+      recta_frontera_original:
+        peso: 0.3
+        descripcion: Dibuja la recta resultante, que separa visualmente ambas clases en la escala original.
+    requisitos: []
+    depende_de:
+      - Q104
+      - Q204
+      - Q205
+    alternativas_aceptables:
+      - Calcular la recta en el espacio normalizado y transformar sus puntos a la escala original
+      - Dibujar en el espacio normalizado y reetiquetar los ejes, si el resultado es equivalente al esperado
+    errores_frecuentes:
+      - Usar los parámetros del modelo de E2.2 (variable model sobrescrita o no)
+      - Intercambiar σ0 y σ1 o μ0 y μ1
+      - Dibujar la recta sin desnormalizar sobre los datos originales
+    notas: 'Errata de enunciado: «clases de Iris» por especies de pingüino; «representear».'
+    huella_enunciado: 49696626bfd2

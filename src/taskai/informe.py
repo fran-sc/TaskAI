@@ -12,6 +12,11 @@ Qué ve cada uno (``docs/plan_fase3.md``, decisión P7):
   cambia la nota, con la descripción del catálogo), solución propuesta, aspectos
   mejorables y observaciones generales. Solo se genera si la situación es
   ``definitiva``.
+* **Variante sin nota** (``sin_nota=True``, en ``informes/sin_nota/markdown/``):
+  el mismo informe sin la nota final, sin la tabla de cuestiones y sin el nivel
+  y los puntos de cada cuestión; el resto del detalle y las observaciones se
+  conservan. Tiene sus propios PDF (``informes/sin_nota/pdf/``) y su propio zip
+  de Moodle (``informes/moodle_<id>_sin_nota.zip``); no lleva resumen del profesor.
 * **Resumen del profesor** (``informes/markdown/resumen_profesor.md``): todos los
   alumnos, con lo interno: confianza, revisiones manuales, revisiones y
   reevaluaciones, integridad, incidencias generales, avisos e informes no generados.
@@ -153,14 +158,17 @@ def motivo_para_alumno(motivo: str) -> str:
     return texto if texto[-1] in ".!?…" else texto + "."
 
 
-def _seccion_cuestion(q: dict | None, c: dict, q_rub: dict, dec: int) -> list[str]:
+def _seccion_cuestion(q: dict | None, c: dict, q_rub: dict, dec: int, *, sin_nota: bool = False) -> list[str]:
     """Bloque de una cuestión del informe del alumno; vacío si no hay nada que añadir a la tabla.
 
     Los textos fijos van en segunda persona: el informe se dirige al alumno.
+    Con ``sin_nota`` se omite la línea de nivel y puntos.
     """
     titulo = c.get("titulo") or q_rub.get("titulo") or ""
     out = [f"### {c['id']}. {titulo}" if titulo else f"### {c['id']}", ""]
-    if c["peso"] <= 0:
+    if sin_nota:
+        pass
+    elif c["peso"] <= 0:
         out += [f"**Nivel:** {etiqueta_nivel(c['nivel'])} · Esta cuestión no cuenta en la nota.", ""]
     else:
         out += [f"**Nivel:** {etiqueta_nivel(c['nivel'])} · **Puntos:** "
@@ -238,8 +246,13 @@ def _seccion_cuestion(q: dict | None, c: dict, q_rub: dict, dec: int) -> list[st
     return out + contenido if contenido else []
 
 
-def informe_alumno(ev: dict, calif: dict, especifica: dict, decimales: int, titulo_tarea: str) -> str:
-    """Cuerpo Markdown del informe de un alumno (sin la línea de cabecera de taskai)."""
+def informe_alumno(ev: dict, calif: dict, especifica: dict, decimales: int, titulo_tarea: str,
+                   *, sin_nota: bool = False) -> str:
+    """Cuerpo Markdown del informe de un alumno (sin la línea de cabecera de taskai).
+
+    Con ``sin_nota`` no lleva nota final, tabla de cuestiones, resumen de ajustes
+    ni nivel y puntos por cuestión.
+    """
     ef = evm.evaluacion_efectiva(ev)
     por_id = {q["id"]: q for q in ef["cuestiones"]}
     rub_por_id = {q["id"]: q for q in especifica["cuestiones"]}
@@ -248,8 +261,24 @@ def informe_alumno(ev: dict, calif: dict, especifica: dict, decimales: int, titu
     alumno = f"{nombre} ({calif['usuario']})" if nombre else calif["usuario"]
     out = [f"# {titulo_tarea}", "",
            f"**Alumno/a:** {_celda(alumno)}  ",
-           f"**Fecha de corrección:** {_fecha(ultima_fecha(ev))}", "",
-           f"## Nota final: {calm.numero(calif['nota'], dec)} / {calm.numero(calif['maximo'], dec)}", "",
+           f"**Fecha de corrección:** {_fecha(ultima_fecha(ev))}", ""]
+    if not sin_nota:
+        out += _tabla_notas(calif, dec)
+
+    detalle = []
+    for c in calif["cuestiones"]:
+        detalle += _seccion_cuestion(por_id.get(c["id"]), c, rub_por_id.get(c["id"], {}), dec, sin_nota=sin_nota)
+    if detalle:  # solo las cuestiones con algo que añadir a la tabla
+        out += ["## Detalle por cuestión", "", *detalle]
+
+    if ef.get("observaciones_generales"):
+        out += ["## Observaciones generales", "", _parrafo(ef["observaciones_generales"]), ""]
+    return "\n".join(out).rstrip() + "\n"
+
+
+def _tabla_notas(calif: dict, dec: int) -> list[str]:
+    """Nota final, tabla de cuestiones y resumen de ajustes del informe del alumno."""
+    out = [f"## Nota final: {calm.numero(calif['nota'], dec)} / {calm.numero(calif['maximo'], dec)}", "",
            "| Cuestión | Nivel | Puntos |", "|---|---|---:|"]
     for c in calif["cuestiones"]:
         puntos = ("no cuenta" if c["peso"] <= 0
@@ -260,16 +289,7 @@ def informe_alumno(ev: dict, calif: dict, especifica: dict, decimales: int, titu
                for c in calif["cuestiones"] for a in c["ajustes"]]
     if ajustes:
         out += ["Ajustes aplicados: " + "; ".join(ajustes) + ".", ""]
-
-    detalle = []
-    for c in calif["cuestiones"]:
-        detalle += _seccion_cuestion(por_id.get(c["id"]), c, rub_por_id.get(c["id"], {}), dec)
-    if detalle:  # solo las cuestiones con algo que añadir a la tabla
-        out += ["## Detalle por cuestión", "", *detalle]
-
-    if ef.get("observaciones_generales"):
-        out += ["## Observaciones generales", "", _parrafo(ef["observaciones_generales"]), ""]
-    return "\n".join(out).rstrip() + "\n"
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -424,8 +444,18 @@ def escribir_protegido(ruta: Path, cuerpo: str, *, forzar: bool = False) -> str:
 # Orquestación
 # ---------------------------------------------------------------------------
 
-def dir_markdown(tarea: Tarea) -> Path:
-    return tarea.directorio / "informes" / "markdown"
+def _dir_informes(tarea: Tarea, sin_nota: bool) -> Path:
+    base = tarea.directorio / "informes"
+    return base / "sin_nota" if sin_nota else base
+
+
+def dir_markdown(tarea: Tarea, sin_nota: bool = False) -> Path:
+    return _dir_informes(tarea, sin_nota) / "markdown"
+
+
+def sin_contenido(cuerpo: str) -> bool:
+    """El informe solo tiene la cabecera (título, alumno y fecha): nada que leer."""
+    return not any(l.startswith("## ") for l in cuerpo.splitlines())
 
 
 def _contexto(tarea: Tarea) -> tuple[dict, dict, dict, int, str]:
@@ -437,29 +467,34 @@ def _contexto(tarea: Tarea) -> tuple[dict, dict, dict, int, str]:
     return datos, especifica, general, decimales, titulo
 
 
-def cuerpo_informe(tarea: Tarea, ev: dict, calif: dict | None = None) -> str | None:
+def cuerpo_informe(tarea: Tarea, ev: dict, calif: dict | None = None, *, sin_nota: bool = False) -> str | None:
     """Cuerpo que se generaría ahora para el alumno (``None`` si su nota no es definitiva)."""
     datos, especifica, general, dec, titulo = _contexto(tarea)
     calif = calif or calm.calificar_evaluacion(tarea, ev, especifica, general, datos)
     if calif["situacion"] != "definitiva":
         return None
-    return informe_alumno(ev, calif, especifica, dec, titulo)
+    return informe_alumno(ev, calif, especifica, dec, titulo, sin_nota=sin_nota)
 
 
-def estado_informe(tarea: Tarea, ev: dict, calif: dict | None = None) -> str:
+def estado_informe(tarea: Tarea, ev: dict, calif: dict | None = None, *, sin_nota: bool = False) -> str:
     """Estado del informe Markdown de un alumno respecto a lo que se generaría ahora.
 
     Además de los de ``estado_archivo``: ``no_corresponde`` (existe, pero la nota ya no es definitiva).
     """
-    ruta = dir_markdown(tarea) / f"{ev['alumno']['usuario']}.md"
-    cuerpo = cuerpo_informe(tarea, ev, calif)
+    ruta = dir_markdown(tarea, sin_nota) / f"{ev['alumno']['usuario']}.md"
+    cuerpo = cuerpo_informe(tarea, ev, calif, sin_nota=sin_nota)
     if cuerpo is None:
         return "no_corresponde" if ruta.exists() else "no_existe"
     return estado_archivo(ruta, cuerpo)
 
 
-def generar_informes(tarea: Tarea, *, usuario: str | None = None, forzar: bool = False) -> dict:
+def generar_informes(tarea: Tarea, *, usuario: str | None = None, forzar: bool = False,
+                     sin_nota: bool = False) -> dict:
     """Genera los informes de los alumnos con nota definitiva y el resumen del profesor.
+
+    Con ``sin_nota`` genera la variante sin nota en su propio directorio y no toca
+    el resumen del profesor (``resumen`` es ``None``). Avisa de los informes que
+    se quedan sin contenido (solo cabecera), para que el profesor los complete.
 
     Devuelve ``{"alumnos": [{usuario, situacion, resultado, ruta}], "resumen": resultado, "avisos": [...]}``.
     ``resultado`` de un alumno puede ser además ``no_generado`` (nota no definitiva).
@@ -468,21 +503,25 @@ def generar_informes(tarea: Tarea, *, usuario: str | None = None, forzar: bool =
     evaluaciones = calm.cargar_evaluaciones(tarea)
     if usuario is not None and not any(ev["alumno"]["usuario"] == usuario for ev in evaluaciones):
         raise FileNotFoundError(f"no hay evaluación registrada de {usuario}")
-    base = dir_markdown(tarea)
+    base = dir_markdown(tarea, sin_nota)
     entradas, alumnos, avisos = [], [], []
     for ev in sorted(evaluaciones, key=lambda e: e["alumno"]["usuario"]):
         u = ev["alumno"]["usuario"]
         calif = calm.calificar_evaluacion(tarea, ev, especifica, general, datos)
         ruta = base / f"{u}.md"
         if usuario is not None and u != usuario:
-            resultado = estado_informe(tarea, ev, calif)
+            resultado = estado_informe(tarea, ev, calif, sin_nota=sin_nota)
         elif calif["situacion"] != "definitiva":
             resultado = "no_generado"
             if ruta.exists():
                 avisos.append(f"{u}: existe un informe anterior ({ruta.name}) que ya no corresponde "
                               f"(nota {calif['situacion']}); no se ha borrado: no lo entregues")
         else:
-            resultado = escribir_protegido(ruta, informe_alumno(ev, calif, especifica, dec, titulo), forzar=forzar)
+            cuerpo = informe_alumno(ev, calif, especifica, dec, titulo, sin_nota=sin_nota)
+            resultado = escribir_protegido(ruta, cuerpo, forzar=forzar)
+            if resultado in ("creado", "actualizado", "sin_cambios", "forzado") and sin_contenido(cuerpo):
+                avisos.append(f"{u}: el informe solo tiene la cabecera (sin detalle ni observaciones); "
+                              f"añádele una observación editando {ruta.name}")
             if resultado == "conservado":
                 avisos.append(f"{u}: el informe tiene ediciones del profesor y no se ha sobrescrito; "
                               f"la versión nueva está en {ruta.with_suffix('.nuevo.md').name} (--forzar para sustituir)")
@@ -491,7 +530,7 @@ def generar_informes(tarea: Tarea, *, usuario: str | None = None, forzar: bool =
         entradas.append({"ev": ev, "calif": calif, "informe": _texto_estado(resultado)})
 
     res_resumen = None
-    if entradas:
+    if entradas and not sin_nota:
         res_resumen = escribir_protegido(base / ARCHIVO_RESUMEN, resumen_profesor(entradas, titulo, dec),
                                          forzar=forzar)
         if res_resumen == "conservado":
@@ -513,11 +552,12 @@ def _texto_estado(resultado: str) -> str:
 # PDF (Typst)
 # ---------------------------------------------------------------------------
 
-def dir_pdf(tarea: Tarea) -> Path:
-    return tarea.directorio / "informes" / "pdf"
+def dir_pdf(tarea: Tarea, sin_nota: bool = False) -> Path:
+    return _dir_informes(tarea, sin_nota) / "pdf"
 
 
-def generar_pdfs(tarea: Tarea, *, usuario: str | None = None, forzar: bool = False) -> dict:
+def generar_pdfs(tarea: Tarea, *, usuario: str | None = None, forzar: bool = False,
+                 sin_nota: bool = False) -> dict:
     """Compila a PDF los informes Markdown **actuales** (con las ediciones del profesor).
 
     Se omite un informe cuya nota ya no es definitiva, o que está desactualizado
@@ -529,10 +569,10 @@ def generar_pdfs(tarea: Tarea, *, usuario: str | None = None, forzar: bool = Fal
 
     if ty.ejecutable() is None:
         raise ty.ErrorTypst("no se encuentra el ejecutable `typst`; instálalo para generar PDF")
-    base_md, base_pdf = dir_markdown(tarea), dir_pdf(tarea)
+    base_md, base_pdf = dir_markdown(tarea, sin_nota), dir_pdf(tarea, sin_nota)
     evaluaciones = {ev["alumno"]["usuario"]: ev for ev in calm.cargar_evaluaciones(tarea)}
     if usuario is not None and not (base_md / f"{usuario}.md").exists():
-        raise FileNotFoundError(f"no existe el informe {base_md / (usuario + '.md')} (ejecuta `taskai informes`)")
+        raise FileNotFoundError(f"no existe el informe {base_md / (usuario + '.md')} (ejecuta `taskai informes{' --sin-nota' * sin_nota}`)")
     rutas = sorted(p for p in base_md.glob("*.md") if not p.name.endswith(".nuevo.md")) if base_md.exists() else []
     documentos, avisos = [], []
     for ruta in rutas:
@@ -543,13 +583,13 @@ def generar_pdfs(tarea: Tarea, *, usuario: str | None = None, forzar: bool = Fal
         motivo = None
         if ruta.name != ARCHIVO_RESUMEN:
             ev = evaluaciones.get(nombre)
-            estado = estado_informe(tarea, ev) if ev else None
+            estado = estado_informe(tarea, ev, sin_nota=sin_nota) if ev else None
             if ev is None:
                 motivo = "no hay evaluación registrada de este alumno"
             elif estado == "no_corresponde":
                 motivo = "la nota ya no es definitiva"
             elif estado == "desactualizado":
-                motivo = "informe desactualizado: ejecuta antes `taskai informes`"
+                motivo = f"informe desactualizado: ejecuta antes `taskai informes{' --sin-nota' * sin_nota}`"
             elif estado == "editado_desactualizado" and not forzar:
                 motivo = (f"informe editado y desactualizado: revisa {ruta.with_suffix('.nuevo.md').name} "
                           "o usa --forzar para compilar tu versión")
@@ -573,8 +613,8 @@ def generar_pdfs(tarea: Tarea, *, usuario: str | None = None, forzar: bool = Fal
 _RE_ID_MOODLE = re.compile(r"^(?P<prefijo>[^_/]+_(?P<id>\d+)_assignsubmission_file_)")
 
 
-def ruta_paquete_moodle(tarea: Tarea) -> Path:
-    return tarea.directorio / "informes" / f"moodle_{tarea.id}.zip"
+def ruta_paquete_moodle(tarea: Tarea, sin_nota: bool = False) -> Path:
+    return tarea.directorio / "informes" / f"moodle_{tarea.id}{'_sin_nota' * sin_nota}.zip"
 
 
 def prefijo_moodle(tarea: Tarea, ev: dict) -> tuple[str, str] | None:
@@ -588,7 +628,7 @@ def prefijo_moodle(tarea: Tarea, ev: dict) -> tuple[str, str] | None:
     return None
 
 
-def empaquetar_moodle(tarea: Tarea, destino: Path | None = None) -> dict:
+def empaquetar_moodle(tarea: Tarea, destino: Path | None = None, *, sin_nota: bool = False) -> dict:
     """Zip con los PDF de los alumnos para «Subir múltiples archivos de retroalimentación en un ZIP».
 
     Cada PDF se llama ``<prefijo de su entrega>Informe_<tarea>_<usuario>.pdf``. Se omite un
@@ -599,22 +639,23 @@ def empaquetar_moodle(tarea: Tarea, destino: Path | None = None) -> dict:
     """
     import zipfile
 
-    destino = Path(destino) if destino else ruta_paquete_moodle(tarea)
-    base_md, base_pdf = dir_markdown(tarea), dir_pdf(tarea)
+    destino = Path(destino) if destino else ruta_paquete_moodle(tarea, sin_nota)
+    base_md, base_pdf = dir_markdown(tarea, sin_nota), dir_pdf(tarea, sin_nota)
+    opcion = " --sin-nota" if sin_nota else ""
     candidatos, omitidos = [], []
     for ev in sorted(calm.cargar_evaluaciones(tarea), key=lambda e: e["alumno"]["usuario"]):
         u = ev["alumno"]["usuario"]
         md, pdf = base_md / f"{u}.md", base_pdf / f"{u}.pdf"
-        estado = estado_informe(tarea, ev)
+        estado = estado_informe(tarea, ev, sin_nota=sin_nota)
         motivo = None
         if estado in ("no_existe", "no_corresponde"):
-            motivo = "sin informe: la nota no es definitiva o falta `taskai informes`"
+            motivo = f"sin informe: la nota no es definitiva o falta `taskai informes{opcion}`"
         elif estado in ("desactualizado", "editado_desactualizado"):
-            motivo = "informe desactualizado: ejecuta `taskai informes` y `taskai pdf`"
+            motivo = f"informe desactualizado: ejecuta `taskai informes{opcion}` y `taskai pdf{opcion}`"
         elif not pdf.exists():
-            motivo = "falta el PDF: ejecuta `taskai pdf`"
+            motivo = f"falta el PDF: ejecuta `taskai pdf{opcion}`"
         elif pdf.stat().st_mtime < md.stat().st_mtime:
-            motivo = "el PDF es anterior al Markdown (¿lo editaste después?): ejecuta `taskai pdf`"
+            motivo = "el PDF es anterior al Markdown (¿lo editaste después?): ejecuta `taskai pdf{opcion}`"
         moodle = prefijo_moodle(tarea, ev)
         if motivo is None and moodle is None:
             motivo = ("el nombre de su entrega no trae el id de Moodle "

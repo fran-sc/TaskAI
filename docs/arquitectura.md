@@ -334,6 +334,16 @@ si el cuerpo que se generaría ahora es distinto del generado; `taskai estado`
 lo avisa, igual que un informe que ya no corresponde porque la nota dejó de ser
 definitiva (nunca se borra: hay que retirarlo a mano).
 
+**Variante sin nota** (`taskai informes --sin-nota`, en
+`informes/sin_nota/markdown/`): el mismo informe del alumno sin la nota final,
+sin la tabla de desglose (ni la línea de ajustes que la sigue) y sin la línea
+de nivel y puntos de cada cuestión; todo lo demás del detalle por cuestión y
+las observaciones generales se conservan. No tiene resumen del profesor. Tiene
+la misma protección de ediciones y avisa de los informes que quedan solo con
+la cabecera (sin detalle ni observaciones) para que el profesor los complete.
+`taskai pdf --sin-nota` compila a `informes/sin_nota/pdf/` y
+`taskai moodle --sin-nota` empaqueta en `informes/moodle_<id>_sin_nota.zip`.
+
 ### 3.11 Informes PDF (`informes/pdf/`)
 
 `taskai pdf` (`src/taskai/typst.py`) compila con Typst el Markdown **actual**

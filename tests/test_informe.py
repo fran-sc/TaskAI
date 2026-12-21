@@ -333,3 +333,73 @@ def test_cli_moodle(ventas, capsys, tmp_path):
     salida = capsys.readouterr().out
     assert destino.exists() and "1 informes en" in salida and "S06Mejorable" in salida and "OMITIDO" in salida
     assert main(["moodle", str(ventas.directorio), "--salida", str(destino), "--estricto"]) == 1
+
+
+# ---------------------------------------------------------------------------
+# Variante sin nota
+# ---------------------------------------------------------------------------
+
+def _leer_sin_nota(tarea, nombre):
+    return (infm.dir_markdown(tarea, sin_nota=True) / nombre).read_text(encoding="utf-8")
+
+
+def test_sin_nota_quita_solo_nota_tabla_y_nivel(ventas):
+    infm.generar_informes(ventas)
+    r = infm.generar_informes(ventas, sin_nota=True)
+    assert r["resumen"] is None
+    assert not (infm.dir_markdown(ventas, sin_nota=True) / infm.ARCHIVO_RESUMEN).exists()
+    assert {a["usuario"]: a["resultado"] for a in r["alumnos"]}["S08Manipulacion"] == "no_generado"
+    normal = infm.separar(_leer(ventas, "S07Cascada.md"))[1]
+    sin = _leer_sin_nota(ventas, "S07Cascada.md")
+    assert sin.startswith("<!-- taskai: huella_generada=")
+    sin = infm.separar(sin)[1]
+    assert "Nota final" not in sin and "| Cuestión |" not in sin and "**Nivel:**" not in sin
+    assert "**Puntos:**" not in sin and "Ajustes aplicados:" not in sin
+    # el resto del informe se conserva tal cual
+    quitadas = [l for l in normal.splitlines() if l not in sin.splitlines()]
+    assert quitadas and all(l.startswith(("## Nota final", "|", "**Nivel:**", "Ajustes aplicados:"))
+                            for l in quitadas)
+    assert "## Detalle por cuestión" in sin and "## Observaciones generales" in sin
+    assert "Parte de tu resultado arrastra un error de Q03" in sin
+    # la variante no altera los informes normales
+    assert infm.generar_informes(ventas)["alumnos"][2]["resultado"] == "sin_cambios"
+
+
+def test_sin_nota_avisa_si_queda_sin_contenido(tarea_preparada):
+    tarea = _con_evaluaciones(tarea_preparada, ["S01Completa"])
+    _modificar_ev(tarea, "S01Completa", lambda ev: [
+        q.update(observaciones=[], explicacion_errores=None, solucion_propuesta=None,
+                 calidad_codigo={"valoracion": "buena", "comentarios": []}) for q in ev["cuestiones"]]
+        and ev.update(observaciones_generales=None))
+    assert not any("solo tiene la cabecera" in a for a in infm.generar_informes(tarea)["avisos"])
+    r = infm.generar_informes(tarea, sin_nota=True)
+    assert any("S01Completa" in a and "solo tiene la cabecera" in a for a in r["avisos"])
+    # el profesor añade una observación: se respeta y deja de avisar
+    ruta = infm.dir_markdown(tarea, sin_nota=True) / "S01Completa.md"
+    ruta.write_text(ruta.read_text(encoding="utf-8") + "\n## Observaciones generales\n\nBien.\n", encoding="utf-8")
+    r = infm.generar_informes(tarea, sin_nota=True)
+    assert r["alumnos"][0]["resultado"] == "editado" and not r["avisos"]
+
+
+def test_sin_nota_moodle_y_cli(ventas, capsys, tmp_path):
+    import zipfile
+
+    _con_pdfs_falsos(ventas, {"S04Parcial": "900001", "S06Mejorable": "900002"})
+    capsys.readouterr()
+    assert main(["informes", str(ventas.directorio), "--sin-nota"]) == 0
+    salida = capsys.readouterr().out
+    assert "resumen_profesor" not in salida and str(infm.dir_markdown(ventas, sin_nota=True)) in salida
+    # sin PDF de la variante no se empaqueta nada, aunque existan los normales
+    r = infm.empaquetar_moodle(ventas, sin_nota=True)
+    assert r["ruta"] is None and all("taskai pdf --sin-nota" in o["motivo"] for o in r["omitidos"]
+                                     if o["usuario"] != "S08Manipulacion")
+    d = infm.dir_pdf(ventas, sin_nota=True)
+    d.mkdir(parents=True)
+    for md in infm.dir_markdown(ventas, sin_nota=True).glob("*.md"):
+        (d / f"{md.stem}.pdf").write_bytes(b"%PDF-1.4 sin " + md.stem.encode())
+    assert main(["moodle", str(ventas.directorio), "--sin-nota"]) == 0
+    ruta = infm.ruta_paquete_moodle(ventas, sin_nota=True)
+    assert ruta.name == f"moodle_{ventas.id}_sin_nota.zip"
+    with zipfile.ZipFile(ruta) as z:
+        assert z.read(z.namelist()[0]) == b"%PDF-1.4 sin S04Parcial"
+    assert not infm.ruta_paquete_moodle(ventas).exists()

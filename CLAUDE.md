@@ -63,6 +63,7 @@ scripts/taskai calificar tareas/<id> [--json] [--estricto]    # notas → califi
 scripts/taskai informes  tareas/<id> [--usuario U] [--forzar] # informes/markdown: alumnos con nota definitiva + resumen_profesor.md
 scripts/taskai pdf       tareas/<id> [--usuario U] [--forzar] # informes/pdf con Typst, a partir del Markdown actual (con tus ediciones)
 scripts/taskai moodle    tareas/<id> [--salida Z] [--estricto] # informes/moodle_<id>.zip: PDF con el id de Moodle para subirlos en bloque
+# con --sin-nota, informes/pdf/moodle trabajan con la variante sin nota final, tabla ni nivel/puntos (informes/sin_nota/)
 ```
 
 ## Reglas de seguridad (obligatorias)

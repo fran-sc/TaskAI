@@ -28,10 +28,13 @@
   por reevaluar, pendientes de revisión, recalculables, al día, huérfanas, colisiones).
 * ``calificar <tarea> [--json] [--estricto]``  calcula las notas con la rúbrica
   vigente y escribe calificaciones.csv y calificaciones.json en la tarea.
-* ``informes <tarea> [--usuario U] [--forzar]``  genera informes/markdown/<usuario>.md
+* ``informes <tarea> [--usuario U] [--forzar] [--sin-nota]``  genera informes/markdown/<usuario>.md
   (solo notas definitivas) y resumen_profesor.md, sin sobrescribir ediciones del profesor.
-* ``pdf <tarea> [--usuario U] [--forzar]``  compila con Typst los informes Markdown
-  actuales (con las ediciones del profesor) a informes/pdf/.
+  Con ``--sin-nota``, la variante sin nota final, tabla ni nivel y puntos por
+  cuestión, en informes/sin_nota/markdown/ (sin resumen del profesor).
+* ``pdf <tarea> [--usuario U] [--forzar] [--sin-nota]``  compila con Typst los informes Markdown
+  actuales (con las ediciones del profesor) a informes/pdf/ (o informes/sin_nota/pdf/).
+* ``moodle <tarea> [--salida Z] [--estricto] [--sin-nota]``  zip de los PDF para Moodle.
 """
 
 from __future__ import annotations
@@ -540,7 +543,7 @@ def orden_informes(args) -> int:
     if errores_general:
         raise ErrorTarea("rubrica_general.yaml no válida: " + "; ".join(errores_general))
     usuario = evm.usuario_de_archivo(args.usuario, None) if args.usuario else None
-    r = infm.generar_informes(tarea, usuario=usuario, forzar=args.forzar)
+    r = infm.generar_informes(tarea, usuario=usuario, forzar=args.forzar, sin_nota=args.sin_nota)
     if not r["alumnos"]:
         print("no hay evaluaciones registradas")
         return 0
@@ -550,16 +553,16 @@ def orden_informes(args) -> int:
         print(f"{infm.ARCHIVO_RESUMEN}: {RESULTADOS_INFORME.get(r['resumen'], r['resumen'])}")
     for a in r["avisos"]:
         print(f"AVISO: {a}")
-    print(f"directorio: {infm.dir_markdown(tarea)}")
+    print(f"directorio: {infm.dir_markdown(tarea, args.sin_nota)}")
     return 0
 
 
 def orden_pdf(args) -> int:
     tarea, _ = cargar_tarea(args.tarea)
     usuario = evm.usuario_de_archivo(args.usuario, None) if args.usuario else None
-    r = infm.generar_pdfs(tarea, usuario=usuario, forzar=args.forzar)
+    r = infm.generar_pdfs(tarea, usuario=usuario, forzar=args.forzar, sin_nota=args.sin_nota)
     if not r["documentos"]:
-        print("no hay informes Markdown (ejecuta `taskai informes`)")
+        print(f"no hay informes Markdown (ejecuta `taskai informes{' --sin-nota' * args.sin_nota}`)")
         return 0
     for d in r["documentos"]:
         print(f"{d['nombre']:<24} {d['resultado']}" + (f": {d['motivo']}" if d["motivo"] else ""))
@@ -568,13 +571,13 @@ def orden_pdf(args) -> int:
     for a in r["avisos"]:
         print(f"AVISO: {a}")
     generados = sum(d["resultado"] == "generado" for d in r["documentos"])
-    print(f"{generados} PDF en {infm.dir_pdf(tarea)}")
+    print(f"{generados} PDF en {infm.dir_pdf(tarea, args.sin_nota)}")
     return 0
 
 
 def orden_moodle(args) -> int:
     tarea, _ = cargar_tarea(args.tarea)
-    r = infm.empaquetar_moodle(tarea, Path(args.salida) if args.salida else None)
+    r = infm.empaquetar_moodle(tarea, Path(args.salida) if args.salida else None, sin_nota=args.sin_nota)
     for i in r["incluidos"]:
         print(f"{i['usuario']:<24} {i['id']:>10}  {i['archivo']}")
     for o in r["omitidos"]:
@@ -674,6 +677,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--usuario", help="solo el informe de este alumno (el resumen se regenera igualmente)")
     s.add_argument("--forzar", action="store_true",
                    help="sobrescribir informes editados por el profesor (deja copia .bak)")
+    s.add_argument("--sin-nota", action="store_true",
+                   help="variante sin nota final, tabla de cuestiones ni nivel y puntos (informes/sin_nota/)")
     s.set_defaults(func=orden_informes)
 
     s = sub.add_parser("pdf", help="compila con Typst los informes Markdown a PDF")
@@ -681,11 +686,14 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--usuario", help="solo el informe de este alumno")
     s.add_argument("--forzar", action="store_true",
                    help="compilar también informes editados aunque haya una versión nueva sin revisar")
+    s.add_argument("--sin-nota", action="store_true", help="compilar la variante sin nota (informes/sin_nota/)")
     s.set_defaults(func=orden_pdf)
 
     s = sub.add_parser("moodle", help="empaqueta los PDF de los alumnos en un zip para subirlo a Moodle")
     s.add_argument("tarea")
-    s.add_argument("--salida", help="ruta del zip (por defecto informes/moodle_<id>.zip)")
+    s.add_argument("--salida", help="ruta del zip (por defecto informes/moodle_<id>.zip "
+                                    "o moodle_<id>_sin_nota.zip)")
+    s.add_argument("--sin-nota", action="store_true", help="empaquetar los PDF de la variante sin nota")
     s.add_argument("--estricto", action="store_true", help="código de salida 1 si se omite algún alumno")
     s.set_defaults(func=orden_moodle)
 

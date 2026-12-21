@@ -80,6 +80,9 @@ cuestiones:
       - df.reset_index(drop=True).loc[[0, 3, 213, 339]] (muestra las mismas filas con índice renumerado)
     errores_frecuentes:
       - df.loc[[0, 3, 213, 339]] tras el dropna produce KeyError (las etiquetas 3 y 339 se eliminaron)
+      - df.loc[[0, 4, 214, 341]] con las etiquetas copiadas del resultado esperado. Es INCORRECTA (criterio no
+        cumplido) aunque la tabla coincida, porque selecciona por etiqueta y no por posición. El objetivo del ejercicio
+        es distinguir posición (iloc) de etiqueta (loc). Decisión del profesor del 2026-12-21.
     notas: ''
     huella_enunciado: 081a176b5883
   - id: Q104
